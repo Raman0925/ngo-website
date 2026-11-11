@@ -1,0 +1,70 @@
+import type { ImageAsset } from "~/types";
+
+/**
+ * Single registry of every image on the site. To swap an image, change `src`
+ * (and alt/credit) here — every page using that key updates automatically.
+ * Placeholders are Unsplash photos; replace with consented field photos before launch.
+ */
+const unsplash = (photoId: string, alt: string): Omit<ImageAsset, "id"> => ({
+  src: `https://images.unsplash.com/${photoId}`,
+  alt,
+  credit: "Unsplash",
+  license: "Unsplash License",
+  sourceUrl: "https://unsplash.com/",
+  width: 2400,
+  height: 1600,
+});
+
+const registry = {
+  hero: unsplash("photo-1542810634-71277d95dcbb", "Schoolchildren sitting together on the floor of a classroom in India"),
+  childrenGroup: unsplash("photo-1497486751825-1233686d5d80", "A group of smiling children standing together outside their homes"),
+  booksApple: unsplash("photo-1503676260728-1c00da094a0b", "A stack of books with a red apple and alphabet blocks on a desk"),
+  childrenPeace: unsplash("photo-1488521787991-ed7bbaae773c", "Children laughing and making peace signs at the camera"),
+  childrenCrowd: unsplash("photo-1509099836639-18ba1795216d", "A crowd of joyful children smiling together"),
+  donateHands: unsplash("photo-1532629345422-7515f3d16bb6", "Open hands holding coins and a note that reads 'make a change'"),
+  volunteerShirt: unsplash("photo-1559027615-cd4628902d4a", "A volunteer wearing a 'Volunteer' t-shirt at a community event"),
+  volunteersPacking: unsplash("photo-1593113598332-cd288d649433", "Volunteers unloading and packing boxes of relief supplies"),
+  heartHands: unsplash("photo-1469571486292-0ba58a3f068b", "Many hands painted red forming a heart shape"),
+  reachingHands: unsplash("photo-1544027993-37dbfe43562a", "Two hands reaching towards each other"),
+  healthWorker: unsplash("photo-1576765608535-5f04d1e3f289", "A health worker giving an elderly woman a vaccination"),
+  holdingHands: unsplash("photo-1584515933487-779824d29309", "Close-up of two people holding hands in support"),
+  volunteerTeam: unsplash("photo-1617450365226-9bf28c04e130", "A team of volunteers in orange vests standing in front of a village hut"),
+  boyWriting: unsplash("photo-1529390079861-591de354faf5", "A young boy concentrating as he writes in his notebook"),
+  bookStack: unsplash("photo-1497633762265-9d179a990aa6", "A tall stack of colourful books"),
+  womenTogether: unsplash("photo-1491438590914-bc09fcaaf77a", "Women laughing and embracing each other"),
+  toddlerPlay: unsplash("photo-1516627145497-ae6968895b74", "A toddler playing with a toy camera in a bright playroom"),
+  handsCircle: unsplash("photo-1531206715517-5c0ba140b2b8", "Many hands joined together in a circle as a sign of unity"),
+  boyPeeking: unsplash("photo-1504159506876-f8338247a14a", "A curious young boy peeking over a wall"),
+  friendsSunset: unsplash("photo-1511632765486-a01980e01a18", "Friends with arms around each other watching the sunset"),
+  youthStudying: unsplash("photo-1523240795612-9a054b0db644", "Young people studying together in a library"),
+  library: unsplash("photo-1427504494785-3a9ca7044f45", "A person walking down a library aisle lined with books"),
+  boysDelhi: unsplash("photo-1594708767771-a7502209ff51", "Two boys playing in front of Humayun's Tomb in Delhi"),
+  seedlings: unsplash("photo-1466692476868-aef1dfb1e735", "Green seedlings sprouting in a seed tray"),
+  trowel: unsplash("photo-1416879595882-3373a0480b5b", "A garden trowel with soil and a potted plant"),
+  farming: unsplash("photo-1500651230702-0e2d8a49d4ad", "Hands picking fresh strawberries in a farm field"),
+  digitalSkills: unsplash("photo-1522202176988-66273c2fd55f", "Young women and men laughing while working on laptops"),
+  youthGroup: unsplash("photo-1517486808906-6ca8b3f04846", "A group of young volunteers sitting together outdoors"),
+  foodDistribution: unsplash("photo-1609139003551-ee40f5f73ec0", "Masked volunteers handing out food packets to community members"),
+  nutrition: unsplash("photo-1606787366850-de6330128bfc", "A table full of fresh fruits, vegetables and nutritious food"),
+  tailoring: unsplash("photo-1452860606245-08befc0ff44b", "Tailoring and craft tools on a worktable"),
+} satisfies Record<string, Omit<ImageAsset, "id">>;
+
+export type ImageKey = keyof typeof registry;
+
+export const images: Record<ImageKey, ImageAsset> = Object.fromEntries(
+  Object.entries(registry).map(([id, img]) => [id, { id, ...img }]),
+) as Record<ImageKey, ImageAsset>;
+
+export function getImage(id: string): ImageAsset {
+  const img = (images as Record<string, ImageAsset | undefined>)[id];
+  if (!img) throw new Error(`Unknown image id: ${id}`);
+  return img;
+}
+
+/** Build a responsive Unsplash URL (auto AVIF/WebP via `auto=format`). */
+export function imageUrl(img: ImageAsset, width: number, height?: number): string {
+  if (!img.src.startsWith("https://images.unsplash.com/")) return img.src;
+  const params = new URLSearchParams({ auto: "format", fit: "crop", q: "70", w: String(width) });
+  if (height) params.set("h", String(height));
+  return `${img.src}?${params.toString()}`;
+}
