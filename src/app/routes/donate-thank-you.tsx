@@ -1,0 +1,73 @@
+import { FileCheck2, Heart, Mail, Receipt } from "lucide-react";
+import { Link } from "react-router";
+import { ShareButtons } from "~/components/shared/share-buttons";
+import { Button } from "~/components/ui/button";
+import { site } from "~/content/site";
+import { ROUTES } from "~/lib/routes";
+import { seo } from "~/lib/seo";
+
+export function meta() {
+  return seo({
+    title: "Thank you for your donation",
+    description: `Thank you for supporting ${site.name}.`,
+    path: ROUTES.donateThanks,
+    noindex: true,
+  });
+}
+
+const steps = [
+  {
+    Icon: Mail,
+    title: "Share your details",
+    text: "If you haven't already, send us your name, PAN, address and transaction reference on WhatsApp or email.",
+  },
+  {
+    Icon: Receipt,
+    title: "Receipt within 7 working days",
+    text: "We'll send a donation receipt to your WhatsApp or email.",
+  },
+  {
+    Icon: FileCheck2,
+    title: "80G certificate (Form 10BE) by 31 May",
+    text: "After the financial year closes, we file Form 10BD and send your Form 10BE certificate for your tax return.",
+  },
+];
+
+export default function DonateThankYou() {
+  return (
+    <section className="container-page section">
+      <div className="mx-auto max-w-3xl text-center">
+        <Heart aria-hidden className="mx-auto size-16 fill-accent text-accent" />
+        <h1 className="mt-6 text-(length:--text-h1) font-semibold">Thank you for your generosity</h1>
+        <p className="mt-4 text-(length:--text-lead) text-ink-soft">
+          Your gift helps a child learn, a mother stay healthy and a woman build her own income. On behalf of every
+          family we work with — dhanyavaad.
+        </p>
+      </div>
+      <ol className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+        {steps.map(({ Icon, title, text }, i) => (
+          <li key={title} className="rounded-2xl border border-line bg-white p-6 shadow-soft">
+            <span className="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand">
+              <Icon aria-hidden className="size-6" />
+            </span>
+            <p className="mt-4 text-sm font-bold text-accent">Step {i + 1}</p>
+            <h2 className="mt-1 font-sans text-lg font-bold">{title}</h2>
+            <p className="mt-2 text-ink-soft">{text}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="mx-auto mt-12 flex max-w-3xl flex-col items-center gap-6">
+        <p className="font-semibold">Multiply your impact — ask friends to join you:</p>
+        <ShareButtons path={ROUTES.donate} title={`I just donated to ${site.name}. Join me!`} />
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button asChild variant="secondary">
+            <Link to={ROUTES.stories}>See the change you fund</Link>
+          </Button>
+          <Button asChild variant="brand">
+            <Link to={ROUTES.fundraise}>Start a fundraiser</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
