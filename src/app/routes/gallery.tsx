@@ -1,0 +1,114 @@
+import { useMemo, useState } from "react";
+import type { Route } from "./+types/gallery";
+import { PageHeader } from "~/components/layout/page-header";
+import { CtaBand } from "~/components/sections/blocks";
+import { Img } from "~/components/shared/img";
+import { SectionHeading } from "~/components/shared/misc";
+import { gallery, galleryVideos } from "~/content/misc";
+import { Lightbox } from "~/features/gallery/lightbox";
+import { LiteYouTube } from "~/features/gallery/lite-youtube";
+import { cn } from "~/lib/cn";
+import { breadcrumbLd, seo } from "~/lib/seo";
+import type { GalleryItem } from "~/types";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Gallery", path: "/gallery" },
+];
+
+export const meta: Route.MetaFunction = () =>
+  seo({
+    title: "Photo & Video Gallery — Our Work in the Field",
+    description:
+      "Photos and videos from Sahas Welfare Society's education, health, women's livelihood and environment programs and events across Haryana.",
+    path: "/gallery",
+    image: "childrenGroup",
+    jsonLd: [breadcrumbLd(crumbs)],
+  });
+
+const albums: ("All" | GalleryItem["album"])[] = ["All", "Education", "Health", "Community", "Events", "Environment"];
+/** Vary aspect ratios for a natural masonry rhythm. */
+const ratios = ["4/3", "3/4", "1/1", "3/2"] as const;
+
+export default function Gallery() {
+  const [album, setAlbum] = useState<(typeof albums)[number]>("All");
+  const [open, setOpen] = useState<number | null>(null);
+  const items = useMemo(() => (album === "All" ? gallery : gallery.filter((g) => g.album === album)), [album]);
+
+  return (
+    <>
+      <PageHeader
+        title="Gallery"
+        eyebrow="Moments from the field"
+        intro="A glimpse of everyday life in our learning centres, health camps, self-help groups and plantation drives."
+        crumbs={crumbs}
+      />
+      <section className="section">
+        <div className="container-page">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by album">
+            {albums.map((a) => (
+              <button
+                key={a}
+                type="button"
+                aria-pressed={album === a}
+                onClick={() => setAlbum(a)}
+                className={cn(
+                  "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
+                  album === a ? "border-brand bg-brand text-white" : "border-line bg-white text-ink-soft hover:border-brand hover:text-brand",
+                )}
+              >
+                {a}
+              </button>
+            ))}
+          </div>
+
+          <ul className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
+            {items.map((item, i) => {
+              const ratio = ratios[i % ratios.length] ?? "4/3";
+              return (
+                <li key={`${item.image}-${item.caption}`} className="mb-5 break-inside-avoid">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(i)}
+                    className="group relative block w-full overflow-hidden rounded-2xl shadow-soft"
+                    aria-label={`Open image: ${item.caption}`}
+                    style={{ aspectRatio: ratio }}
+                  >
+                    <Img
+                      id={item.image}
+                      ratio={ratio}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4 text-left text-sm font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      {item.caption}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {galleryVideos.length > 0 && (
+        <section className="section bg-white">
+          <div className="container-page">
+            <SectionHeading eyebrow="Watch" title="Videos" intro="Short films from our programs." />
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              {galleryVideos.map((v) => (
+                <div key={v.youtubeId}>
+                  <LiteYouTube id={v.youtubeId} title={v.title} />
+                  <p className="mt-3 font-semibold">{v.title}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <Lightbox items={items} index={open} onIndexChange={setOpen} />
+      <CtaBand />
+    </>
+  );
+}

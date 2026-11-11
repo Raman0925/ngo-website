@@ -37,10 +37,11 @@ export const staticPaths = [
   "/safeguarding",
   "/cookies",
   "/accessibility",
+  "/404",
 ];
 
 /** Paths that should not appear in the sitemap. */
-export const noindexPaths = ["/donate/thank-you", "/thank-you"];
+export const noindexPaths = ["/donate/thank-you", "/thank-you", "/404"];
 
 export function getPrerenderPaths(): string[] {
   return [
