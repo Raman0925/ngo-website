@@ -19,6 +19,8 @@ export function Testimonials() {
         <SectionHeading eyebrow="Voices" title="What our supporters say" align="center" />
         <div
           className="mx-auto mt-12 max-w-3xl text-center"
+          role="group"
+          aria-label="Testimonials — use left and right arrow keys to navigate"
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") go(index + 1);
             if (e.key === "ArrowLeft") go(index - 1);

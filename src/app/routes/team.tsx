@@ -1,0 +1,87 @@
+import { Linkedin } from "lucide-react";
+import { Link } from "react-router";
+import type { Route } from "./+types/team";
+import { PageHeader } from "~/components/layout/page-header";
+import { Avatar, Reveal, SectionHeading } from "~/components/shared/misc";
+import { Button } from "~/components/ui/button";
+import { team } from "~/content/team";
+import { ROUTES } from "~/lib/routes";
+import { breadcrumbLd, seo } from "~/lib/seo";
+import type { TeamMember } from "~/types";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "About us", path: "/about" },
+  { name: "Our team", path: "/about/team" },
+];
+
+export const meta: Route.MetaFunction = () =>
+  seo({
+    title: "Our Team – Founders, Leadership & Board of Trustees",
+    description:
+      "Meet the founders, leadership team, board of trustees and advisors who guide Sahas Welfare Society's work in education, health and women's empowerment in Haryana.",
+    path: "/about/team",
+    jsonLd: [breadcrumbLd(crumbs)],
+  });
+
+const groups: TeamMember["group"][] = ["Founders", "Leadership", "Board of Trustees", "Advisors"];
+
+export default function TeamPage() {
+  return (
+    <>
+      <PageHeader
+        title="The people who make Sahas work"
+        eyebrow="Our team"
+        intro="A small, committed team of professionals and community leaders — guided by an independent board that meets every quarter."
+        crumbs={crumbs}
+      />
+      {groups.map((group, gi) => {
+        const members = team.filter((m) => m.group === group);
+        if (members.length === 0) return null;
+        return (
+          <section key={group} className={gi % 2 === 1 ? "section bg-white" : "section"}>
+            <div className="container-page">
+              <SectionHeading title={group} className="[&_h2]:text-(length:--text-h3)" />
+              <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {members.map((m, i) => (
+                  <li key={m.name}>
+                    <Reveal delay={i * 0.04} className="flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-soft">
+                      <div className="flex items-center gap-4">
+                        <Avatar name={m.name} className="size-16" />
+                        <div>
+                          <h3 className="text-lg font-semibold">{m.name}</h3>
+                          <p className="text-sm font-semibold text-accent">{m.role}</p>
+                        </div>
+                      </div>
+                      <p className="mt-4 flex-1 text-ink-soft">{m.bio}</p>
+                      {m.linkedin && (
+                        <a
+                          href={m.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
+                        >
+                          <Linkedin aria-hidden className="size-4" />
+                          {m.name} on LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      )}
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
+      <section className="section bg-brand-soft/60">
+        <div className="container-page text-center">
+          <h2 className="text-(length:--text-h2) font-semibold">Want to work with us?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-ink-soft">We are always looking for passionate people to join our team.</p>
+          <Button asChild variant="brand" size="lg" className="mt-8">
+            <Link to={ROUTES.careers}>See open roles</Link>
+          </Button>
+        </div>
+      </section>
+    </>
+  );
+}
