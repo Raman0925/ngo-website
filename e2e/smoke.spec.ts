@@ -39,6 +39,8 @@ test("contact form validates, then sends via WhatsApp and lands on /thank-you", 
     }) as typeof window.open;
   });
   await page.goto("/contact");
+  // Dismiss the cookie banner first, as a visitor would (on small screens it overlaps the form).
+  await page.getByRole("region", { name: "Cookie consent" }).getByRole("button", { name: "Accept" }).click();
 
   const form = page.getByRole("form", { name: "Contact form" });
   await form.getByRole("button", { name: /send on whatsapp/i }).click();

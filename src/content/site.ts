@@ -10,7 +10,7 @@ export const site = {
   tagline: "Courage to change a life.",
   description:
     "Sahas Welfare Society is a registered non-profit in Haryana, India, working on education, health, women's empowerment and the environment for underserved communities since 2012.",
-  url: (import.meta.env?.VITE_SITE_URL as string | undefined) || "https://www.sahaswelfare.org",
+  url: (import.meta.env?.VITE_SITE_URL as string | undefined) || "https://sahas-welfare-society.ramankumarkannaujiya.workers.dev",
   founded: 2012,
   mission:
     "To give every child, woman and family in underserved communities the education, health and livelihood they need to live with dignity.",
