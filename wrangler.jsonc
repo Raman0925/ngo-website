@@ -3,6 +3,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sahas-welfare-society",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "sahaswelfaresociety.in", "custom_domain": true },
+    { "pattern": "www.sahaswelfaresociety.in", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "assets": {
     "directory": "./build/client",
     "not_found_handling": "404-page",
