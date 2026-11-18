@@ -1,46 +1,54 @@
 import type { NavGroup, NavLink } from "~/types";
 
 /**
- * Global site settings. ALL values below are DUMMY placeholders —
- * replace them with Sahas Welfare Society's real details before launch.
+ * Global site settings. Contact details come from Sahas' public banner and Instagram.
+ * Registration numbers and bank details are still placeholders marked "(dummy)".
  */
 export const site = {
   name: "Sahas Welfare Society",
   shortName: "Sahas",
-  tagline: "Courage to change a life.",
+  tagline: "Spreading Around Happiness And Smiles.",
   description:
-    "Sahas Welfare Society is a registered non-profit in Haryana, India, working on education, health, women's empowerment and the environment for underserved communities since 2012.",
-  url: (import.meta.env?.VITE_SITE_URL as string | undefined) || "https://sahas-welfare-society.ramankumarkannaujiya.workers.dev",
-  founded: 2012,
+    "Sahas Welfare Society is a volunteer-led non-profit in Rohtak, Haryana, running plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work since 2026.",
+  url:
+    (import.meta.env?.VITE_SITE_URL as string | undefined) ||
+    "https://sahas-welfare-society.ramankumarkannaujiya.workers.dev",
+  founded: 2026,
   mission:
-    "To give every child, woman and family in underserved communities the education, health and livelihood they need to live with dignity.",
-  vision: "An India where the place you are born no longer decides how far you can go.",
-  causes: ["Education", "Health", "Women Empowerment", "Environment"],
+    "To bring people together for hands-on work that keeps our city green and clean, our roads safe and our communities healthy — spreading happiness and smiles along the way.",
+  vision:
+    "A greener, healthier and more caring Rohtak, where every citizen takes responsibility for their community.",
+  causes: ["Environment", "Health", "Cleanliness", "Road Safety", "Animal Care"],
   contact: {
-    email: "contact@sahaswelfare.org",
-    phone: "+91 98962 27190",
-    phoneHref: "tel:+919896227190",
+    email: "welfaresocietysahas@gmail.com",
+    phone: "+91 74041 12023",
+    phoneHref: "tel:+917404112023",
+    /** Office landline (from the Sahas banner). */
+    landline: "+91 1262 315710",
+    landlineHref: "tel:+911262315710",
     /** WhatsApp number in international format, digits only. All forms send here. */
-    whatsapp: "919896227190",
+    whatsapp: "917404112023",
     address: {
-      street: "House No. 214, Sector 15",
-      city: "Hisar",
+      street: "IMT",
+      city: "Rohtak",
       state: "Haryana",
-      postalCode: "125001",
+      postalCode: "124001",
       country: "India",
     },
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sector+15+Hisar+Haryana",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=IMT+Rohtak+Haryana",
     hours: "Monday – Saturday, 10:00 am – 6:00 pm IST",
   },
   social: {
-    instagram: "https://www.instagram.com/",
-    linkedin: "https://www.linkedin.com/",
-    facebook: "https://www.facebook.com/",
-    x: "https://x.com/",
-    youtube: "https://www.youtube.com/",
+    instagram: "https://www.instagram.com/sahas_welfare_society/",
+    facebook: "https://www.facebook.com/1251806838008903",
+    threads: "https://www.threads.com/@sahas_welfare_society",
+    /** Leave empty until the account exists — empty links are hidden everywhere. */
+    linkedin: "",
+    x: "",
+    youtube: "",
   },
   registration: {
-    type: "Society registered under the Haryana Registration and Regulation of Societies Act, 2012",
+    type: "Society registered under the Haryana Registration and Regulation of Societies Act, 2012 (confirm)",
     regNo: "HR/018/2012/00000 (dummy)",
     darpan: "HR/2012/0000000 (dummy)",
     pan: "AAATS0000X (dummy)",
@@ -54,7 +62,7 @@ export const site = {
     accountNumber: "000000000000",
     ifsc: "SBIN0000000",
     bank: "State Bank of India",
-    branch: "Sector 15, Hisar",
+    branch: "Rohtak (dummy)",
     upiId: "sahaswelfare@sbi",
   },
   /**
@@ -71,7 +79,11 @@ export const mainNav: NavGroup[] = [
     children: [
       { label: "Our Story", href: "/about", description: "Mission, vision, values and journey" },
       { label: "Our Team", href: "/about/team", description: "Founders, trustees and advisors" },
-      { label: "Transparency", href: "/transparency", description: "Reports, financials, certificates" },
+      {
+        label: "Transparency",
+        href: "/transparency",
+        description: "Reports, financials, certificates",
+      },
       { label: "Impact", href: "/impact", description: "Numbers, SDGs and evaluations" },
     ],
   },
@@ -79,7 +91,11 @@ export const mainNav: NavGroup[] = [
     label: "Our Work",
     href: "/programs",
     children: [
-      { label: "All Programs", href: "/programs", description: "Education, health, women, environment" },
+      {
+        label: "All Programs",
+        href: "/programs",
+        description: "Education, health, women, environment",
+      },
       { label: "Stories of Change", href: "/stories", description: "Real lives, real change" },
       { label: "Campaigns", href: "/campaigns", description: "Urgent appeals you can back today" },
       { label: "Gallery", href: "/gallery", description: "Photos and videos from the field" },
@@ -90,7 +106,11 @@ export const mainNav: NavGroup[] = [
     href: "/get-involved",
     children: [
       { label: "Volunteer", href: "/volunteer", description: "Give your time and skills" },
-      { label: "Partner / CSR", href: "/partner", description: "Corporate and foundation partnerships" },
+      {
+        label: "Partner / CSR",
+        href: "/partner",
+        description: "Corporate and foundation partnerships",
+      },
       { label: "Fundraise", href: "/fundraise", description: "Run a fundraiser for Sahas" },
       { label: "Careers", href: "/careers", description: "Join our team" },
     ],

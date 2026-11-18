@@ -3,7 +3,14 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "~/styles/globals.css";
 
 import type { ReactNode } from "react";
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import {
+  isRouteErrorResponse,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+} from "react-router";
 import type { Route } from "./+types/root";
 import { Analytics } from "~/components/layout/analytics";
 import { CookieBanner, FloatingActions, SkipLink } from "~/components/layout/floating";
@@ -13,7 +20,8 @@ import { NotFoundView } from "~/components/layout/not-found-view";
 import { site } from "~/content/site";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/favicon/favicon.svg", type: "image/svg+xml" },
+  { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+  { rel: "icon", href: "/favicon/favicon-32.png", type: "image/png", sizes: "32x32" },
   { rel: "apple-touch-icon", href: "/favicon/apple-touch-icon.png" },
   { rel: "manifest", href: "/manifest.webmanifest" },
   { rel: "preconnect", href: "https://images.unsplash.com" },
@@ -63,14 +71,25 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const message = error instanceof Error && import.meta.env.DEV ? error.message : undefined;
   return (
     <section className="container-page section text-center">
-      <p className="text-sm font-bold tracking-[0.14em] text-accent uppercase">Something went wrong</p>
-      <h1 className="mt-3 text-(length:--text-h1) font-semibold">We're sorry — this page hit a snag</h1>
-      <p className="mx-auto mt-4 max-w-xl text-ink-soft">
-        Please refresh the page or go back to the homepage. If the problem continues, message us on WhatsApp at{" "}
-        {site.contact.phone}.
+      <p className="text-accent text-sm font-bold tracking-[0.14em] uppercase">
+        Something went wrong
       </p>
-      {message && <pre className="mx-auto mt-6 max-w-2xl overflow-auto rounded-xl bg-muted p-4 text-left text-sm">{message}</pre>}
-      <a href="/" className="mt-8 inline-flex rounded-full bg-brand px-6 py-3 font-semibold text-white">
+      <h1 className="mt-3 text-(length:--text-h1) font-semibold">
+        We're sorry — this page hit a snag
+      </h1>
+      <p className="text-ink-soft mx-auto mt-4 max-w-xl">
+        Please refresh the page or go back to the homepage. If the problem continues, message us on
+        WhatsApp at {site.contact.phone}.
+      </p>
+      {message && (
+        <pre className="bg-muted mx-auto mt-6 max-w-2xl overflow-auto rounded-xl p-4 text-left text-sm">
+          {message}
+        </pre>
+      )}
+      <a
+        href="/"
+        className="bg-brand mt-8 inline-flex rounded-full px-6 py-3 font-semibold text-white"
+      >
         Go to homepage
       </a>
     </section>

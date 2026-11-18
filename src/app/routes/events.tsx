@@ -16,16 +16,19 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Events — Charity Runs, Melas and Volunteer Drives in Hisar",
+    title: "Events — Charity Runs, Melas and Volunteer Drives in Rohtak",
     description:
-      "Join Sahas Welfare Society events in Hisar, Haryana: Run for Shiksha, Sakhi Mela, plantation drives and more. See upcoming and past events and add them to your calendar.",
+      "Join Sahas Welfare Society events in Rohtak, Haryana: Run for Shiksha, Sakhi Mela, plantation drives and more. See upcoming and past events and add them to your calendar.",
     path: "/events",
     image: "friendsSunset",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
 function Grid({ items, empty }: { items: EventItem[]; empty: string }) {
-  if (items.length === 0) return <EmptyState title={empty}>Follow us on WhatsApp to hear about new events first.</EmptyState>;
+  if (items.length === 0)
+    return (
+      <EmptyState title={empty}>Follow us on WhatsApp to hear about new events first.</EmptyState>
+    );
   return (
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((e) => (
@@ -64,7 +67,10 @@ export default function Events() {
           </Tabs>
         </div>
       </section>
-      <CtaBand title="Want to host an event for Sahas?" text="Schools, companies and community groups can organise a fundraiser or volunteering day with our support." />
+      <CtaBand
+        title="Want to host an event for Sahas?"
+        text="Schools, companies and community groups can organise a fundraiser or volunteering day with our support."
+      />
     </>
   );
 }

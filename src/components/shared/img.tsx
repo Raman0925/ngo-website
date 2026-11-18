@@ -27,10 +27,20 @@ const RATIOS: Record<NonNullable<ImgProps["ratio"]>, number> = {
  * Responsive image with explicit dimensions (no CLS), srcset, lazy loading
  * and automatic AVIF/WebP from the image CDN.
  */
-export function Img({ id, ratio = "4/3", sizes = "100vw", className, priority = false, alt }: ImgProps) {
+export function Img({
+  id,
+  ratio = "4/3",
+  sizes = "100vw",
+  className,
+  priority = false,
+  alt,
+}: ImgProps) {
   const img = getImage(id);
   const r = RATIOS[ratio];
-  const srcSet = WIDTHS.map((w) => `${imageUrl(img, w, Math.round(w * r))} ${w}w`).join(", ");
+  // Local images ship fixed variants; remote (Unsplash) images are cropped on the fly.
+  const srcSet = img.widths
+    ? img.widths.map((w) => `${imageUrl(img, w)} ${w}w`).join(", ")
+    : WIDTHS.map((w) => `${imageUrl(img, w, Math.round(w * r))} ${w}w`).join(", ");
   return (
     <img
       src={imageUrl(img, 1280, Math.round(1280 * r))}

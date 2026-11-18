@@ -1,22 +1,13 @@
-import type {
-  EventItem,
-  Faq,
-  GalleryItem,
-  Job,
-  Partner,
-  PressItem,
-  Report,
-  Stat,
-  Testimonial,
-} from "~/types";
+import type { EventItem, Faq, GalleryItem, Job, Partner, Report, Stat, Testimonial } from "~/types";
 
 /* ---------------------------------- Impact --------------------------------- */
 
+/** Real, verifiable numbers from our 2026 field work and press coverage. Update as work grows. */
 export const headlineStats: Stat[] = [
-  { value: 75000, suffix: "+", label: "lives reached" },
-  { value: 180, label: "villages & urban settlements" },
-  { value: 4, label: "states" },
-  { value: 14, label: "years of work" },
+  { value: 40, suffix: "+", label: "community drives" },
+  { value: 297, suffix: "+", label: "free health check-ups" },
+  { value: 101, suffix: "+", label: "saplings at one school alone" },
+  { value: 11, label: "newspaper reports" },
 ];
 
 export const yearlyImpact: { year: string; children: number; women: number; patients: number }[] = [
@@ -62,13 +53,15 @@ export const evaluations: { title: string; org: string; year: string; summary: s
     title: "Learning outcomes study of Shiksha Kendras",
     org: "Independent evaluator (placeholder)",
     year: "2025",
-    summary: "Found a 37-point improvement in reading levels among children attending Kendras for 12+ months.",
+    summary:
+      "Found a 37-point improvement in reading levels among children attending Kendras for 12+ months.",
   },
   {
     title: "Social return on investment of the Sakhi program",
     org: "Independent evaluator (placeholder)",
     year: "2024",
-    summary: "Estimated every ₹1 invested generated ₹4.2 in social and economic value for participating households.",
+    summary:
+      "Estimated every ₹1 invested generated ₹4.2 in social and economic value for participating households.",
   },
 ];
 
@@ -82,7 +75,8 @@ export const testimonials: Testimonial[] = [
     role: "Manufacturing company (CSR partner)",
   },
   {
-    quote: "I've given monthly for three years. The annual report shows exactly where every rupee went.",
+    quote:
+      "I've given monthly for three years. The annual report shows exactly where every rupee went.",
     name: "Ritu Arora",
     role: "Monthly donor, Gurugram",
   },
@@ -100,8 +94,8 @@ export const partners: Partner[] = [
   { name: "GreenField Agro", type: "CSR" },
   { name: "Bharat Fintech", type: "CSR" },
   { name: "The Asha Foundation", type: "Foundation" },
-  { name: "District Administration, Hisar", type: "Government" },
-  { name: "Gram Panchayats of Hisar", type: "Community" },
+  { name: "District Administration, Rohtak", type: "Government" },
+  { name: "Gram Panchayats of Rohtak", type: "Community" },
   { name: "Nirmaan Trust", type: "Foundation" },
   { name: "Sunrise Pharma", type: "CSR" },
 ];
@@ -109,18 +103,73 @@ export const partners: Partner[] = [
 /* --------------------------------- Reports --------------------------------- */
 
 export const reports: Report[] = [
-  { year: "2025–26", title: "Annual Report 2025–26", file: "/reports/annual-report-2025-26.pdf", kind: "Annual Report" },
-  { year: "2024–25", title: "Annual Report 2024–25", file: "/reports/annual-report-2024-25.pdf", kind: "Annual Report" },
-  { year: "2025–26", title: "Audited Financial Statements 2025–26", file: "/reports/audited-financials-2025-26.pdf", kind: "Audited Financials" },
-  { year: "2024–25", title: "Audited Financial Statements 2024–25", file: "/reports/audited-financials-2024-25.pdf", kind: "Audited Financials" },
-  { year: "—", title: "Society Registration Certificate", file: "/documents/registration-certificate.pdf", kind: "Certificate" },
-  { year: "—", title: "12A Registration", file: "/documents/12a-certificate.pdf", kind: "Certificate" },
+  {
+    year: "2025–26",
+    title: "Annual Report 2025–26",
+    file: "/reports/annual-report-2025-26.pdf",
+    kind: "Annual Report",
+  },
+  {
+    year: "2024–25",
+    title: "Annual Report 2024–25",
+    file: "/reports/annual-report-2024-25.pdf",
+    kind: "Annual Report",
+  },
+  {
+    year: "2025–26",
+    title: "Audited Financial Statements 2025–26",
+    file: "/reports/audited-financials-2025-26.pdf",
+    kind: "Audited Financials",
+  },
+  {
+    year: "2024–25",
+    title: "Audited Financial Statements 2024–25",
+    file: "/reports/audited-financials-2024-25.pdf",
+    kind: "Audited Financials",
+  },
+  {
+    year: "—",
+    title: "Society Registration Certificate",
+    file: "/documents/registration-certificate.pdf",
+    kind: "Certificate",
+  },
+  {
+    year: "—",
+    title: "12A Registration",
+    file: "/documents/12a-certificate.pdf",
+    kind: "Certificate",
+  },
   { year: "—", title: "80G Approval", file: "/documents/80g-certificate.pdf", kind: "Certificate" },
-  { year: "—", title: "CSR-1 Registration", file: "/documents/csr1-certificate.pdf", kind: "Certificate" },
-  { year: "—", title: "NGO Darpan Registration", file: "/documents/darpan-certificate.pdf", kind: "Certificate" },
-  { year: "—", title: "Child Protection Policy", file: "/documents/child-protection-policy.pdf", kind: "Policy" },
-  { year: "—", title: "Conflict of Interest Policy", file: "/documents/conflict-of-interest-policy.pdf", kind: "Policy" },
-  { year: "—", title: "Whistleblower Policy", file: "/documents/whistleblower-policy.pdf", kind: "Policy" },
+  {
+    year: "—",
+    title: "CSR-1 Registration",
+    file: "/documents/csr1-certificate.pdf",
+    kind: "Certificate",
+  },
+  {
+    year: "—",
+    title: "NGO Darpan Registration",
+    file: "/documents/darpan-certificate.pdf",
+    kind: "Certificate",
+  },
+  {
+    year: "—",
+    title: "Child Protection Policy",
+    file: "/documents/child-protection-policy.pdf",
+    kind: "Policy",
+  },
+  {
+    year: "—",
+    title: "Conflict of Interest Policy",
+    file: "/documents/conflict-of-interest-policy.pdf",
+    kind: "Policy",
+  },
+  {
+    year: "—",
+    title: "Whistleblower Policy",
+    file: "/documents/whistleblower-policy.pdf",
+    kind: "Policy",
+  },
 ];
 
 /* ---------------------------------- Events --------------------------------- */
@@ -134,7 +183,7 @@ export const events: EventItem[] = [
     start: "2026-12-13T06:30:00+05:30",
     end: "2026-12-13T10:00:00+05:30",
     venue: "Town Park",
-    address: "Town Park, Hisar, Haryana",
+    address: "Town Park, Rohtak, Haryana",
     registerUrl: "https://forms.google.com/",
     body: [
       "Lace up for a cause! Choose the 5K fun run or the 10K timed run. Every registration fee goes directly to the Shiksha program.",
@@ -149,7 +198,7 @@ export const events: EventItem[] = [
     start: "2027-01-24T10:00:00+05:30",
     end: "2027-01-25T19:00:00+05:30",
     venue: "Community Hall, Sector 15",
-    address: "Community Hall, Sector 15, Hisar, Haryana",
+    address: "Community Hall, Sector 15, Rohtak, Haryana",
     body: [
       "Shop handmade clothing, pickles, papads, jute bags and more — all made by members of Sakhi self-help groups.",
       "Entry is free. Corporate buyers can enquire about bulk gifting orders at the help desk.",
@@ -158,12 +207,13 @@ export const events: EventItem[] = [
   {
     slug: "monsoon-plantation-drive-2026",
     title: "Monsoon Plantation Drive 2026",
-    summary: "1,200 volunteers planted 15,000 native saplings across 12 villages in a single weekend.",
+    summary:
+      "1,200 volunteers planted 15,000 native saplings across 12 villages in a single weekend.",
     image: "seedlings",
     start: "2026-07-18T07:00:00+05:30",
     end: "2026-07-19T13:00:00+05:30",
     venue: "12 partner villages",
-    address: "Hisar district, Haryana",
+    address: "Rohtak district, Haryana",
     body: [
       "Thank you to every volunteer, school and panchayat who joined us. Each sapling has been geo-tagged and will be cared for over the next three years.",
     ],
@@ -176,8 +226,10 @@ export const events: EventItem[] = [
     start: "2026-04-12T17:00:00+05:30",
     end: "2026-04-12T20:00:00+05:30",
     venue: "Auditorium, Government College",
-    address: "Hisar, Haryana",
-    body: ["Children from our Shiksha Kendras performed, and we released our 2025–26 annual report."],
+    address: "Rohtak, Haryana",
+    body: [
+      "Children from our Shiksha Kendras performed, and we released our 2025–26 annual report.",
+    ],
   },
 ];
 
@@ -191,9 +243,10 @@ export const jobs: Job[] = [
   {
     slug: "program-coordinator-education",
     title: "Program Coordinator – Education",
-    location: "Hisar, Haryana",
+    location: "Rohtak, Haryana",
     type: "Full-time",
-    summary: "Lead 15 Shiksha Kendras: train facilitators, track learning outcomes and work with schools and parents.",
+    summary:
+      "Lead 15 Shiksha Kendras: train facilitators, track learning outcomes and work with schools and parents.",
     responsibilities: [
       "Plan and monitor the day-to-day running of 15 learning centres.",
       "Train and mentor community facilitators every month.",
@@ -208,22 +261,27 @@ export const jobs: Job[] = [
   {
     slug: "community-health-mobiliser",
     title: "Community Health Mobiliser",
-    location: "Jind, Haryana",
+    location: "Rohtak, Haryana",
     type: "Full-time",
-    summary: "Mobilise communities for health camps and support Swasthya Sakhis in follow-up visits.",
+    summary:
+      "Mobilise communities for health camps and support Swasthya Sakhis in follow-up visits.",
     responsibilities: [
       "Plan health camps with village leaders and ASHA workers.",
       "Support Swasthya Sakhis with home visits and record keeping.",
     ],
-    requirements: ["Class 12 pass; ANM/GNM a plus.", "From or familiar with Jind district."],
+    requirements: ["Class 12 pass; ANM/GNM a plus.", "From or familiar with Rohtak district."],
   },
   {
     slug: "communications-intern",
     title: "Communications Intern",
-    location: "Hisar / Remote",
+    location: "Rohtak / Remote",
     type: "Internship",
-    summary: "A 3-month internship writing stories, managing social media and helping with our newsletter.",
-    responsibilities: ["Write two field stories per month.", "Create posts for Instagram and LinkedIn."],
+    summary:
+      "A 3-month internship writing stories, managing social media and helping with our newsletter.",
+    responsibilities: [
+      "Write two field stories per month.",
+      "Create posts for Instagram and LinkedIn.",
+    ],
     requirements: ["Strong written English and Hindi.", "Basic Canva skills."],
   },
 ];
@@ -231,6 +289,27 @@ export const jobs: Job[] = [
 /* --------------------------------- Gallery --------------------------------- */
 
 export const gallery: GalleryItem[] = [
+  {
+    image: "fieldTeam",
+    album: "Environment",
+    caption: "Team Sahas before a plantation drive, IMT Rohtak",
+  },
+  {
+    image: "fieldPlanting",
+    album: "Environment",
+    caption: "Planting saplings along the boundary wall",
+  },
+  { image: "fieldRow", album: "Environment", caption: "A row of new saplings takes shape" },
+  { image: "fieldWatering", album: "Environment", caption: "Watering every sapling by hand" },
+  {
+    image: "fieldTreeGuards",
+    album: "Community",
+    caption: "Villagers contribute pipes for irrigation",
+  },
+  { image: "fieldPair", album: "Environment", caption: "Firming the soil around a young tree" },
+  { image: "fieldDigging", album: "Environment", caption: "Digging pits for the plantation" },
+  { image: "fieldPlantingRow", album: "Environment", caption: "Volunteers working down the row" },
+  { image: "fieldHose", album: "Environment", caption: "Irrigating the new plantation" },
   { image: "hero", album: "Education", caption: "An evening class at a Shiksha Kendra" },
   { image: "boyWriting", album: "Education", caption: "Practising writing" },
   { image: "booksApple", album: "Education", caption: "New learning kits" },
@@ -250,17 +329,11 @@ export const gallery: GalleryItem[] = [
   { image: "farming", album: "Environment", caption: "Natural farming training" },
 ];
 
-export const galleryVideos: { youtubeId: string; title: string }[] = [
-  { youtubeId: "dQw4w9WgXcQ", title: "Placeholder video — replace with a Sahas field film" },
-];
-
-/* ---------------------------------- Press ---------------------------------- */
-
-export const press: PressItem[] = [
-  { outlet: "Placeholder Daily", title: "Hisar NGO's evening classes lift reading levels", date: "2026-08-14", url: "https://example.com/" },
-  { outlet: "Placeholder Times", title: "Women's SHGs in Fatehabad turn tailoring into a business", date: "2026-03-08", url: "https://example.com/" },
-  { outlet: "Placeholder News", title: "Villagers revive pond, groundwater rises", date: "2025-11-02", url: "https://example.com/" },
-];
+/**
+ * Optional long-form YouTube films (shown above the Instagram reels on /gallery).
+ * Instagram reels live in src/content/videos.ts.
+ */
+export const galleryVideos: { youtubeId: string; title: string }[] = [];
 
 /* ----------------------------------- FAQs ---------------------------------- */
 
@@ -280,7 +353,8 @@ export const faqs: Faq[] = [
   {
     group: "Donations",
     question: "Can I donate in memory of someone or on a special occasion?",
-    answer: "Absolutely. Mention the occasion when you message us and we will send a personalised e-card.",
+    answer:
+      "Absolutely. Mention the occasion when you message us and we will send a personalised e-card.",
   },
   {
     group: "Donations",
@@ -308,7 +382,8 @@ export const faqs: Faq[] = [
   {
     group: "Tax & 80G",
     question: "Are cash donations eligible for 80G?",
-    answer: "Cash donations above ₹2,000 are not eligible for deduction under 80G. Please use bank transfer or UPI.",
+    answer:
+      "Cash donations above ₹2,000 are not eligible for deduction under 80G. Please use bank transfer or UPI.",
   },
   {
     group: "Volunteering",
@@ -337,11 +412,12 @@ export const faqs: Faq[] = [
     group: "General",
     question: "Where do you work?",
     answer:
-      "Mainly in Hisar, Fatehabad, Sirsa, Bhiwani, Jind and Rohtak districts of Haryana, with relief work across Punjab and Himachal Pradesh.",
+      "Our work is centred in Rohtak, Haryana — in the IMT area, city parks and roads, and nearby villages such as Morkheri and Kharak Jatan.",
   },
   {
     group: "General",
     question: "How can my company partner with you for CSR?",
-    answer: "Visit our Partner page or message us on WhatsApp. We share proposals, budgets and impact reports aligned with Schedule VII.",
+    answer:
+      "Visit our Partner page or message us on WhatsApp. We share proposals, budgets and impact reports aligned with Schedule VII.",
   },
 ];

@@ -10,6 +10,11 @@ export interface ImageAsset {
   sourceUrl: string;
   width: number;
   height: number;
+  /**
+   * For local images only: widths available as `${src}-${w}.webp`
+   * (e.g. src "/media/field/plantation-drive-01" + 640 → "/media/field/plantation-drive-01-640.webp").
+   */
+  widths?: readonly number[];
 }
 
 export interface NavLink {
@@ -97,7 +102,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
-  category: "Education" | "Health" | "Women Empowerment" | "Environment" | "Giving" | "Volunteering";
+  category:
+    "Education" | "Health" | "Women Empowerment" | "Environment" | "Giving" | "Volunteering";
   tags: string[];
   author: string;
   date: string;
@@ -146,9 +152,54 @@ export interface GalleryItem {
   caption: string;
 }
 
-export interface PressItem {
-  outlet: string;
-  title: string;
+/* ------------------------- Press & social video content ------------------------ */
+
+/** Themes used to tag real field work (press clippings and Instagram reels). */
+export type WorkTopic =
+  "Health" | "Environment" | "Cleanliness" | "Road Safety" | "Animal Care" | "Community";
+
+/**
+ * A locally hosted, pre-optimised image. Files live at `${base}-${w}.webp` for every
+ * width in `widths` (see CONTENT_GUIDE.md → "Adding newspaper clippings").
+ */
+export interface LocalImage {
+  base: string;
+  widths: readonly number[];
+  /** Intrinsic size of the largest variant — used to reserve layout space (no CLS). */
+  width: number;
+  height: number;
+}
+
+export interface PressClipping {
+  slug: string;
+  outlet: "Dainik Bhaskar" | "Punjab Kesari" | "Amar Ujala" | "Haribhoomi";
+  edition?: string;
+  /** ISO date the clipping was published. */
   date: string;
-  url: string;
+  /** Headline as printed (Hindi). */
+  headline: string;
+  /** English translation of the headline. */
+  title: string;
+  summary: string;
+  topic: WorkTopic;
+  image: LocalImage;
+  /** Where the clipping was shared (our Instagram post). */
+  sourceUrl: string;
+}
+
+/** An Instagram reel showing our work. Cover lives at /media/reels/<id>.webp. */
+export interface WorkVideo {
+  /** Instagram shortcode, e.g. "Dc8Wyy3OjPD". */
+  id: string;
+  title: string;
+  topic: WorkTopic;
+  /** Shown on the home page "Watch our work" strip. */
+  featured?: boolean;
+  /**
+   * Instagram allows this reel to play inside other websites. Reels that use licensed
+   * film music are blocked by Instagram outside its app — leave this unset for those.
+   */
+  embeddable?: boolean;
+  /** Optional YouTube (Shorts) copy. When set, the video plays inline from YouTube. */
+  youtubeId?: string;
 }

@@ -1,7 +1,12 @@
 import { Briefcase, Mail, MapPin, MessageCircle } from "lucide-react";
 import { PageHeader } from "~/components/layout/page-header";
 import { EmptyState, SectionHeading } from "~/components/shared/misc";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "~/components/ui/accordion";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/primitives";
 import { jobs } from "~/content/misc";
@@ -11,9 +16,9 @@ import { breadcrumbLd, seo } from "~/lib/seo";
 
 export function meta() {
   return seo({
-    title: "Careers — NGO Jobs in Hisar, Haryana",
+    title: "Careers — NGO Jobs in Rohtak, Haryana",
     description:
-      "Work with Sahas Welfare Society. Open roles in education, community health and communications in Hisar and Jind, Haryana, plus internships.",
+      "Work with Sahas Welfare Society. Open roles in education, community health and communications in Rohtak, Haryana, plus internships.",
     path: ROUTES.careers,
     image: "digitalSkills",
     jsonLd: [
@@ -28,8 +33,14 @@ export function meta() {
 
 const culture = [
   { title: "Rooted in community", text: "Most of our team comes from the districts we work in." },
-  { title: "Learning every day", text: "Monthly training, mentorship and a learning budget for every staff member." },
-  { title: "Fair and safe", text: "Fair pay, health insurance, POSH and safeguarding policies for all." },
+  {
+    title: "Learning every day",
+    text: "Monthly training, mentorship and a learning budget for every staff member.",
+  },
+  {
+    title: "Fair and safe",
+    text: "Fair pay, health insurance, POSH and safeguarding policies for all.",
+  },
 ];
 
 function applyMessage(title: string) {
@@ -64,17 +75,25 @@ export default function Careers() {
               {culture.map((c) => (
                 <li key={c.title}>
                   <h3 className="text-lg font-semibold">{c.title}</h3>
-                  <p className="mt-1 text-ink-soft">{c.text}</p>
+                  <p className="text-ink-soft mt-1">{c.text}</p>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="text-(length:--text-h3) font-semibold">Open positions ({jobs.length})</h2>
+            <h2 className="text-(length:--text-h3) font-semibold">
+              Open positions ({jobs.length})
+            </h2>
             {jobs.length === 0 ? (
-              <EmptyState title="No open roles right now">Message us your CV anyway — we'll keep it on file.</EmptyState>
+              <EmptyState title="No open roles right now">
+                Message us your CV anyway — we'll keep it on file.
+              </EmptyState>
             ) : (
-              <Accordion type="single" collapsible className="mt-6 rounded-2xl border border-line bg-white px-6 shadow-soft">
+              <Accordion
+                type="single"
+                collapsible
+                className="border-line shadow-soft mt-6 rounded-2xl border bg-white px-6"
+              >
                 {jobs.map((job) => {
                   const msg = applyMessage(job.title);
                   return (
@@ -82,7 +101,7 @@ export default function Careers() {
                       <AccordionTrigger>
                         <span>
                           <span className="block text-lg">{job.title}</span>
-                          <span className="mt-1 flex flex-wrap items-center gap-2 text-sm font-normal text-ink-soft">
+                          <span className="text-ink-soft mt-1 flex flex-wrap items-center gap-2 text-sm font-normal">
                             <Badge>{job.type}</Badge>
                             <span className="flex items-center gap-1">
                               <MapPin aria-hidden className="size-3.5" /> {job.location}
@@ -92,13 +111,17 @@ export default function Careers() {
                       </AccordionTrigger>
                       <AccordionContent>
                         <p className="text-ink">{job.summary}</p>
-                        <h3 className="mt-5 font-sans text-base font-bold text-ink">Responsibilities</h3>
+                        <h3 className="text-ink mt-5 font-sans text-base font-bold">
+                          Responsibilities
+                        </h3>
                         <ul className="mt-2 list-disc space-y-1 pl-5">
                           {job.responsibilities.map((r) => (
                             <li key={r}>{r}</li>
                           ))}
                         </ul>
-                        <h3 className="mt-5 font-sans text-base font-bold text-ink">Requirements</h3>
+                        <h3 className="text-ink mt-5 font-sans text-base font-bold">
+                          Requirements
+                        </h3>
                         <ul className="mt-2 list-disc space-y-1 pl-5">
                           {job.requirements.map((r) => (
                             <li key={r}>{r}</li>
@@ -124,7 +147,7 @@ export default function Careers() {
                 })}
               </Accordion>
             )}
-            <p className="mt-6 flex items-center gap-2 text-sm text-ink-soft">
+            <p className="text-ink-soft mt-6 flex items-center gap-2 text-sm">
               <Briefcase aria-hidden className="size-4" />
               Don't see a fit? Send us your CV anyway — we'll reach out when a role opens.
             </p>

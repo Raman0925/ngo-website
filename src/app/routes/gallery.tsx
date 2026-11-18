@@ -1,12 +1,16 @@
+import { Instagram } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Route } from "./+types/gallery";
 import { PageHeader } from "~/components/layout/page-header";
 import { CtaBand } from "~/components/sections/blocks";
 import { Img } from "~/components/shared/img";
-import { SectionHeading } from "~/components/shared/misc";
+import { ExternalLink, SectionHeading } from "~/components/shared/misc";
+import { Button } from "~/components/ui/button";
 import { gallery, galleryVideos } from "~/content/misc";
+import { INSTAGRAM_PROFILE, workVideos } from "~/content/videos";
 import { Lightbox } from "~/features/gallery/lightbox";
 import { LiteYouTube } from "~/features/gallery/lite-youtube";
+import { VideoWall } from "~/features/videos/video-wall";
 import { cn } from "~/lib/cn";
 import { breadcrumbLd, seo } from "~/lib/seo";
 import type { GalleryItem } from "~/types";
@@ -20,27 +24,37 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Photo & Video Gallery — Our Work in the Field",
     description:
-      "Photos and videos from Sahas Welfare Society's education, health, women's livelihood and environment programs and events across Haryana.",
+      "Photos and 40+ videos of Sahas Welfare Society at work — plantation drives, free health camps, road-safety drives and clean-ups across Rohtak, Haryana.",
     path: "/gallery",
-    image: "childrenGroup",
+    image: "fieldTeam",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
-const albums: ("All" | GalleryItem["album"])[] = ["All", "Education", "Health", "Community", "Events", "Environment"];
+const albums: ("All" | GalleryItem["album"])[] = [
+  "All",
+  "Education",
+  "Health",
+  "Community",
+  "Events",
+  "Environment",
+];
 /** Vary aspect ratios for a natural masonry rhythm. */
 const ratios = ["4/3", "3/4", "1/1", "3/2"] as const;
 
 export default function Gallery() {
   const [album, setAlbum] = useState<(typeof albums)[number]>("All");
   const [open, setOpen] = useState<number | null>(null);
-  const items = useMemo(() => (album === "All" ? gallery : gallery.filter((g) => g.album === album)), [album]);
+  const items = useMemo(
+    () => (album === "All" ? gallery : gallery.filter((g) => g.album === album)),
+    [album],
+  );
 
   return (
     <>
       <PageHeader
         title="Gallery"
         eyebrow="Moments from the field"
-        intro="A glimpse of everyday life in our learning centres, health camps, self-help groups and plantation drives."
+        intro="Real moments from our plantation drives, health camps, clean-ups and community work — plus videos of the team in action."
         crumbs={crumbs}
       />
       <section className="section">
@@ -54,7 +68,9 @@ export default function Gallery() {
                 onClick={() => setAlbum(a)}
                 className={cn(
                   "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
-                  album === a ? "border-brand bg-brand text-white" : "border-line bg-white text-ink-soft hover:border-brand hover:text-brand",
+                  album === a
+                    ? "border-brand bg-brand text-white"
+                    : "border-line text-ink-soft hover:border-brand hover:text-brand bg-white",
                 )}
               >
                 {a}
@@ -70,7 +86,7 @@ export default function Gallery() {
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
-                    className="group relative block w-full overflow-hidden rounded-2xl shadow-soft"
+                    className="group shadow-soft relative block w-full overflow-hidden rounded-2xl"
                     aria-label={`Open image: ${item.caption}`}
                     style={{ aspectRatio: ratio }}
                   >
@@ -80,7 +96,7 @@ export default function Gallery() {
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       className="transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4 text-left text-sm font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="from-ink/80 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent p-4 text-left text-sm font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                       {item.caption}
                     </span>
                   </button>
@@ -91,10 +107,22 @@ export default function Gallery() {
         </div>
       </section>
 
-      {galleryVideos.length > 0 && (
-        <section className="section bg-white">
-          <div className="container-page">
-            <SectionHeading eyebrow="Watch" title="Videos" intro="Short films from our programs." />
+      <section id="videos" className="section scroll-mt-24 bg-white">
+        <div className="container-page">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Watch"
+              title="Videos of our work"
+              intro="Short films from the field — plantation drives, health camps, road-safety drives and clean-ups, streamed from our Instagram."
+            />
+            <Button asChild variant="secondary">
+              <ExternalLink href={INSTAGRAM_PROFILE}>
+                <Instagram aria-hidden /> @sahas_welfare_society
+              </ExternalLink>
+            </Button>
+          </div>
+
+          {galleryVideos.length > 0 && (
             <div className="mt-10 grid gap-8 md:grid-cols-2">
               {galleryVideos.map((v) => (
                 <div key={v.youtubeId}>
@@ -103,9 +131,11 @@ export default function Gallery() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          )}
+
+          <VideoWall videos={workVideos} className="mt-10" />
+        </div>
+      </section>
 
       <Lightbox items={items} index={open} onIndexChange={setOpen} />
       <CtaBand />

@@ -1,3 +1,4 @@
+import { site } from "./site";
 /**
  * Legal & compliance pages. Body uses markdown-lite ("## " headings, "- " bullets, **bold**).
  * These are templates — have them reviewed by a lawyer before launch.
@@ -11,8 +12,8 @@ export interface LegalPage {
 }
 
 const org = "Sahas Welfare Society";
-const email = "contact@sahaswelfare.org";
-const phone = "+91 98962 27190";
+const email = site.contact.email;
+const phone = site.contact.phone;
 
 export const legalPages: LegalPage[] = [
   {
@@ -24,7 +25,7 @@ export const legalPages: LegalPage[] = [
 
 ## Who we are
 
-${org} is a registered society based in Hisar, Haryana, India. For the purposes of the DPDP Act, we are the **Data Fiduciary** for personal data collected through this website.
+${org} is a registered society based in Rohtak, Haryana, India. For the purposes of the DPDP Act, we are the **Data Fiduciary** for personal data collected through this website.
 
 ## What we collect
 
@@ -118,7 +119,7 @@ To the extent permitted by law, ${org} is not liable for any loss arising from u
 
 ## Governing law
 
-These terms are governed by the laws of India. Courts in Hisar, Haryana have jurisdiction.
+These terms are governed by the laws of India. Courts in Rohtak, Haryana have jurisdiction.
 
 ## Contact
 

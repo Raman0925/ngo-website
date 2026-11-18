@@ -29,7 +29,9 @@ test("unknown URL shows the 404 page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(/drifted away/i);
 });
 
-test("contact form validates, then sends via WhatsApp and lands on /thank-you", async ({ page }) => {
+test("contact form validates, then sends via WhatsApp and lands on /thank-you", async ({
+  page,
+}) => {
   // Capture the WhatsApp URL instead of opening a real popup.
   await page.addInitScript(() => {
     (window as unknown as { __opened: string[] }).__opened = [];
@@ -40,7 +42,10 @@ test("contact form validates, then sends via WhatsApp and lands on /thank-you", 
   });
   await page.goto("/contact");
   // Dismiss the cookie banner first, as a visitor would (on small screens it overlaps the form).
-  await page.getByRole("region", { name: "Cookie consent" }).getByRole("button", { name: "Accept" }).click();
+  await page
+    .getByRole("region", { name: "Cookie consent" })
+    .getByRole("button", { name: "Accept" })
+    .click();
 
   const form = page.getByRole("form", { name: "Contact form" });
   await form.getByRole("button", { name: /send on whatsapp/i }).click();
@@ -53,6 +58,32 @@ test("contact form validates, then sends via WhatsApp and lands on /thank-you", 
 
   await expect(page).toHaveURL(/\/thank-you/);
   const opened = await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened);
-  expect(opened[0]).toContain("https://wa.me/919896227190");
+  expect(opened[0]).toContain("https://wa.me/917404112023");
   expect(decodeURIComponent(opened[0] ?? "")).toContain("Test Visitor");
+});
+
+test("newspaper clippings open in the full-size reader", async ({ page }) => {
+  await page.goto("/media");
+  const news = page.locator("#in-the-news");
+  await expect(news.getByRole("listitem").first()).toBeVisible();
+  await news.getByRole("listitem").first().getByRole("button").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /view on instagram/i })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
+test("gallery videos: embeddable reels play in place, others link to Instagram", async ({
+  page,
+}) => {
+  await page.goto("/gallery#videos");
+  const videos = page.locator("#videos");
+  // Embeddable reels mount a cropped Instagram player inside the card (no popup).
+  await expect(videos.locator('iframe[src*="instagram.com/p/"]').first()).toBeAttached();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  // Licensed-music reels open on Instagram in a new tab.
+  const external = videos.getByRole("link", { name: /^watch on instagram/i }).first();
+  await expect(external).toHaveAttribute("href", /instagram\.com\/reel\//);
+  await expect(external).toHaveAttribute("target", "_blank");
 });

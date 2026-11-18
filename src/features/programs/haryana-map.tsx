@@ -1,24 +1,21 @@
 /**
- * Stylised (not to scale) static SVG map of the districts where Sahas works.
+ * Stylised (not to scale) static SVG map of where Sahas works (Rohtak and nearby villages).
  * No map API or key needed. Edit `districts` to add or move locations.
  */
 const districts = [
-  { name: "Sirsa", x: 70, y: 175 },
-  { name: "Fatehabad", x: 140, y: 150 },
-  { name: "Hisar", x: 160, y: 215, hq: true },
-  { name: "Jind", x: 235, y: 185 },
-  { name: "Bhiwani", x: 200, y: 285 },
-  { name: "Rohtak", x: 275, y: 245 },
+  { name: "Rohtak", x: 275, y: 245, hq: true },
+  { name: "Morkheri", x: 300, y: 205 },
+  { name: "Kharak Jatan", x: 240, y: 280 },
 ];
 
 export function HaryanaMap() {
   return (
     <figure>
       <svg viewBox="0 0 420 400" className="w-full" role="img" aria-labelledby="map-title map-desc">
-        <title id="map-title">Map of districts where Sahas works</title>
+        <title id="map-title">Map of where Sahas works</title>
         <desc id="map-desc">
-          Stylised map of Haryana showing our programme districts: {districts.map((d) => d.name).join(", ")}. Headquarters in
-          Hisar.
+          Stylised map of Haryana showing where we work: {districts.map((d) => d.name).join(", ")}.
+          Headquarters in Rohtak.
         </desc>
         <path
           d="M40 160 L95 110 L150 95 L215 60 L280 40 L330 55 L345 110 L330 165 L365 215 L355 280 L320 330 L260 360 L215 345 L170 320 L130 290 L95 250 L50 225 Z"
@@ -30,8 +27,22 @@ export function HaryanaMap() {
         {districts.map((d) => (
           <g key={d.name}>
             {d.hq && <circle cx={d.x} cy={d.y} r="18" fill="var(--color-accent)" opacity=".2" />}
-            <circle cx={d.x} cy={d.y} r={d.hq ? 9 : 7} fill={d.hq ? "var(--color-accent)" : "var(--color-brand)"} stroke="#fff" strokeWidth="2" />
-            <text x={d.x} y={d.y - 16} textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--color-ink)">
+            <circle
+              cx={d.x}
+              cy={d.y}
+              r={d.hq ? 9 : 7}
+              fill={d.hq ? "var(--color-accent)" : "var(--color-brand)"}
+              stroke="#fff"
+              strokeWidth="2"
+            />
+            <text
+              x={d.x}
+              y={d.y - 16}
+              textAnchor="middle"
+              fontSize="15"
+              fontWeight="700"
+              fill="var(--color-ink)"
+            >
               {d.name}
               {d.hq ? " (HQ)" : ""}
             </text>
@@ -41,8 +52,8 @@ export function HaryanaMap() {
           → Delhi
         </text>
       </svg>
-      <figcaption className="mt-2 text-center text-sm text-ink-soft">
-        Stylised map, not to scale. Relief work also extends to Punjab and Himachal Pradesh.
+      <figcaption className="text-ink-soft mt-2 text-center text-sm">
+        Stylised map, not to scale. Our work is centred in Rohtak district.
       </figcaption>
     </figure>
   );

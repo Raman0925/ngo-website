@@ -1,6 +1,6 @@
 # Sahas Welfare Society — Website
 
-Production website for **Sahas Welfare Society**, an NGO in Hisar, Haryana. Built with React Router v7 (framework mode) + Vite + TypeScript + Tailwind CSS v4. Every page is **prerendered to static HTML** at build time, so search engines see full content without running JavaScript. There is no backend or database — all content lives in typed files in `src/content/`.
+Production website for **Sahas Welfare Society**, an NGO in Rohtak, Haryana. Built with React Router v7 (framework mode) + Vite + TypeScript + Tailwind CSS v4. Every page is **prerendered to static HTML** at build time, so search engines see full content without running JavaScript. There is no backend or database — all content lives in typed files in `src/content/`.
 
 > ⚠️ Organisation details (registration numbers, bank details, team, stats, press) are **dummy placeholders**. Replace them before launch — see [CONTENT_GUIDE.md](./CONTENT_GUIDE.md).
 
@@ -16,16 +16,16 @@ Requires Node 20+ (CI uses Node 22).
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server with hot reload |
-| `npm run build` | Prerender every route to `build/client/**/index.html`, then write `sitemap.xml` and `404.html` |
-| `npm run preview` | Serve the production build at http://localhost:4173 |
-| `npm run typecheck` | Generate route types and run `tsc` (strict) |
-| `npm run lint` | ESLint (typescript-eslint + jsx-a11y + react-hooks) |
-| `npm test` | Vitest unit tests, including content validation |
-| `npm run test:e2e` | Playwright smoke test of every route + contact form (run `npm run build` first) |
-| `npm run deploy` | Build and deploy to Cloudflare with Wrangler |
+| Command             | What it does                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| `npm run dev`       | Dev server with hot reload                                                                     |
+| `npm run build`     | Prerender every route to `build/client/**/index.html`, then write `sitemap.xml` and `404.html` |
+| `npm run preview`   | Serve the production build at http://localhost:4173                                            |
+| `npm run typecheck` | Generate route types and run `tsc` (strict)                                                    |
+| `npm run lint`      | ESLint (typescript-eslint + jsx-a11y + react-hooks)                                            |
+| `npm test`          | Vitest unit tests, including content validation                                                |
+| `npm run test:e2e`  | Playwright smoke test of every route + contact form (run `npm run build` first)                |
+| `npm run deploy`    | Build and deploy to Cloudflare with Wrangler                                                   |
 
 ## Project structure
 
@@ -49,8 +49,8 @@ tests/  e2e/
 
 Contact, volunteer, partner/CSR and "get updates" forms are validated with **react-hook-form + zod**. On submit the visitor chooses:
 
-- **Send on WhatsApp** → opens `wa.me/919896227190` with the message pre-filled, or
-- **Send by Email** → opens their email app with a pre-filled email to `contact@sahaswelfare.org`.
+- **Send on WhatsApp** → opens `wa.me/917404112023` with the message pre-filled, or
+- **Send by Email** → opens their email app with a pre-filled email to `welfaresocietysahas@gmail.com`.
 
 The number and email live in `src/content/site.ts` (`contact.whatsapp`, `contact.email`). Message formatting is in `src/lib/contact-links.ts`. Each form has a hidden honeypot field to drop spam bots. To switch to a hosted form service later (Web3Forms/Formspree), change `useSendMessage` in `src/features/forms/send.tsx` to `fetch` POST to the endpoint.
 
@@ -61,24 +61,31 @@ The number and email live in `src/content/site.ts` (`contact.whatsapp`, `contact
 All content is plain TypeScript. Types are in `src/types/index.ts`; `npm test` validates every collection (unique slugs, valid image keys, valid dates, etc.).
 
 ### Add a program
+
 Add an object to `src/content/programs.ts`. `slug` becomes the URL `/programs/<slug>`. `image` and `gallery` use keys from `src/content/images.ts`.
 
 ### Add a story
+
 Add to `src/content/stories.ts`. `program` must be an existing program slug. **Only publish with written consent** (from a parent/guardian for minors).
 
 ### Add an event
+
 Add to `events` in `src/content/misc.ts`. Use ISO dates with the IST offset, e.g. `"2027-02-14T09:00:00+05:30"`. Events move from "Upcoming" to "Past" automatically. Optional `registerUrl` (Google Form/Luma); otherwise visitors RSVP on WhatsApp.
 
 ### Add a blog post
+
 Add an object to `src/content/blog/posts-giving.ts` or `posts-programs.ts` (or a new file imported in `src/content/blog/index.ts`). The `body` supports a small markdown subset: blank-line paragraphs, `## Heading`, `### Subheading`, `- bullet` lists, `**bold**`, `*italic*`. Keep `description` 50–200 characters — it is the Google snippet. `author` must match a name in `team.ts`.
 
 ### Add a team member
+
 Add to `src/content/team.ts` with a `group` of Founders, Leadership, Board of Trustees or Advisors. Initials avatars are used until real portraits are added.
 
 ### Campaign progress
+
 Update `raised` and `donors` in `src/content/campaigns.ts`.
 
 ### Swap an image
+
 Every image is in one registry: `src/content/images.ts`. Change the `src`, `alt` and `credit` of a key and every page using it updates. Current images are Unsplash placeholders served through Unsplash's CDN with automatic AVIF/WebP and responsive sizes. For your own photos, put them in `public/images/` and set `src: "/images/your-photo.jpg"` (keep originals ≤ 2400px wide).
 
 ## SEO

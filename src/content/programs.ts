@@ -17,7 +17,7 @@ export const programs: Program[] = [
       "Set up digital labs with offline content in Hindi and English for Classes 6–10.",
       "Hold monthly parent meetings so families stay invested in their children's learning.",
     ],
-    locations: ["Hisar", "Fatehabad", "Sirsa", "Bhiwani"],
+    locations: ["Rohtak"],
     outcomes: [
       { value: 12400, suffix: "+", label: "children enrolled in Shiksha Kendras" },
       { value: 78, suffix: "%", label: "can now read a Class 2 text, up from 41%" },
@@ -41,7 +41,7 @@ export const programs: Program[] = [
       "Train women as Swasthya Sakhis (health friends) to track pregnancies and child growth.",
       "Distribute take-home nutrition kits to malnourished children under five.",
     ],
-    locations: ["Hisar", "Jind", "Bhiwani"],
+    locations: ["Rohtak"],
     outcomes: [
       { value: 38000, suffix: "+", label: "patients seen in health camps" },
       { value: 6200, label: "women screened for anaemia" },
@@ -65,7 +65,7 @@ export const programs: Program[] = [
       "Teach financial literacy: opening bank accounts, using UPI and accessing government schemes.",
       "Connect SHG products to local markets, fairs and online buyers.",
     ],
-    locations: ["Hisar", "Fatehabad", "Rohtak"],
+    locations: ["Rohtak"],
     outcomes: [
       { value: 310, label: "self-help groups formed" },
       { value: 4200, suffix: "+", label: "women trained in a livelihood skill" },
@@ -89,7 +89,7 @@ export const programs: Program[] = [
       "Run eco-clubs in government schools that lead waste segregation and plastic-free drives.",
       "Train farmers in drip irrigation and natural farming practices.",
     ],
-    locations: ["Hisar", "Sirsa"],
+    locations: ["Rohtak"],
     outcomes: [
       { value: 85000, suffix: "+", label: "native saplings planted" },
       { value: 81, suffix: "%", label: "three-year sapling survival rate" },
@@ -108,11 +108,11 @@ export const programs: Program[] = [
     problem:
       "When disaster strikes, daily-wage families lose income overnight. They are often the last to receive government help and the first to fall into debt.",
     approach: [
-      "Keep pre-positioned relief kits (dry rations, hygiene, tarpaulin) ready in our Hisar warehouse.",
+      "Keep pre-positioned relief kits (dry rations, hygiene, tarpaulin) ready in our Rohtak store room.",
       "Mobilise a 400-strong trained volunteer network within 48 hours.",
       "Help families access government compensation and rebuild livelihoods after the emergency.",
     ],
-    locations: ["Haryana", "Punjab", "Himachal Pradesh"],
+    locations: ["Rohtak"],
     outcomes: [
       { value: 21000, suffix: "+", label: "families reached with relief kits" },
       { value: 48, suffix: " hrs", label: "average response time" },

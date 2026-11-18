@@ -11,7 +11,7 @@ export function meta() {
   return seo({
     title: "Get Involved — Donate, Volunteer, Partner",
     description:
-      "Ways to support Sahas Welfare Society: donate, volunteer in Hisar or remotely, partner for CSR, start a fundraiser or join our team.",
+      "Ways to support Sahas Welfare Society: donate, volunteer in Rohtak or remotely, partner for CSR, start a fundraiser or join our team.",
     path: ROUTES.getInvolved,
     image: "handsCircle",
     jsonLd: [
@@ -78,20 +78,29 @@ export default function GetInvolved() {
         <ul className="container-page grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {ways.map(({ Icon, title, text, href, image }, i) => (
             <Reveal key={title} delay={i * 0.05}>
-              <li className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift">
+              <li className="group border-line shadow-soft hover:shadow-lift relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-all hover:-translate-y-1">
                 <div className="aspect-[16/9] overflow-hidden">
-                  <Img id={image} ratio="16/9" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-500 group-hover:scale-105" />
+                  <Img
+                    id={image}
+                    ratio="16/9"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <Icon aria-hidden className="size-8 text-accent" />
+                  <Icon aria-hidden className="text-accent size-8" />
                   <h2 className="mt-3 text-xl font-semibold">
                     <Link to={href} className="after:absolute after:inset-0 after:content-['']">
                       {title}
                     </Link>
                   </h2>
-                  <p className="mt-2 flex-1 text-ink-soft">{text}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-brand">
-                    Get started <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+                  <p className="text-ink-soft mt-2 flex-1">{text}</p>
+                  <span className="text-brand mt-4 inline-flex items-center gap-1.5 font-semibold">
+                    Get started{" "}
+                    <ArrowRight
+                      aria-hidden
+                      className="size-4 transition-transform group-hover:translate-x-1"
+                    />
                   </span>
                 </div>
               </li>

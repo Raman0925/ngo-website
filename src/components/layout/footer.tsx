@@ -1,4 +1,14 @@
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
+import {
+  AtSign,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Twitter,
+  Youtube,
+} from "lucide-react";
 import { Link } from "react-router";
 import { UpdatesSignup } from "~/features/forms/updates-signup";
 import { footerLinks, site } from "~/content/site";
@@ -10,7 +20,8 @@ const socials = [
   { label: "LinkedIn", href: site.social.linkedin, Icon: Linkedin },
   { label: "X (Twitter)", href: site.social.x, Icon: Twitter },
   { label: "YouTube", href: site.social.youtube, Icon: Youtube },
-];
+  { label: "Threads", href: site.social.threads, Icon: AtSign },
+].filter((s) => s.href);
 
 export function Footer() {
   const a = site.contact.address;
@@ -23,16 +34,20 @@ export function Footer() {
           <p className="max-w-sm leading-relaxed">{site.description}</p>
           <address className="space-y-2.5 text-sm not-italic">
             <p className="flex gap-2.5">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
+              <MapPin aria-hidden className="text-gold mt-0.5 size-4 shrink-0" />
               {a.street}, {a.city}, {a.state} {a.postalCode}
             </p>
             <p className="flex gap-2.5">
-              <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-              <a href={site.contact.phoneHref} className="hover:text-white hover:underline">{site.contact.phone}</a>
+              <Phone aria-hidden className="text-gold mt-0.5 size-4 shrink-0" />
+              <a href={site.contact.phoneHref} className="hover:text-white hover:underline">
+                {site.contact.phone}
+              </a>
             </p>
             <p className="flex gap-2.5">
-              <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-              <a href={`mailto:${site.contact.email}`} className="hover:text-white hover:underline">{site.contact.email}</a>
+              <Mail aria-hidden className="text-gold mt-0.5 size-4 shrink-0" />
+              <a href={`mailto:${site.contact.email}`} className="hover:text-white hover:underline">
+                {site.contact.email}
+              </a>
             </p>
           </address>
           <ul className="flex gap-2" aria-label="Social media">
@@ -43,7 +58,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${label} (opens in a new tab)`}
-                  className="inline-flex size-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white hover:text-brand"
+                  className="hover:text-brand inline-flex size-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white"
                 >
                   <Icon aria-hidden className="size-4" />
                 </a>
@@ -55,7 +70,9 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-3">
           {footerLinks.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h2 className="mb-4 font-sans text-sm font-bold tracking-widest text-white uppercase">{col.title}</h2>
+              <h2 className="mb-4 font-sans text-sm font-bold tracking-widest text-white uppercase">
+                {col.title}
+              </h2>
               <ul className="space-y-2.5 text-sm">
                 {col.links.map((l) => (
                   <li key={l.href}>
@@ -68,8 +85,12 @@ export function Footer() {
             </nav>
           ))}
           <div className="sm:col-span-3">
-            <h2 className="mb-2 font-sans text-sm font-bold tracking-widest text-white uppercase">Get updates on WhatsApp</h2>
-            <p className="mb-4 text-sm">Monthly stories and impact updates. No spam, unsubscribe anytime.</p>
+            <h2 className="mb-2 font-sans text-sm font-bold tracking-widest text-white uppercase">
+              Get updates on WhatsApp
+            </h2>
+            <p className="mb-4 text-sm">
+              Monthly stories and impact updates. No spam, unsubscribe anytime.
+            </p>
             <UpdatesSignup tone="dark" />
           </div>
         </div>
@@ -78,12 +99,12 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page space-y-2 py-6 text-xs leading-relaxed text-white/70">
           <p>
-            {r.type}. Reg. No. {r.regNo} · NGO Darpan {r.darpan} · 12A {r.twelveA} · 80G {r.eightyG} · CSR-1 {r.csr1} ·
-            FCRA {r.fcra}.
+            {r.type}. Reg. No. {r.regNo} · NGO Darpan {r.darpan} · 12A {r.twelveA} · 80G {r.eightyG}{" "}
+            · CSR-1 {r.csr1} · FCRA {r.fcra}.
           </p>
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved. Donations are eligible for tax deduction under
-            Section 80G of the Income Tax Act (old tax regime).
+            © {new Date().getFullYear()} {site.name}. All rights reserved. Donations are eligible
+            for tax deduction under Section 80G of the Income Tax Act (old tax regime).
           </p>
         </div>
       </div>

@@ -17,13 +17,26 @@ export const absoluteUrl = (path: string): string => new URL(path, site.url).toS
 
 function resolveOgImage(image?: string): string {
   if (!image) return absoluteUrl("/og/default.png");
-  if (image.startsWith("http") || image.startsWith("/")) return image.startsWith("/") ? absoluteUrl(image) : image;
-  return imageUrl(getImage(image), 1200, 630);
+  if (image.startsWith("http") || image.startsWith("/"))
+    return image.startsWith("/") ? absoluteUrl(image) : image;
+  const url = imageUrl(getImage(image), 1200, 630);
+  return url.startsWith("/") ? absoluteUrl(url) : url;
 }
 
 /** Build the full meta array for a route: title, description, canonical, OG, Twitter and JSON-LD. */
-export function seo({ title, description, path, image, type = "website", noindex, jsonLd = [] }: SeoInput): MetaDescriptor[] {
-  const fullTitle = path === "/" ? `${site.name} | ${site.tagline} | NGO in Hisar, Haryana` : `${title} | ${site.name}`;
+export function seo({
+  title,
+  description,
+  path,
+  image,
+  type = "website",
+  noindex,
+  jsonLd = [],
+}: SeoInput): MetaDescriptor[] {
+  const fullTitle =
+    path === "/"
+      ? `${site.name} | ${site.tagline} | NGO in Rohtak, Haryana`
+      : `${title} | ${site.name}`;
   const url = absoluteUrl(path);
   const og = resolveOgImage(image);
   const tags: MetaDescriptor[] = [
@@ -58,7 +71,7 @@ export function organizationLd(): Record<string, unknown> {
     name: site.name,
     alternateName: site.shortName,
     url: site.url,
-    logo: absoluteUrl("/favicon/icon-512.png"),
+    logo: absoluteUrl("/brand/sahas-logo.png"),
     description: site.description,
     foundingDate: String(site.founded),
     nonprofitStatus: "NonprofitType",
@@ -72,9 +85,9 @@ export function organizationLd(): Record<string, unknown> {
       postalCode: a.postalCode,
       addressCountry: "IN",
     },
-    areaServed: ["Haryana", "Punjab", "Himachal Pradesh"],
+    areaServed: ["Rohtak", "Haryana"],
     knowsAbout: site.causes,
-    sameAs: Object.values(site.social),
+    sameAs: Object.values(site.social).filter(Boolean),
   };
 }
 
