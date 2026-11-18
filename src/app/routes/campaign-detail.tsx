@@ -15,7 +15,13 @@ import { breadcrumbLd, seo } from "~/lib/seo";
 
 export const meta: Route.MetaFunction = ({ params }) => {
   const c = getCampaign(params.slug);
-  if (!c) return seo({ title: "Page not found", description: "This campaign could not be found.", path: `/campaigns/${params.slug}`, noindex: true });
+  if (!c)
+    return seo({
+      title: "Page not found",
+      description: "This campaign could not be found.",
+      path: `/campaigns/${params.slug}`,
+      noindex: true,
+    });
   const path = ROUTES.campaign(c.slug);
   return seo({
     title: `${c.title} – Donate Now`,
@@ -36,7 +42,7 @@ export default function CampaignDetailPage() {
   const { slug = "" } = useParams();
   const c = getCampaign(slug);
   if (!c) return <NotFoundView />;
-  const program = getProgram(c.program);
+  const program = c.program ? getProgram(c.program) : undefined;
   const path = ROUTES.campaign(c.slug);
   const pct = percent(c.raised, c.goal);
   const donateHref = `${ROUTES.donate}?campaign=${c.slug}`;
@@ -52,7 +58,7 @@ export default function CampaignDetailPage() {
       <section className="section">
         <div className="container-page grid items-start gap-12 lg:grid-cols-[1.5fr_1fr]">
           <div>
-            <div className="overflow-hidden rounded-3xl shadow-lift">
+            <div className="shadow-lift overflow-hidden rounded-3xl">
               <Img id={c.image} ratio="3/2" priority sizes="(min-width: 1024px) 60vw, 100vw" />
             </div>
             <div className="prose-page mt-10">
@@ -62,34 +68,38 @@ export default function CampaignDetailPage() {
               ))}
               {program && (
                 <p>
-                  This campaign is part of our <Link to={ROUTES.program(program.slug)}>{program.title}</Link> program.
+                  This campaign is part of our{" "}
+                  <Link to={ROUTES.program(program.slug)}>{program.title}</Link> program.
                 </p>
               )}
             </div>
-            <div className="mt-8 border-t border-line pt-6">
+            <div className="border-line mt-8 border-t pt-6">
               <ShareButtons path={path} title={c.title} />
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8 lg:sticky lg:top-24" aria-label="Campaign progress">
-            <p className="font-display text-4xl font-semibold text-brand">{formatINR(c.raised)}</p>
-            <p className="mt-1 text-ink-soft">raised of {formatINR(c.goal)} goal</p>
+          <aside
+            className="border-line shadow-soft rounded-3xl border bg-white p-6 sm:p-8 lg:sticky lg:top-24"
+            aria-label="Campaign progress"
+          >
+            <p className="font-display text-brand text-4xl font-semibold">{formatINR(c.raised)}</p>
+            <p className="text-ink-soft mt-1">raised of {formatINR(c.goal)} goal</p>
             <div className="mt-5">
               <ProgressBar value={c.raised} max={c.goal} label={`${c.title} funding progress`} />
             </div>
             <dl className="mt-6 grid grid-cols-3 gap-3 text-center">
               <div>
-                <dt className="text-xs text-ink-soft">Funded</dt>
-                <dd className="font-display text-xl font-semibold text-accent">{pct}%</dd>
+                <dt className="text-ink-soft text-xs">Funded</dt>
+                <dd className="font-display text-accent text-xl font-semibold">{pct}%</dd>
               </div>
               <div>
-                <dt className="flex items-center justify-center gap-1 text-xs text-ink-soft">
+                <dt className="text-ink-soft flex items-center justify-center gap-1 text-xs">
                   <Users aria-hidden className="size-3" /> Donors
                 </dt>
                 <dd className="font-display text-xl font-semibold">{formatNumber(c.donors)}</dd>
               </div>
               <div>
-                <dt className="flex items-center justify-center gap-1 text-xs text-ink-soft">
+                <dt className="text-ink-soft flex items-center justify-center gap-1 text-xs">
                   <CalendarClock aria-hidden className="size-3" /> Ends
                 </dt>
                 <dd className="text-sm font-semibold">
@@ -102,7 +112,9 @@ export default function CampaignDetailPage() {
                 <Heart aria-hidden className="fill-current" /> Donate to this campaign
               </Link>
             </Button>
-            <p className="mt-4 text-center text-xs text-ink-soft">80G tax benefit · Secure bank/UPI transfer</p>
+            <p className="text-ink-soft mt-4 text-center text-xs">
+              80G tax benefit · Secure bank/UPI transfer
+            </p>
           </aside>
         </div>
       </section>

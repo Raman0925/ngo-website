@@ -10,7 +10,6 @@ export const stories: Story[] = [
     title: "Pooja, the first in her family to finish school",
     name: "Pooja (name changed)",
     location: "Rohtak district",
-    program: "shiksha-education",
     excerpt:
       "At 13, Pooja was about to drop out to look after her siblings. Today she is in Class 12 and wants to become a teacher.",
     image: "boyWriting",
@@ -28,7 +27,6 @@ export const stories: Story[] = [
     title: "Kamla Devi's tailoring unit now employs six women",
     name: "Kamla Devi",
     location: "Rohtak district",
-    program: "sakhi-women-empowerment",
     excerpt:
       "A ₹15,000 loan from her self-help group turned Kamla Devi's single sewing machine into a small business.",
     image: "tailoring",
@@ -45,7 +43,7 @@ export const stories: Story[] = [
     title: "How Sarsana village brought its pond back to life",
     name: "Sarsana Gram Panchayat",
     location: "Rohtak district",
-    program: "harit-environment",
+    program: "green-rohtak",
     excerpt:
       "A silted-up, garbage-filled pond is once again holding rainwater — and the borewells around it are rising.",
     image: "seedlings",
@@ -62,7 +60,7 @@ export const stories: Story[] = [
     title: "Baby Aarav is healthy again",
     name: "Aarav (name changed)",
     location: "Rohtak district",
-    program: "swasthya-health-nutrition",
+    program: "free-health-camps",
     excerpt:
       "Identified as severely malnourished at a Swasthya camp, Aarav reached a healthy weight in five months.",
     image: "toddlerPlay",

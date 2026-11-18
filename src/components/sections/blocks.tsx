@@ -16,11 +16,24 @@ export function StatCounter({ stat, light = false }: { stat: Stat; light?: boole
   const { ref, value } = useCountUp<HTMLParagraphElement>(stat.value);
   return (
     <div>
-      <p ref={ref} className={cn("font-display text-4xl font-semibold sm:text-5xl", light ? "text-white" : "text-brand")}>
+      <p
+        ref={ref}
+        className={cn(
+          "font-display text-4xl font-semibold sm:text-5xl",
+          light ? "text-white" : "text-brand",
+        )}
+      >
         {formatNumber(value)}
         {stat.suffix}
       </p>
-      <p className={cn("mt-1 text-sm font-medium sm:text-base", light ? "text-white/85" : "text-ink-soft")}>{stat.label}</p>
+      <p
+        className={cn(
+          "mt-1 text-sm font-medium sm:text-base",
+          light ? "text-white/85" : "text-ink-soft",
+        )}
+      >
+        {stat.label}
+      </p>
     </div>
   );
 }
@@ -58,8 +71,10 @@ export function ImpactLadder() {
         <ul className="space-y-3">
           {impactLadder.map((item, i) => (
             <Reveal key={item.amount} delay={i * 0.05}>
-              <li className="flex items-center gap-5 rounded-2xl border border-line bg-white p-5 shadow-soft">
-                <span className="min-w-24 font-display text-2xl font-semibold text-accent">{formatINR(item.amount)}</span>
+              <li className="border-line shadow-soft flex items-center gap-5 rounded-2xl border bg-white p-5">
+                <span className="font-display text-accent min-w-24 text-2xl font-semibold">
+                  {formatINR(item.amount)}
+                </span>
                 <span className="text-ink">{item.label}</span>
               </li>
             </Reveal>
@@ -79,19 +94,21 @@ interface CtaBandProps {
 }
 
 export function CtaBand({
-  title = "Your courage can change a life today",
-  text = "Join thousands of donors and volunteers helping children learn, mothers stay healthy and women build livelihoods.",
-  image = "childrenCrowd",
+  title = "Sahas means courage. Show some today.",
+  text = "Join the volunteers and donors keeping Rohtak green, clean, healthy and safe — one drive at a time.",
+  image = "fieldRow",
 }: CtaBandProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-dark">
+    <section className="bg-brand-dark relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10 opacity-35">
         <Img id={image} ratio="16/9" sizes="100vw" alt="" />
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-dark via-brand-dark/80 to-brand-dark/50" />
+      <div className="from-brand-dark via-brand-dark/80 to-brand-dark/50 absolute inset-0 -z-10 bg-gradient-to-t" />
       <div className="container-page py-20 text-center sm:py-28">
         <Reveal>
-          <h2 className="mx-auto max-w-3xl text-(length:--text-h2) font-semibold text-white">{title}</h2>
+          <h2 className="mx-auto max-w-3xl text-(length:--text-h2) font-semibold text-white">
+            {title}
+          </h2>
           <p className="mx-auto mt-5 max-w-2xl text-(length:--text-lead) text-white/90">{text}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
@@ -115,14 +132,17 @@ export function LogoWall() {
   return (
     <section className="section bg-white" aria-labelledby="partners-heading">
       <div className="container-page">
-        <p id="partners-heading" className="text-center text-sm font-bold tracking-[0.14em] text-ink-soft uppercase">
+        <p
+          id="partners-heading"
+          className="text-ink-soft text-center text-sm font-bold tracking-[0.14em] uppercase"
+        >
           Trusted by partners who share our vision
         </p>
         <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {partners.map((p) => (
             <li
               key={p.name}
-              className="flex h-20 items-center justify-center rounded-xl border border-line bg-bg px-4 text-center font-display text-base font-semibold text-ink-soft grayscale transition hover:text-brand"
+              className="border-line bg-bg font-display text-ink-soft hover:text-brand flex h-20 items-center justify-center rounded-xl border px-4 text-center text-base font-semibold grayscale transition"
             >
               {p.name}
             </li>
@@ -137,13 +157,16 @@ export function LogoWall() {
 
 export function Timeline({ items }: { items: { year: string; title: string; text: string }[] }) {
   return (
-    <ol className="relative space-y-10 border-l-2 border-brand/20 pl-8">
+    <ol className="border-brand/20 relative space-y-10 border-l-2 pl-8">
       {items.map((item) => (
         <li key={item.year} className="relative">
-          <span className="absolute top-1 -left-[2.6rem] flex size-5 items-center justify-center rounded-full bg-accent ring-4 ring-bg" aria-hidden />
-          <p className="font-display text-lg font-semibold text-accent">{item.year}</p>
+          <span
+            className="bg-accent ring-bg absolute top-1 -left-[2.6rem] flex size-5 items-center justify-center rounded-full ring-4"
+            aria-hidden
+          />
+          <p className="font-display text-accent text-lg font-semibold">{item.year}</p>
           <h3 className="mt-1 text-xl font-semibold">{item.title}</h3>
-          <p className="mt-2 text-ink-soft">{item.text}</p>
+          <p className="text-ink-soft mt-2">{item.text}</p>
         </li>
       ))}
     </ol>
@@ -163,17 +186,31 @@ interface FeatureSplitProps {
   reverse?: boolean;
 }
 
-export function FeatureSplit({ eyebrow, title, text, image, href, cta, quote, reverse }: FeatureSplitProps) {
+export function FeatureSplit({
+  eyebrow,
+  title,
+  text,
+  image,
+  href,
+  cta,
+  quote,
+  reverse,
+}: FeatureSplitProps) {
   return (
-    <div className={cn("grid items-center gap-10 lg:grid-cols-2 lg:gap-16", reverse && "lg:[&>*:first-child]:order-2")}>
-      <Reveal className="overflow-hidden rounded-3xl shadow-lift">
+    <div
+      className={cn(
+        "grid items-center gap-10 lg:grid-cols-2 lg:gap-16",
+        reverse && "lg:[&>*:first-child]:order-2",
+      )}
+    >
+      <Reveal className="shadow-lift overflow-hidden rounded-3xl">
         <Img id={image} ratio="4/3" sizes="(min-width: 1024px) 50vw, 100vw" />
       </Reveal>
       <Reveal>
         <SectionHeading eyebrow={eyebrow} title={title} intro={text} />
         {quote && (
-          <blockquote className="mt-6 flex gap-3 border-l-4 border-gold pl-5 font-display text-lg text-ink italic">
-            <Quote aria-hidden className="size-6 shrink-0 text-gold" />
+          <blockquote className="border-gold font-display text-ink mt-6 flex gap-3 border-l-4 pl-5 text-lg italic">
+            <Quote aria-hidden className="text-gold size-6 shrink-0" />
             {quote}
           </blockquote>
         )}

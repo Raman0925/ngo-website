@@ -10,9 +10,16 @@ import { team } from "~/content/team";
 
 const imageKeys = new Set(Object.keys(images));
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "slug must be kebab-case");
-const imageKey = z.string().refine((k) => imageKeys.has(k), (k) => ({ message: `unknown image key "${k}"` }));
+const imageKey = z.string().refine(
+  (k) => imageKeys.has(k),
+  (k) => ({ message: `unknown image key "${k}"` }),
+);
 const isoDate = z.string().refine((d) => !Number.isNaN(Date.parse(d)), "invalid date");
-const stat = z.object({ value: z.number().nonnegative(), suffix: z.string().optional(), label: z.string().min(1) });
+const stat = z.object({
+  value: z.number().nonnegative(),
+  suffix: z.string().optional(),
+  label: z.string().min(1),
+});
 
 const schemas = {
   programs: z.array(
@@ -27,11 +34,33 @@ const schemas = {
       sdgs: z.array(z.number().int().min(1).max(17)),
     }),
   ),
-  stories: z.array(z.object({ slug, title: z.string(), image: imageKey, date: isoDate, body: z.array(z.string()).min(1) })),
-  campaigns: z.array(
-    z.object({ slug, image: imageKey, goal: z.number().positive(), raised: z.number().nonnegative(), deadline: isoDate }),
+  stories: z.array(
+    z.object({
+      slug,
+      title: z.string(),
+      image: imageKey,
+      date: isoDate,
+      body: z.array(z.string()).min(1),
+    }),
   ),
-  events: z.array(z.object({ slug, image: imageKey, start: isoDate, end: isoDate, registerUrl: z.string().url().optional() })),
+  campaigns: z.array(
+    z.object({
+      slug,
+      image: imageKey,
+      goal: z.number().positive(),
+      raised: z.number().nonnegative(),
+      deadline: isoDate,
+    }),
+  ),
+  events: z.array(
+    z.object({
+      slug,
+      image: imageKey,
+      start: isoDate,
+      end: isoDate,
+      registerUrl: z.string().url().optional(),
+    }),
+  ),
   posts: z.array(
     z.object({
       slug,
@@ -50,13 +79,27 @@ const schemas = {
   reports: z.array(z.object({ file: z.string().startsWith("/"), title: z.string() })),
 };
 
-const collections = { programs, stories, campaigns, events, posts, team, faqs, jobs, gallery, reports };
+const collections = {
+  programs,
+  stories,
+  campaigns,
+  events,
+  posts,
+  team,
+  faqs,
+  jobs,
+  gallery,
+  reports,
+};
 
 describe("content validation", () => {
   for (const [name, schema] of Object.entries(schemas)) {
     it(`${name} matches its schema`, () => {
       const result = schema.safeParse(collections[name as keyof typeof collections]);
-      expect(result.success, result.success ? "" : JSON.stringify(result.error.issues, null, 2)).toBe(true);
+      expect(
+        result.success,
+        result.success ? "" : JSON.stringify(result.error.issues, null, 2),
+      ).toBe(true);
     });
   }
 
@@ -74,8 +117,12 @@ describe("content validation", () => {
 
   it("stories and campaigns reference existing programs", () => {
     const programSlugs = new Set(programs.map((p) => p.slug));
-    for (const s of stories) expect(programSlugs.has(s.program), `story ${s.slug} → ${s.program}`).toBe(true);
-    for (const c of campaigns) expect(programSlugs.has(c.program), `campaign ${c.slug} → ${c.program}`).toBe(true);
+    for (const s of stories)
+      if (s.program)
+        expect(programSlugs.has(s.program), `story ${s.slug} → ${s.program}`).toBe(true);
+    for (const c of campaigns)
+      if (c.program)
+        expect(programSlugs.has(c.program), `campaign ${c.slug} → ${c.program}`).toBe(true);
   });
 
   it("events end after they start", () => {

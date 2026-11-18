@@ -35,7 +35,7 @@ export interface Stat {
   label: string;
 }
 
-export type CauseArea = "Education" | "Health" | "Women Empowerment" | "Environment" | "Relief";
+export type CauseArea = Exclude<WorkTopic, "Community">;
 
 export interface Program {
   slug: string;
@@ -56,7 +56,8 @@ export interface Story {
   title: string;
   name: string;
   location: string;
-  program: string;
+  /** Slug of the related program, if any. */
+  program?: string;
   excerpt: string;
   image: string;
   date: string;
@@ -74,7 +75,8 @@ export interface Campaign {
   donors: number;
   deadline: string;
   body: string[];
-  program: string;
+  /** Slug of the related program, if any. */
+  program?: string;
 }
 
 export interface TeamMember {

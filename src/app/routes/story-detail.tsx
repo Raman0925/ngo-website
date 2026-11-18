@@ -15,7 +15,13 @@ import { articleLd, breadcrumbLd, seo } from "~/lib/seo";
 
 export const meta: Route.MetaFunction = ({ params }) => {
   const s = getStory(params.slug);
-  if (!s) return seo({ title: "Page not found", description: "This story could not be found.", path: `/stories/${params.slug}`, noindex: true });
+  if (!s)
+    return seo({
+      title: "Page not found",
+      description: "This story could not be found.",
+      path: `/stories/${params.slug}`,
+      noindex: true,
+    });
   const path = ROUTES.story(s.slug);
   return seo({
     title: s.title,
@@ -24,7 +30,14 @@ export const meta: Route.MetaFunction = ({ params }) => {
     image: s.image,
     type: "article",
     jsonLd: [
-      articleLd({ title: s.title, description: s.excerpt, path, image: s.image, date: s.date, author: "Sahas Welfare Society" }),
+      articleLd({
+        title: s.title,
+        description: s.excerpt,
+        path,
+        image: s.image,
+        date: s.date,
+        author: "Sahas Welfare Society",
+      }),
       breadcrumbLd([
         { name: "Home", path: "/" },
         { name: "Stories", path: ROUTES.stories },
@@ -38,7 +51,7 @@ export default function StoryDetailPage() {
   const { slug = "" } = useParams();
   const s = getStory(slug);
   if (!s) return <NotFoundView />;
-  const program = getProgram(s.program);
+  const program = s.program ? getProgram(s.program) : undefined;
   const path = ROUTES.story(s.slug);
   const more = stories.filter((x) => x.slug !== s.slug).slice(0, 3);
 
@@ -54,20 +67,23 @@ export default function StoryDetailPage() {
         />
         <div className="mx-auto mt-8 max-w-3xl text-center">
           {program && (
-            <Link to={ROUTES.program(program.slug)} className="text-sm font-bold tracking-[0.14em] text-accent uppercase hover:underline">
+            <Link
+              to={ROUTES.program(program.slug)}
+              className="text-accent text-sm font-bold tracking-[0.14em] uppercase hover:underline"
+            >
               {program.title}
             </Link>
           )}
           <h1 className="mt-3 text-(length:--text-h1) font-semibold">{s.title}</h1>
-          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-ink-soft">
+          <p className="text-ink-soft mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <span className="flex items-center gap-1">
-              <MapPin aria-hidden className="size-4 text-accent" />
+              <MapPin aria-hidden className="text-accent size-4" />
               {s.location}
             </span>
             <time dateTime={s.date}>{formatDate(s.date)}</time>
           </p>
         </div>
-        <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl shadow-lift">
+        <div className="shadow-lift mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl">
           <Img id={s.image} ratio="16/9" priority sizes="(min-width: 1024px) 64rem, 100vw" />
         </div>
       </header>
@@ -78,20 +94,23 @@ export default function StoryDetailPage() {
           {s.body.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
-          <blockquote className="my-10 rounded-2xl bg-brand-soft p-8 not-italic">
-            <Quote aria-hidden className="size-8 text-accent" />
-            <p className="mt-3 font-display text-2xl leading-snug text-brand-dark">“{s.quote}”</p>
-            <footer className="mt-3 text-sm font-semibold text-ink-soft">— {s.name}</footer>
+          <blockquote className="bg-brand-soft my-10 rounded-2xl p-8 not-italic">
+            <Quote aria-hidden className="text-accent size-8" />
+            <p className="font-display text-brand-dark mt-3 text-2xl leading-snug">“{s.quote}”</p>
+            <footer className="text-ink-soft mt-3 text-sm font-semibold">— {s.name}</footer>
           </blockquote>
-          <p className="text-sm text-ink-soft">
-            Shared with informed consent. Names of minors are changed and photographs are representative.
+          <p className="text-ink-soft text-sm">
+            Shared with informed consent. Names of minors are changed and photographs are
+            representative.
           </p>
-          <div className="mt-8 border-t border-line pt-6">
+          <div className="border-line mt-8 border-t pt-6">
             <ShareButtons path={path} title={s.title} />
           </div>
         </div>
-        <div className="mx-auto mt-12 max-w-3xl rounded-3xl bg-accent-soft p-8 text-center">
-          <h2 className="text-(length:--text-h3) font-semibold">Help write the next story like this</h2>
+        <div className="bg-accent-soft mx-auto mt-12 max-w-3xl rounded-3xl p-8 text-center">
+          <h2 className="text-(length:--text-h3) font-semibold">
+            Help write the next story like this
+          </h2>
           <Button asChild size="lg" className="mt-6">
             <Link to={program ? `${ROUTES.donate}?program=${program.slug}` : ROUTES.donate}>
               <Heart aria-hidden className="fill-current" /> Donate now

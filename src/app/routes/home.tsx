@@ -1,27 +1,24 @@
-import { ArrowRight, Heart, MessageCircle, Newspaper, PlayCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Hand,
+  Handshake,
+  Heart,
+  MessageCircle,
+  Newspaper,
+  PlayCircle,
+} from "lucide-react";
 import { Link } from "react-router";
 import type { Route } from "./+types/home";
-import {
-  CtaBand,
-  FeatureSplit,
-  ImpactLadder,
-  LogoWall,
-  StatStrip,
-} from "~/components/sections/blocks";
-import { PostCard, ProgramCard } from "~/components/sections/cards";
-import { Testimonials } from "~/components/sections/testimonials";
+import { CtaBand, StatStrip } from "~/components/sections/blocks";
 import { Img } from "~/components/shared/img";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
+import { DrivesTimeline, FieldMosaic, WorkMosaic } from "~/features/home/home-sections";
 import { UpdatesSignup } from "~/features/forms/updates-signup";
-import { PressWall } from "~/features/press/press-wall";
 import { VideoWall } from "~/features/videos/video-wall";
-import { posts } from "~/content/blog";
 import { headlineStats } from "~/content/misc";
 import { pressClippings, pressOutlets } from "~/content/press";
-import { programs } from "~/content/programs";
 import { site } from "~/content/site";
-import { stories } from "~/content/stories";
 import { featuredVideos } from "~/content/videos";
 import { ROUTES } from "~/lib/routes";
 import { organizationLd, seo, websiteLd } from "~/lib/seo";
@@ -36,9 +33,34 @@ export const meta: Route.MetaFunction = () =>
     jsonLd: [organizationLd(), websiteLd()],
   });
 
+const WAYS_TO_HELP = [
+  {
+    Icon: Hand,
+    title: "Join a drive",
+    text: "Plant, clean, water and spread the word with us at our next drive in Rohtak. Bring a friend.",
+    href: ROUTES.volunteer,
+    cta: "Volunteer with us",
+    image: "fieldPlantingRow",
+  },
+  {
+    Icon: Heart,
+    title: "Fund the next drive",
+    text: "Your gift helps pay for saplings, medicines for health camps, clean-up kits and material to fill potholes.",
+    href: ROUTES.donate,
+    cta: "Donate",
+    image: "healthCampDoctors",
+  },
+  {
+    Icon: Handshake,
+    title: "Partner with us",
+    text: "Companies in IMT, schools and resident groups can co-host a plantation, health camp or road-safety session.",
+    href: ROUTES.partner,
+    cta: "Partner with Sahas",
+    image: "kargilPlantation",
+  },
+] as const;
+
 export default function HomePage() {
-  const featured = stories[0];
-  const latest = posts.slice(0, 3);
   return (
     <>
       {/* Hero */}
@@ -68,52 +90,71 @@ export default function HomePage() {
               <Link to={ROUTES.volunteer}>Become a volunteer</Link>
             </Button>
           </div>
+          <p className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/80">
+            <span className="inline-flex items-center gap-2 font-semibold text-white">
+              <Newspaper aria-hidden className="text-gold size-4" /> As covered in
+            </span>
+            {pressOutlets.map((o) => (
+              <span key={o} className="font-display text-base font-semibold text-white/90">
+                {o}
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 
       <StatStrip stats={headlineStats} />
 
-      {/* Programs */}
-      <section className="section">
+      {/* Our work */}
+      <section className="section" aria-labelledby="work-heading">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Our work"
-              title="Five programs, one goal: a life of dignity"
-              intro="From evening classes to mobile health camps, our programs work together so families can break the cycle of poverty."
-            />
+            <div className="max-w-2xl">
+              <p className="text-accent mb-3 text-sm font-bold tracking-[0.14em] uppercase">
+                Our work
+              </p>
+              <h2 id="work-heading" className="text-(length:--text-h2) font-semibold">
+                Five ways we show up for Rohtak
+              </h2>
+              <p className="text-ink-soft mt-4 text-(length:--text-lead)">
+                Volunteers on the ground, drive after drive. Here is where our time goes.
+              </p>
+            </div>
             <Button asChild variant="secondary">
               <Link to={ROUTES.programs}>
-                All programs <ArrowRight aria-hidden />
+                All our work <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {programs.slice(0, 3).map((p, i) => (
-              <Reveal key={p.slug} delay={i * 0.05}>
-                <ProgramCard program={p} />
-              </Reveal>
-            ))}
+          <div className="mt-12">
+            <WorkMosaic />
           </div>
         </div>
       </section>
 
-      {/* Featured story */}
-      {featured && (
-        <section className="section bg-white">
-          <div className="container-page">
-            <FeatureSplit
-              eyebrow="Story of change"
-              title={featured.title}
-              text={featured.excerpt}
-              image={featured.image}
-              quote={featured.quote}
-              href={ROUTES.story(featured.slug)}
-              cta="Read her story"
-            />
+      {/* Recent drives, told through press clippings */}
+      <section className="section bg-white" aria-labelledby="drives-heading">
+        <div className="container-page grid gap-12 lg:grid-cols-[1fr_2fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="text-accent mb-3 text-sm font-bold tracking-[0.14em] uppercase">
+              Recent drives · In the news
+            </p>
+            <h2 id="drives-heading" className="text-(length:--text-h2) font-semibold">
+              What we've been up to
+            </h2>
+            <p className="text-ink-soft mt-4 text-(length:--text-lead)">
+              Rohtak's newspapers have reported our drives {pressClippings.length} times so far. Tap
+              a clipping to read it.
+            </p>
+            <Button asChild variant="secondary" className="mt-8">
+              <Link to={`${ROUTES.media}#in-the-news`}>
+                <Newspaper aria-hidden /> All {pressClippings.length} clippings
+              </Link>
+            </Button>
           </div>
-        </section>
-      )}
+          <DrivesTimeline limit={5} />
+        </div>
+      </section>
 
       {/* Watch our work — real Instagram reels */}
       {featuredVideos.length > 0 && (
@@ -143,58 +184,64 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* In the news — newspaper clippings */}
-      <section className="section bg-white" aria-labelledby="news-heading">
+      {/* From the field — photo mosaic */}
+      <section className="section bg-white" aria-labelledby="field-heading">
         <div className="container-page">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-accent mb-3 text-sm font-bold tracking-[0.14em] uppercase">
-                In the news
-              </p>
-              <h2 id="news-heading" className="text-(length:--text-h2) font-semibold">
-                Recognised by the press
-              </h2>
-              <ul
-                className="mt-5 flex flex-wrap gap-x-6 gap-y-2"
-                aria-label="Newspapers that have covered our work"
-              >
-                {pressOutlets.map((o) => (
-                  <li key={o} className="font-display text-ink-soft text-lg font-semibold">
-                    {o}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Button asChild variant="secondary">
-              <Link to={`${ROUTES.media}#in-the-news`}>
-                <Newspaper aria-hidden /> All {pressClippings.length} clippings
-              </Link>
-            </Button>
+          <SectionHeading
+            eyebrow="From the field"
+            title="Real people, real drives"
+            intro="Every photo here was taken by our volunteers at a Sahas drive."
+          />
+          <div className="mt-12">
+            <FieldMosaic />
           </div>
-          <PressWall clippings={pressClippings.slice(0, 3)} filterable={false} className="mt-12" />
         </div>
       </section>
 
-      <ImpactLadder />
-      <Testimonials />
-      <LogoWall />
-
-      {/* Latest news */}
+      {/* Ways to help */}
       <section className="section">
         <div className="container-page">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Latest updates" title="News, guides and insights" />
-            <Button asChild variant="secondary">
-              <Link to={ROUTES.blog}>
-                Visit the blog <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-          </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {latest.map((post) => (
-              <PostCard key={post.slug} post={post} />
+          <SectionHeading
+            eyebrow="Get involved"
+            title="Be part of the next drive"
+            align="center"
+            className="mx-auto"
+          />
+          <ul className="mt-12 grid gap-6 md:grid-cols-3">
+            {WAYS_TO_HELP.map(({ Icon, title, text, href, cta, image }, i) => (
+              <li key={title}>
+                <Reveal
+                  delay={i * 0.05}
+                  className="group border-line shadow-soft hover:shadow-lift relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white transition-shadow"
+                >
+                  <div className="aspect-[3/2] overflow-hidden">
+                    <Img
+                      id={image}
+                      ratio="3/2"
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      alt=""
+                      className="transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <Icon aria-hidden className="text-accent size-7" />
+                    <h3 className="mt-3 text-xl font-semibold">{title}</h3>
+                    <p className="text-ink-soft mt-2 flex-1">{text}</p>
+                    <Link
+                      to={href}
+                      className="text-brand mt-5 inline-flex items-center gap-1.5 font-semibold after:absolute after:inset-0 after:content-['']"
+                    >
+                      {cta}
+                      <ArrowRight
+                        aria-hidden
+                        className="size-4 transition-transform group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </div>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -205,10 +252,10 @@ export default function HomePage() {
             <div>
               <h2 className="flex items-center gap-3 text-(length:--text-h3) font-semibold">
                 <MessageCircle aria-hidden className="size-7 text-[#128C4A]" />
-                Get stories of change on WhatsApp
+                Get updates from the field on WhatsApp
               </h2>
               <p className="text-ink-soft mt-3">
-                One short update a month from the field. Reply STOP anytime to unsubscribe.
+                One short update a month about our latest drives. Reply STOP anytime to unsubscribe.
               </p>
             </div>
             <UpdatesSignup />

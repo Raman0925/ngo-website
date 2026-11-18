@@ -16,11 +16,11 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Our Programs – Education, Health, Women Empowerment & Environment",
+    title: "Our Work – Plantation, Health Camps, Clean-ups, Road Safety & Animal Care",
     description:
-      "Explore Sahas Welfare Society's programs in Haryana: Shiksha (child education), Swasthya (health & nutrition), Sakhi (women's livelihoods), Harit (environment) and Sahyog (emergency relief).",
+      "What Sahas Welfare Society does in Rohtak, Haryana: plantation and sapling care, free health camps, clean-up drives, road safety and care for animals and birds.",
     path: "/programs",
-    image: "hero",
+    image: "fieldTeam",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
@@ -35,7 +35,7 @@ export default function ProgramsPage() {
       <PageHeader
         title="Our programs"
         eyebrow="Our work"
-        intro="Five programs that work together to help children learn, families stay healthy and communities thrive."
+        intro="Five areas where our volunteers show up every week to make Rohtak greener, cleaner, healthier and safer."
         crumbs={crumbs}
       />
       <section className="section">
@@ -49,7 +49,9 @@ export default function ProgramsPage() {
                 onClick={() => setFilter(f)}
                 className={cn(
                   "rounded-full border px-5 py-2 text-sm font-semibold transition-colors",
-                  filter === f ? "border-brand bg-brand text-white" : "border-line bg-white text-ink hover:border-brand",
+                  filter === f
+                    ? "border-brand bg-brand text-white"
+                    : "border-line text-ink hover:border-brand bg-white",
                 )}
               >
                 {f}

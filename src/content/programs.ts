@@ -1,125 +1,135 @@
-import type { Program } from "~/types";
+import type { CauseArea, Program, Stat } from "~/types";
+import { pressClippings } from "./press";
+import { workVideos } from "./videos";
 
+/** Live counts of newspaper reports and field videos for a cause. */
+function coverage(cause: CauseArea): Stat[] {
+  const press = pressClippings.filter((c) => c.topic === cause).length;
+  const videos = workVideos.filter((v) => v.topic === cause).length;
+  return [
+    ...(press
+      ? [{ value: press, label: press === 1 ? "newspaper report" : "newspaper reports" }]
+      : []),
+    ...(videos
+      ? [{ value: videos, label: videos === 1 ? "video from the field" : "videos from the field" }]
+      : []),
+  ];
+}
+
+/**
+ * Sahas' five areas of work. Everything here describes work Sahas has actually done
+ * (see the press clippings in press.ts and the reels in videos.ts). Outcome numbers
+ * come only from published newspaper reports — update them as the work grows.
+ *
+ * `cause` also links each program to the matching press clippings and videos.
+ */
 export const programs: Program[] = [
   {
-    slug: "shiksha-education",
-    title: "Shiksha: Learning for Every Child",
-    cause: "Education",
-    summary:
-      "After-school learning centres, remedial classes and digital literacy that keep children in school and help them learn at grade level.",
-    image: "hero",
-    problem:
-      "In the villages we work in, nearly half of children in Class 5 cannot read a Class 2 text. First-generation learners have no one at home who can help with homework, and many girls drop out after Class 8 because the nearest secondary school is too far.",
-    approach: [
-      "Run 42 Shiksha Kendras (community learning centres) open every evening, taught by trained local youth.",
-      "Use activity-based Teaching at the Right Level (TaRL) methods so every child learns at their own pace.",
-      "Provide bicycles, uniforms and stationery to girls moving to secondary school.",
-      "Set up digital labs with offline content in Hindi and English for Classes 6–10.",
-      "Hold monthly parent meetings so families stay invested in their children's learning.",
-    ],
-    locations: ["Rohtak"],
-    outcomes: [
-      { value: 12400, suffix: "+", label: "children enrolled in Shiksha Kendras" },
-      { value: 78, suffix: "%", label: "can now read a Class 2 text, up from 41%" },
-      { value: 1150, label: "girls supported into secondary school" },
-    ],
-    gallery: ["boyWriting", "booksApple", "childrenPeace", "youthStudying"],
-    sdgs: [4, 5, 10],
-  },
-  {
-    slug: "swasthya-health-nutrition",
-    title: "Swasthya: Health & Nutrition",
-    cause: "Health",
-    summary:
-      "Mobile health camps, anaemia screening and nutrition support for mothers, infants and the elderly in villages without regular access to doctors.",
-    image: "healthWorker",
-    problem:
-      "Over half of women and children in rural Haryana are anaemic. The nearest community health centre can be 20 km away, and families often skip check-ups because a day's travel means a day's lost wages.",
-    approach: [
-      "Run monthly mobile health camps with a doctor, nurse and pharmacist in every partner village.",
-      "Screen pregnant women and adolescent girls for anaemia, and follow up with iron supplementation.",
-      "Train women as Swasthya Sakhis (health friends) to track pregnancies and child growth.",
-      "Distribute take-home nutrition kits to malnourished children under five.",
-    ],
-    locations: ["Rohtak"],
-    outcomes: [
-      { value: 38000, suffix: "+", label: "patients seen in health camps" },
-      { value: 6200, label: "women screened for anaemia" },
-      { value: 92, suffix: "%", label: "institutional deliveries in partner villages" },
-    ],
-    gallery: ["healthWorker", "nutrition", "foodDistribution", "toddlerPlay"],
-    sdgs: [2, 3, 5],
-  },
-  {
-    slug: "sakhi-women-empowerment",
-    title: "Sakhi: Women's Livelihoods",
-    cause: "Women Empowerment",
-    summary:
-      "Self-help groups, skills training and market linkages that help women earn their own income and make decisions for their families.",
-    image: "womenTogether",
-    problem:
-      "Women in our partner villages do most of the household and farm work but rarely control money. Without savings or a skill to sell, they have little say over their own health, their daughters' education or their future.",
-    approach: [
-      "Form and nurture women's self-help groups (SHGs) with regular savings and internal lending.",
-      "Run 3-month tailoring, food processing and beauty-care courses with certified trainers.",
-      "Teach financial literacy: opening bank accounts, using UPI and accessing government schemes.",
-      "Connect SHG products to local markets, fairs and online buyers.",
-    ],
-    locations: ["Rohtak"],
-    outcomes: [
-      { value: 310, label: "self-help groups formed" },
-      { value: 4200, suffix: "+", label: "women trained in a livelihood skill" },
-      { value: 3, suffix: "x", label: "average rise in monthly household savings" },
-    ],
-    gallery: ["womenTogether", "tailoring", "digitalSkills", "farming"],
-    sdgs: [1, 5, 8],
-  },
-  {
-    slug: "harit-environment",
-    title: "Harit: Green Villages",
+    slug: "green-rohtak",
+    title: "Green Rohtak: Plantation & Sapling Care",
     cause: "Environment",
     summary:
-      "Tree plantation, water conservation and school eco-clubs that help villages adapt to heat and falling groundwater.",
-    image: "seedlings",
+      "Plantation drives with schools, sports grounds and residents — and, just as important, coming back every few weeks to weed, water and protect every sapling we plant.",
+    image: "fieldPlanting",
     problem:
-      "Groundwater in parts of Haryana is falling by over a metre a year, and summer temperatures now regularly cross 45°C. Small farmers and the children who walk to school in that heat feel it first.",
+      "Rohtak's summers are getting hotter and its roadsides, school campuses and industrial areas have little shade. Saplings planted at one-day events often die within months because nobody returns to look after them.",
     approach: [
-      "Plant and care for native trees with village panchayats and schools, with a three-year survival commitment.",
-      "Revive village ponds and build rooftop rainwater harvesting at schools.",
-      "Run eco-clubs in government schools that lead waste segregation and plastic-free drives.",
-      "Train farmers in drip irrigation and natural farming practices.",
+      "Plant native saplings with schools, sports clubs and residents — 101 saplings at the government school in Kharak Jatan in a single drive.",
+      "Mark national days with plantations, such as Kargil Vijay Diwas at Oxygen Stadium and Independence Day.",
+      "Return regularly to weed, add manure, water and protect the saplings we planted earlier.",
+      "Adopt green spots like Sahas Chowk in IMT and look after them, with 'Maintained by Sahas' boards.",
+      "Get children involved so they grow up caring for the trees they planted.",
     ],
-    locations: ["Rohtak"],
+    locations: ["IMT Rohtak", "Kharak Jatan", "Oxygen Stadium"],
     outcomes: [
-      { value: 85000, suffix: "+", label: "native saplings planted" },
-      { value: 81, suffix: "%", label: "three-year sapling survival rate" },
-      { value: 24, label: "village ponds revived" },
+      { value: 101, label: "saplings planted at one school in a single drive" },
+      ...coverage("Environment"),
     ],
-    gallery: ["seedlings", "trowel", "farming", "youthGroup"],
-    sdgs: [6, 13, 15],
+    gallery: ["fieldTeam", "childrenPlanting", "fieldWatering", "saplingCare"],
+    sdgs: [11, 13, 15],
   },
   {
-    slug: "sahyog-relief",
-    title: "Sahyog: Emergency Relief",
-    cause: "Relief",
+    slug: "free-health-camps",
+    title: "Free Health Camps",
+    cause: "Health",
     summary:
-      "Rapid food, shelter and hygiene support for families hit by floods, heatwaves and other emergencies.",
-    image: "foodDistribution",
+      "Free check-ups, doctor consultations and medicines for daily-wage workers and villagers who rarely get time off to see a doctor.",
+    image: "healthCampCrowd",
     problem:
-      "When disaster strikes, daily-wage families lose income overnight. They are often the last to receive government help and the first to fall into debt.",
+      "Daily-wage workers waiting at labour chowks and families in nearby villages often put off check-ups, because a trip to a doctor can mean losing a day's wages. Conditions like high blood pressure and diabetes go unnoticed until they become serious.",
     approach: [
-      "Keep pre-positioned relief kits (dry rations, hygiene, tarpaulin) ready in our Rohtak store room.",
-      "Mobilise a 400-strong trained volunteer network within 48 hours.",
-      "Help families access government compensation and rebuild livelihoods after the emergency.",
+      "Bring volunteer doctors to where people already are — the labour chowk on Suncity Road and villages like Morkheri.",
+      "Check blood pressure, blood sugar and weight, and give doctor consultations on the spot.",
+      "Hand out medicines free of cost to those who need them.",
+      "Run youth awareness sessions on staying away from drugs.",
     ],
-    locations: ["Rohtak"],
+    locations: ["Suncity Road, Rohtak", "Morkheri"],
     outcomes: [
-      { value: 21000, suffix: "+", label: "families reached with relief kits" },
-      { value: 48, suffix: " hrs", label: "average response time" },
-      { value: 400, label: "trained relief volunteers" },
+      { value: 297, label: "people given free check-ups at two camps" },
+      { value: 170, label: "daily-wage workers checked at the labour chowk" },
+      ...coverage("Health").slice(0, 1),
     ],
-    gallery: ["foodDistribution", "volunteersPacking", "volunteerTeam", "holdingHands"],
-    sdgs: [1, 2, 11],
+    gallery: ["healthCampDoctors", "healthCampCrowd"],
+    sdgs: [3, 10],
+  },
+  {
+    slug: "clean-city-drives",
+    title: "Clean City Drives",
+    cause: "Cleanliness",
+    summary:
+      "Clean-ups of parks, roundabouts, stadiums and chowks across Rohtak — and asking residents to help keep them clean.",
+    image: "stadiumCleanup",
+    problem:
+      "Plastic and rubbish pile up in public parks, around roundabouts and on sports grounds. Once a place looks neglected, more people dump waste there.",
+    approach: [
+      "Clear plastic waste and overgrown shrubs from public parks and grounds.",
+      "Clean city roundabouts and chowks, such as Sahas Chowk in IMT.",
+      "Restore sports grounds with clean-up drives so people can use them again.",
+      "Talk to residents and shopkeepers about keeping public spaces clean — including a Diwali clean-up 'beyond our homes'.",
+    ],
+    locations: ["IMT Rohtak", "Rohtak city parks"],
+    outcomes: coverage("Cleanliness"),
+    gallery: ["stadiumCleanup", "cleanupBanner", "cleanupFamily", "litteredSteps"],
+    sdgs: [6, 11],
+  },
+  {
+    slug: "safer-roads",
+    title: "Safer Roads",
+    cause: "Road Safety",
+    summary:
+      "Filling dangerous potholes, running seat-belt and helmet drives, and teaching schoolchildren the rules of the road.",
+    image: "potholeTeam",
+    problem:
+      "Potholes on busy roads like the main IMT road cause accidents, especially for two-wheelers at night. Many young riders and drivers still skip helmets and seat belts.",
+    approach: [
+      "Fill dangerous potholes on the main IMT road near the stadium.",
+      "Run road-safety drives that reward drivers who wear seat belts — with a sapling.",
+      "Hold road-safety sessions for schoolchildren.",
+      "Raise road problems with the authorities so they are fixed for good.",
+    ],
+    locations: ["IMT Road, Rohtak", "Rohtak schools"],
+    outcomes: coverage("Road Safety"),
+    gallery: ["potholeTeam", "roadSafetyDrive", "roadSafetyKids", "roadSafetyGroup"],
+    sdgs: [3, 11],
+  },
+  {
+    slug: "animal-and-bird-care",
+    title: "Care for Animals & Birds",
+    cause: "Animal Care",
+    summary:
+      "Bird feeders, water points and food for stray animals — especially through Haryana's hot summers.",
+    image: "birdFeeder",
+    problem:
+      "In summer, stray animals and birds struggle to find water and food on Rohtak's streets and in its industrial areas.",
+    approach: [
+      "Build and put up bird feeders and water bowls on trees.",
+      "Arrange water and food for stray animals during our drives.",
+      "Encourage residents to keep a bowl of water outside their homes and shops.",
+    ],
+    locations: ["IMT Rohtak"],
+    outcomes: coverage("Animal Care"),
+    gallery: ["birdFeeder", "animalFeeding"],
+    sdgs: [15],
   },
 ];
 

@@ -27,7 +27,73 @@ const field = (name: string, alt: string): Omit<ImageAsset, "id"> => ({
   widths: [640, 1280],
 });
 
+/** Still from one of Sahas' Instagram reels (/public/media/reels, 480px wide, portrait 9:16). */
+const reel = (shortcode: string, alt: string): Omit<ImageAsset, "id"> => ({
+  src: `/media/reels/${shortcode}.webp`,
+  alt,
+  credit: "Sahas Welfare Society",
+  license: "Own photography",
+  sourceUrl: `https://www.instagram.com/reel/${shortcode}/`,
+  width: 480,
+  height: 853,
+});
+
 const registry = {
+  /* Own photography — stills from Sahas' Instagram reels (2026) */
+  healthCampDoctors: reel(
+    "Dc8Wyy3OjPD",
+    "Volunteer doctors in white coats standing behind a Sahas banner at a free health camp",
+  ),
+  healthCampCrowd: reel(
+    "DeZMuioOH1S",
+    "Villagers waiting to see a doctor at a Sahas free medical camp",
+  ),
+  stadiumCleanup: reel(
+    "DdgRzCtOof7",
+    "Sahas volunteers with a row of filled rubbish bags after a stadium clean-up",
+  ),
+  cleanupBanner: reel(
+    "DdUEPCfuk8i",
+    "Volunteer holding a Sahas 'Empowering the Community' banner beside collected rubbish bags",
+  ),
+  cleanupFamily: reel(
+    "DdtV_InuxUV",
+    "Volunteers and a young child with a Sahas banner and bags of collected waste",
+  ),
+  litteredSteps: reel("DfcVwdlur-t", "Litter on public steps before a Sahas clean-up"),
+  potholeTeam: reel(
+    "DdOsjYVuqn_",
+    "Sahas volunteers standing beside a freshly filled pothole on the IMT road",
+  ),
+  roadSafetyDrive: reel(
+    "DbiwOHQuIka",
+    "Volunteers at a road-safety drive beside a 'wear your seat belt' banner",
+  ),
+  roadSafetyKids: reel(
+    "DcXcqMgO8Nl",
+    "Schoolchildren at a road-safety awareness session run by Sahas",
+  ),
+  roadSafetyGroup: reel(
+    "DeEkrK6OEAU",
+    "Sahas members gathered on a Rohtak road for a road-safety drive",
+  ),
+  birdFeeder: reel("DcvUtyuOMOa", "A volunteer fixing a bird feeder and water bowl to a tree"),
+  animalFeeding: reel(
+    "Dcqe155Ow21",
+    "A volunteer carrying food and water for stray animals along a roadside",
+  ),
+  childrenPlanting: reel("DcZ98fdOufO", "Schoolchildren planting saplings with a Sahas volunteer"),
+  kargilPlantation: reel(
+    "DbQIZBvOmVT",
+    "Sahas volunteers and young cricketers at the Kargil Vijay Diwas plantation, Oxygen Stadium",
+  ),
+  saplingCare: reel("DfKCcI5u2qU", "Volunteers caring for saplings along a roadside green belt"),
+  maintainedSign: reel(
+    "DfC3MDVu3IY",
+    "A 'Maintained by Sahas' sign beside newly planted trees at a roundabout",
+  ),
+  schoolTalk: reel("DbADwnOu8-_", "Students in a school hall listening to a Sahas awareness talk"),
+
   /* Own photography — plantation drive, IMT Rohtak (July 2026) */
   fieldTeam: field(
     "plantation-drive-01",
