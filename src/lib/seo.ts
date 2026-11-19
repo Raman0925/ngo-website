@@ -34,9 +34,7 @@ export function seo({
   jsonLd = [],
 }: SeoInput): MetaDescriptor[] {
   const fullTitle =
-    path === "/"
-      ? `${site.name} | ${site.tagline} | NGO in Rohtak, Haryana`
-      : `${title} | ${site.name}`;
+    path === "/" ? `${site.name} | ${site.tagline} | NGO in Rohtak` : `${title} | ${site.name}`;
   const url = absoluteUrl(path);
   const og = resolveOgImage(image);
   const tags: MetaDescriptor[] = [

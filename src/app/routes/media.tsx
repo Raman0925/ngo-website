@@ -55,7 +55,7 @@ const pressReleases = [
   },
 ];
 
-const boilerplate = `${site.name} (SAHAS — Spreading Around Happiness And Smiles) is a volunteer-led non-profit founded in ${site.founded} in ${site.contact.address.city}, ${site.contact.address.state}. Its members run plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work, and its work has been covered by Dainik Bhaskar, Punjab Kesari, Amar Ujala and Haribhoomi. Learn more at ${site.url.replace(/^https?:\/\//, "")} or on Instagram @sahas_welfare_society.`;
+const boilerplate = `${site.name} (SAHAS — Spreading Around Happiness And Smiles) is a volunteer-led non-profit founded in ${site.founded} in ${site.contact.address.city}. Its members run plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work, and its work has been covered by Dainik Bhaskar, Punjab Kesari, Amar Ujala and Haribhoomi. Learn more at ${site.url.replace(/^https?:\/\//, "")} or on Instagram @sahas_welfare_society.`;
 
 export default function Media() {
   const [copied, setCopied] = useState(false);

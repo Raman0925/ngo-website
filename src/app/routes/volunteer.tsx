@@ -9,7 +9,7 @@ import { breadcrumbLd, seo } from "~/lib/seo";
 
 export function meta() {
   return seo({
-    title: "Volunteer With an NGO in Rohtak, Haryana",
+    title: "Volunteer With an NGO in Rohtak",
     description:
       "Volunteer with Sahas Welfare Society — teach children, support health camps, join plantation drives in Rohtak, or volunteer remotely with your skills. Certificates for 20+ hours.",
     path: ROUTES.volunteer,

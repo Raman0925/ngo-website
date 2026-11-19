@@ -29,16 +29,16 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "About Us – Our Story, Mission & Vision",
     description:
-      "Sahas Welfare Society is a volunteer-led NGO in Rohtak, Haryana, started in 2026. Read our story, mission and values — plantation drives, free health camps, road safety and clean-ups.",
+      "Sahas Welfare Society is a volunteer-led NGO in Rohtak, started in 2019. Read our story, mission and values — plantation drives, free health camps, road safety and clean-ups.",
     path: "/about",
     image: "handsCircle",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
-/** Real milestones from 2026, verified from our Instagram and newspaper coverage. */
+/** Our founding in 2019, then real milestones from 2026, verified from our Instagram and newspaper coverage. */
 const timeline = [
   {
-    year: "Jun 2026",
+    year: "2019",
     title: "The first step",
     text: "A group of young volunteers in Rohtak comes together as SAHAS — Spreading Around Happiness And Smiles.",
   },
@@ -134,7 +134,7 @@ export default function AboutPage() {
       <PageHeader
         title="Young volunteers, real work, right here in Rohtak"
         eyebrow="About Sahas"
-        intro={`${site.name} is a volunteer-led non-profit based in Rohtak, Haryana. SAHAS stands for "Spreading Around Happiness And Smiles" — and "sahas" also means courage: the courage to step up for our city and its people.`}
+        intro={`${site.name} is a volunteer-led non-profit based in Rohtak since ${site.founded}. SAHAS stands for "Spreading Around Happiness And Smiles" — and "sahas" also means courage: the courage to step up for our city and its people.`}
         crumbs={crumbs}
         image="fieldTeam"
       />

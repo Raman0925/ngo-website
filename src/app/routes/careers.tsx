@@ -16,7 +16,7 @@ import { breadcrumbLd, seo } from "~/lib/seo";
 
 export function meta() {
   return seo({
-    title: "Careers — NGO Jobs in Rohtak, Haryana",
+    title: "Careers — NGO Jobs in Rohtak",
     description:
       "Work with Sahas Welfare Society. Open roles in education, community health and communications in Rohtak, Haryana, plus internships.",
     path: ROUTES.careers,

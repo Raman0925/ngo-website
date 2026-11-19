@@ -9,11 +9,11 @@ export const site = {
   shortName: "Sahas",
   tagline: "Spreading Around Happiness And Smiles.",
   description:
-    "Sahas Welfare Society is a volunteer-led non-profit in Rohtak, Haryana, running plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work since 2026.",
+    "Sahas Welfare Society is a volunteer-led non-profit in Rohtak, running plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work since 2019.",
   url:
     (import.meta.env?.VITE_SITE_URL as string | undefined) ||
     "https://sahas-welfare-society.ramankumarkannaujiya.workers.dev",
-  founded: 2026,
+  founded: 2019,
   mission:
     "To bring people together for hands-on work that keeps our city green and clean, our roads safe and our communities healthy — spreading happiness and smiles along the way.",
   vision:

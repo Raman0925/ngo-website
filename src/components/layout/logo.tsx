@@ -28,7 +28,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
       <span className="leading-none">
         <span
           className={cn(
-            "font-display block text-xl font-semibold",
+            "font-display block text-xl font-semibold uppercase",
             light ? "text-white" : "text-brand",
           )}
         >
