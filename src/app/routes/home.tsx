@@ -27,7 +27,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: site.name,
     description:
-      "Sahas Welfare Society is a volunteer-led NGO in Rohtak running plantation and clean-up drives, free health camps, road-safety campaigns and animal care. Volunteer or donate today.",
+      "Sahas Welfare Society is a volunteer-led NGO running plantation and clean-up drives, free health camps, road-safety campaigns and animal care. Volunteer or donate today.",
     path: "/",
     image: "fieldTeam",
     jsonLd: [organizationLd(), websiteLd()],
@@ -71,7 +71,7 @@ export default function HomePage() {
         </div>
         <div className="container-page py-24 sm:py-32 lg:py-40">
           <p className="text-gold text-sm font-bold tracking-[0.14em] uppercase">
-            NGO in Rohtak · Since {site.founded}
+            NGO · Since {site.founded}
           </p>
           <h1 className="mt-4 max-w-3xl text-(length:--text-display) font-semibold text-white">
             Spreading happiness and smiles across Rohtak.
