@@ -24,7 +24,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Photo & Video Gallery — Our Work in the Field",
     description:
-      "Photos and 40+ videos of Sahas Welfare Society at work — plantation drives, free health camps, road-safety drives and clean-ups across Rohtak, Haryana.",
+      "Photos and 40+ videos of Sahas Welfare Society at work — plantation drives, free health camps, road-safety drives and clean-ups.",
     path: "/gallery",
     image: "fieldTeam",
     jsonLd: [breadcrumbLd(crumbs)],

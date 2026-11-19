@@ -16,9 +16,9 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Events — Charity Runs, Melas and Volunteer Drives in Rohtak",
+    title: "Events — Charity Runs, Melas and Volunteer Drives",
     description:
-      "Join Sahas Welfare Society events in Rohtak, Haryana: Run for Shiksha, Sakhi Mela, plantation drives and more. See upcoming and past events and add them to your calendar.",
+      "Join Sahas Welfare Society events: Run for Shiksha, Sakhi Mela, plantation drives and more. See upcoming and past events and add them to your calendar.",
     path: "/events",
     image: "friendsSunset",
     jsonLd: [breadcrumbLd(crumbs)],

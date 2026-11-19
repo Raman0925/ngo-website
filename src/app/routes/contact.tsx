@@ -10,7 +10,7 @@ import { breadcrumbLd, organizationLd, seo } from "~/lib/seo";
 export function meta() {
   return seo({
     title: "Contact Us",
-    description: `Contact ${site.name} in Rohtak, Haryana. Call or WhatsApp ${site.contact.phone}, email ${site.contact.email}, or send us a message.`,
+    description: `Contact ${site.name}. Call or WhatsApp ${site.contact.phone}, email ${site.contact.email}, or send us a message.`,
     path: ROUTES.contact,
     jsonLd: [
       organizationLd(),

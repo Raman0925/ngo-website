@@ -22,7 +22,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Blog & News — NGO Insights, 80G Tax Tips, CSR and Field Updates",
     description:
-      "Articles from Sahas Welfare Society on giving and 80G tax benefits, CSR in India, girls' education, women's health, self-help groups, water conservation and volunteering in Haryana.",
+      "Articles from Sahas Welfare Society on giving and 80G tax benefits, CSR in India, girls' education, women's health, self-help groups, water conservation and volunteering.",
     path: "/blog",
     image: "library",
     jsonLd: [breadcrumbLd(crumbs)],
@@ -31,7 +31,9 @@ export const meta: Route.MetaFunction = () =>
 const chip = (active: boolean) =>
   cn(
     "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
-    active ? "border-brand bg-brand text-white" : "border-line bg-white text-ink-soft hover:border-brand hover:text-brand",
+    active
+      ? "border-brand bg-brand text-white"
+      : "border-line bg-white text-ink-soft hover:border-brand hover:text-brand",
   );
 
 export default function Blog() {
@@ -41,7 +43,10 @@ export default function Blog() {
   const [tag, setTag] = useState("");
   const [page, setPage] = useState(1);
 
-  const results = useMemo(() => filterPosts(searchPosts(query), category, tag), [query, category, tag]);
+  const results = useMemo(
+    () => filterPosts(searchPosts(query), category, tag),
+    [query, category, tag],
+  );
   const totalPages = Math.max(1, Math.ceil(results.length / PER_PAGE));
   const current = Math.min(page, totalPages);
   const visible = results.slice((current - 1) * PER_PAGE, current * PER_PAGE);
@@ -70,21 +75,24 @@ export default function Blog() {
               <label htmlFor="blog-search" className="sr-only">
                 Search articles
               </label>
-              <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-soft" />
+              <Search
+                aria-hidden
+                className="text-ink-soft pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2"
+              />
               <input
                 id="blog-search"
                 type="search"
                 value={query}
                 onChange={(e) => updateQuery(e.target.value)}
                 placeholder="Search articles, e.g. 80G, CSR, anaemia…"
-                className="h-12 w-full rounded-full border border-line bg-white pr-12 pl-12 focus:ring-2 focus:ring-brand/30 focus:outline-none"
+                className="border-line focus:ring-brand/30 h-12 w-full rounded-full border bg-white pr-12 pl-12 focus:ring-2 focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => updateQuery("")}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-3 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full hover:bg-muted"
+                  className="hover:bg-muted absolute top-1/2 right-3 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full"
                 >
                   <X aria-hidden className="size-4" />
                 </button>
@@ -92,11 +100,19 @@ export default function Blog() {
             </form>
 
             <div>
-              <p className="mb-2 text-sm font-semibold text-ink-soft" id="cat-label">
+              <p className="text-ink-soft mb-2 text-sm font-semibold" id="cat-label">
                 Category
               </p>
               <div className="flex flex-wrap gap-2" role="group" aria-labelledby="cat-label">
-                <button type="button" className={chip(category === "")} aria-pressed={category === ""} onClick={() => { setCategory(""); setPage(1); }}>
+                <button
+                  type="button"
+                  className={chip(category === "")}
+                  aria-pressed={category === ""}
+                  onClick={() => {
+                    setCategory("");
+                    setPage(1);
+                  }}
+                >
                   All
                 </button>
                 {blogCategories.map((c) => (
@@ -117,7 +133,7 @@ export default function Blog() {
             </div>
 
             <div>
-              <p className="mb-2 text-sm font-semibold text-ink-soft" id="tag-label">
+              <p className="text-ink-soft mb-2 text-sm font-semibold" id="tag-label">
                 Tags
               </p>
               <div className="flex flex-wrap gap-2" role="group" aria-labelledby="tag-label">
@@ -139,7 +155,7 @@ export default function Blog() {
             </div>
           </div>
 
-          <p className="mt-8 text-sm text-ink-soft" aria-live="polite">
+          <p className="text-ink-soft mt-8 text-sm" aria-live="polite">
             {results.length} {results.length === 1 ? "article" : "articles"}
             {query && <> matching “{query}”</>}
           </p>
@@ -152,7 +168,9 @@ export default function Blog() {
             </div>
           ) : (
             <div className="mt-6">
-              <EmptyState title="No articles found">Try a different search term or clear the filters.</EmptyState>
+              <EmptyState title="No articles found">
+                Try a different search term or clear the filters.
+              </EmptyState>
             </div>
           )}
 

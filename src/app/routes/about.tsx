@@ -29,7 +29,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "About Us – Our Story, Mission & Vision",
     description:
-      "Sahas Welfare Society is a volunteer-led NGO in Rohtak, started in 2019. Read our story, mission and values — plantation drives, free health camps, road safety and clean-ups.",
+      "Sahas Welfare Society is a volunteer-led NGO started in 2019. Read our story, mission and values — plantation drives, free health camps, road safety and clean-ups.",
     path: "/about",
     image: "handsCircle",
     jsonLd: [breadcrumbLd(crumbs)],

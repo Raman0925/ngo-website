@@ -14,7 +14,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Stories of Change – Real Lives from Our Programs",
     description:
-      "Read real stories of girls who stayed in school, women who started businesses and villages that revived their ponds with Sahas Welfare Society in Haryana.",
+      "Read real stories of girls who stayed in school, women who started businesses and villages that revived their ponds with Sahas Welfare Society.",
     path: "/stories",
     image: "boyPeeking",
     jsonLd: [breadcrumbLd(crumbs)],
@@ -39,9 +39,10 @@ export default function StoriesPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-sm text-ink-soft">
-            Names of children have been changed to protect their privacy. All stories are shared with the informed, written consent of the
-            people featured (and of a parent or guardian for minors), in line with our safeguarding policy.
+          <p className="text-ink-soft mt-10 text-sm">
+            Names of children have been changed to protect their privacy. All stories are shared
+            with the informed, written consent of the people featured (and of a parent or guardian
+            for minors), in line with our safeguarding policy.
           </p>
         </div>
       </section>

@@ -27,7 +27,7 @@ export const meta: Route.MetaFunction = ({ params }) => {
     });
   const path = ROUTES.program(p.slug);
   return seo({
-    title: `${p.title} – ${p.cause} NGO Program in Haryana`,
+    title: `${p.title} – ${p.cause} NGO Program`,
     description: p.summary,
     path,
     image: p.image,

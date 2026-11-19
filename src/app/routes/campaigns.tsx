@@ -13,7 +13,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Campaigns & Appeals – Donate to an Urgent Cause",
     description:
-      "Back an urgent appeal from Sahas Welfare Society: winter relief kits, bicycles for girls to reach secondary school, and one lakh native trees for Haryana. 80G tax benefit available.",
+      "Back an urgent appeal from Sahas Welfare Society: winter relief kits, bicycles for girls to reach secondary school, and one lakh native trees. 80G tax benefit available.",
     path: "/campaigns",
     image: "volunteersPacking",
     jsonLd: [breadcrumbLd(crumbs)],
@@ -37,7 +37,9 @@ export default function CampaignsPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-sm text-ink-soft">Progress figures are updated weekly by our finance team.</p>
+          <p className="text-ink-soft mt-8 text-sm">
+            Progress figures are updated weekly by our finance team.
+          </p>
         </div>
       </section>
     </>

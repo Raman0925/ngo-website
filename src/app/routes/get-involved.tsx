@@ -11,7 +11,7 @@ export function meta() {
   return seo({
     title: "Get Involved — Donate, Volunteer, Partner",
     description:
-      "Ways to support Sahas Welfare Society: donate, volunteer in Rohtak or remotely, partner for CSR, start a fundraiser or join our team.",
+      "Ways to support Sahas Welfare Society: donate, volunteer on the ground or remotely, partner for CSR, start a fundraiser or join our team.",
     path: ROUTES.getInvolved,
     image: "handsCircle",
     jsonLd: [

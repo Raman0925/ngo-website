@@ -18,7 +18,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Our Work – Plantation, Health Camps, Clean-ups, Road Safety & Animal Care",
     description:
-      "What Sahas Welfare Society does in Rohtak, Haryana: plantation and sapling care, free health camps, clean-up drives, road safety and care for animals and birds.",
+      "What Sahas Welfare Society does: plantation and sapling care, free health camps, clean-up drives, road safety and care for animals and birds.",
     path: "/programs",
     image: "fieldTeam",
     jsonLd: [breadcrumbLd(crumbs)],

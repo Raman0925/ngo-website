@@ -9,7 +9,7 @@ export const site = {
   shortName: "Sahas",
   tagline: "Spreading Around Happiness And Smiles.",
   description:
-    "Sahas Welfare Society is a volunteer-led non-profit in Rohtak, running plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work since 2019.",
+    "Sahas Welfare Society is a volunteer-led non-profit running plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work since 2019.",
   url:
     (import.meta.env?.VITE_SITE_URL as string | undefined) ||
     "https://sahas-welfare-society.ramankumarkannaujiya.workers.dev",

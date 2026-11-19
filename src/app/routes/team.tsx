@@ -19,7 +19,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Our Team – Founders, Leadership & Board of Trustees",
     description:
-      "Meet the founders, leadership team, board of trustees and advisors who guide Sahas Welfare Society's work in education, health and women's empowerment in Haryana.",
+      "Meet the founders, leadership team, board of trustees and advisors who guide Sahas Welfare Society's work in education, health and women's empowerment.",
     path: "/about/team",
     jsonLd: [breadcrumbLd(crumbs)],
   });
@@ -45,21 +45,24 @@ export default function TeamPage() {
               <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {members.map((m, i) => (
                   <li key={m.name}>
-                    <Reveal delay={i * 0.04} className="flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-soft">
+                    <Reveal
+                      delay={i * 0.04}
+                      className="border-line shadow-soft flex h-full flex-col rounded-2xl border bg-white p-6"
+                    >
                       <div className="flex items-center gap-4">
                         <Avatar name={m.name} className="size-16" />
                         <div>
                           <h3 className="text-lg font-semibold">{m.name}</h3>
-                          <p className="text-sm font-semibold text-accent">{m.role}</p>
+                          <p className="text-accent text-sm font-semibold">{m.role}</p>
                         </div>
                       </div>
-                      <p className="mt-4 flex-1 text-ink-soft">{m.bio}</p>
+                      <p className="text-ink-soft mt-4 flex-1">{m.bio}</p>
                       {m.linkedin && (
                         <a
                           href={m.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
+                          className="text-brand mt-4 inline-flex items-center gap-2 text-sm font-semibold hover:underline"
                         >
                           <Linkedin aria-hidden className="size-4" />
                           {m.name} on LinkedIn<span className="sr-only"> (opens in a new tab)</span>
@@ -76,7 +79,9 @@ export default function TeamPage() {
       <section className="section bg-brand-soft/60">
         <div className="container-page text-center">
           <h2 className="text-(length:--text-h2) font-semibold">Want to work with us?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-ink-soft">We are always looking for passionate people to join our team.</p>
+          <p className="text-ink-soft mx-auto mt-3 max-w-xl">
+            We are always looking for passionate people to join our team.
+          </p>
           <Button asChild variant="brand" size="lg" className="mt-8">
             <Link to={ROUTES.careers}>See open roles</Link>
           </Button>

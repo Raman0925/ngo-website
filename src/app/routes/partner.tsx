@@ -10,7 +10,7 @@ import { breadcrumbLd, seo } from "~/lib/seo";
 
 export function meta() {
   return seo({
-    title: "CSR Partnerships — Partner with an NGO in Haryana",
+    title: "CSR Partnerships — Partner with Our NGO",
     description:
       "Partner with Sahas Welfare Society for CSR under Section 135 & Schedule VII. CSR-1 registered, 12A/80G, audited accounts and quarterly impact reports. Education, health, women and environment projects.",
     path: ROUTES.partner,
