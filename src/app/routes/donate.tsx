@@ -3,7 +3,12 @@ import { Link } from "react-router";
 import { PageHeader } from "~/components/layout/page-header";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
 import { ImpactLadder } from "~/components/sections/blocks";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "~/components/ui/accordion";
 import { faqs, fundUtilisation } from "~/content/misc";
 import { site } from "~/content/site";
 import { DonateWidget } from "~/features/donate/donate-widget";
@@ -30,10 +35,22 @@ export function meta() {
 }
 
 const trust = [
-  { Icon: BadgeCheck, title: "80G & 12A registered", text: "Tax-exempt, government-registered society" },
-  { Icon: PieChart, title: `${fundUtilisation[0]?.value ?? 86}% to programs`, text: "Audited accounts published every year" },
+  {
+    Icon: BadgeCheck,
+    title: "80G & 12A registered",
+    text: "Tax-exempt, government-registered society",
+  },
+  {
+    Icon: PieChart,
+    title: `${fundUtilisation[0]?.value ?? 86}% to programs`,
+    text: "Audited accounts published every year",
+  },
   { Icon: Lock, title: "Pay securely", text: "Directly from your own UPI or banking app" },
-  { Icon: ShieldCheck, title: "Safeguarding first", text: "Child protection policy in all our work" },
+  {
+    Icon: ShieldCheck,
+    title: "Safeguarding first",
+    text: "Child protection policy in all our work",
+  },
 ];
 
 export default function Donate() {
@@ -59,41 +76,53 @@ export default function Donate() {
               <h2 className="text-(length:--text-h3) font-semibold">Why give to Sahas?</h2>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {trust.map(({ Icon, title, text }) => (
-                  <li key={title} className="rounded-2xl border border-line bg-white p-5 shadow-soft">
-                    <Icon aria-hidden className="size-7 text-brand" />
+                  <li
+                    key={title}
+                    className="border-line shadow-soft rounded-2xl border bg-white p-5"
+                  >
+                    <Icon aria-hidden className="text-brand size-7" />
                     <p className="mt-3 font-semibold">{title}</p>
-                    <p className="mt-1 text-sm text-ink-soft">{text}</p>
+                    <p className="text-ink-soft mt-1 text-sm">{text}</p>
                   </li>
                 ))}
               </ul>
             </Reveal>
 
             <Reveal>
-              <div className="rounded-2xl bg-brand-soft/70 p-6">
+              <div className="bg-brand-soft/70 rounded-2xl p-6">
                 <h2 className="flex items-center gap-2 text-(length:--text-h3) font-semibold">
-                  <FileCheck2 aria-hidden className="size-6 text-brand" />
+                  <FileCheck2 aria-hidden className="text-brand size-6" />
                   Save tax with 80G
                 </h2>
-                <ul className="mt-4 space-y-3 text-ink">
+                <ul className="text-ink mt-4 space-y-3">
                   <li>
-                    Donations to Sahas qualify for a <strong>50% deduction</strong> under Section 80G of the Income Tax Act,
-                    if you file under the <strong>old tax regime</strong>.
+                    Donations to Sahas qualify for a <strong>50% deduction</strong> under Section
+                    80G of the Income Tax Act, if you file under the <strong>old tax regime</strong>
+                    .
+                  </li>
+                  <li>Example: donate ₹10,000 in the 30% slab and you save about ₹1,500 in tax.</li>
+                  <li>
+                    Share your <strong>name as per PAN, PAN and address</strong> so we can report
+                    your donation in Form 10BD.
                   </li>
                   <li>
-                    Example: donate ₹10,000 in the 30% slab and you save about ₹1,500 in tax.
+                    You'll get a receipt within 7 working days, and your{" "}
+                    <strong>Form 10BE certificate by 31 May</strong> after the financial year ends.
                   </li>
                   <li>
-                    Share your <strong>name as per PAN, PAN and address</strong> so we can report your donation in Form 10BD.
+                    Cash donations above ₹2,000 are not eligible — please use UPI or bank transfer.
                   </li>
-                  <li>
-                    You'll get a receipt within 7 working days, and your <strong>Form 10BE certificate by 31 May</strong> after the
-                    financial year ends.
-                  </li>
-                  <li>Cash donations above ₹2,000 are not eligible — please use UPI or bank transfer.</li>
                 </ul>
-                <p className="mt-4 text-xs text-ink-soft">
-                  80G No. {reg.eightyG} · 12A No. {reg.twelveA} · PAN {reg.pan}.{" "}
-                  <Link to={ROUTES.transparency} className="font-semibold text-brand underline">
+                <p className="text-ink-soft mt-4 text-xs">
+                  {[
+                    reg.eightyG && `80G No. ${reg.eightyG}`,
+                    reg.twelveA && `12A No. ${reg.twelveA}`,
+                    reg.pan && `PAN ${reg.pan}`,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                  {(reg.eightyG || reg.twelveA || reg.pan) && ". "}
+                  <Link to={ROUTES.transparency} className="text-brand font-semibold underline">
                     View certificates
                   </Link>
                 </p>
@@ -114,8 +143,15 @@ export default function Donate() {
             title="Questions about giving"
             intro={
               <>
-                Can't find your answer? <Link to={ROUTES.contact} className="font-semibold text-brand underline">Contact us</Link> or
-                see all <Link to={ROUTES.faq} className="font-semibold text-brand underline">FAQs</Link>.
+                Can't find your answer?{" "}
+                <Link to={ROUTES.contact} className="text-brand font-semibold underline">
+                  Contact us
+                </Link>{" "}
+                or see all{" "}
+                <Link to={ROUTES.faq} className="text-brand font-semibold underline">
+                  FAQs
+                </Link>
+                .
               </>
             }
           />

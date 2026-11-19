@@ -7,7 +7,7 @@ import { copyFileSync, existsSync, readdirSync, statSync, writeFileSync } from "
 import { join, relative, sep } from "node:path";
 
 const ROOT = "build/client";
-const SITE_URL = (process.env.VITE_SITE_URL || "https://sahas-welfare-society.ramankumarkannaujiya.workers.dev").replace(/\/$/, "");
+const SITE_URL = (process.env.VITE_SITE_URL || "https://sahaswelfaresociety.in").replace(/\/$/, "");
 const EXCLUDE = new Set(["/thank-you", "/donate/thank-you", "/404"]);
 
 if (!existsSync(ROOT)) {

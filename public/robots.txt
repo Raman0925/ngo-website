@@ -3,4 +3,4 @@ Allow: /
 Disallow: /thank-you
 Disallow: /donate/thank-you
 
-Sitemap: https://sahas-welfare-society.ramankumarkannaujiya.workers.dev/sitemap.xml
+Sitemap: https://sahaswelfaresociety.in/sitemap.xml

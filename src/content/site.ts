@@ -2,7 +2,7 @@ import type { NavGroup, NavLink } from "~/types";
 
 /**
  * Global site settings. Contact details come from Sahas' public banner and Instagram.
- * Registration numbers and bank details are still placeholders marked "(dummy)".
+ * Registration numbers are left empty until the real ones are added; bank details are still placeholders.
  */
 export const site = {
   name: "Sahas Welfare Society",
@@ -47,15 +47,20 @@ export const site = {
     x: "",
     youtube: "",
   },
+  /**
+   * Registration details. Fill in the real values — anything left empty is hidden
+   * on the site (footer, Donate, Transparency and Partner pages).
+   */
   registration: {
-    type: "Society registered under the Haryana Registration and Regulation of Societies Act, 2012 (confirm)",
-    regNo: "HR/018/2012/00000 (dummy)",
-    darpan: "HR/2012/0000000 (dummy)",
-    pan: "AAATS0000X (dummy)",
-    twelveA: "AAATS0000XE20210 (dummy)",
-    eightyG: "AAATS0000XF20210 (dummy)",
-    csr1: "CSR00000000 (dummy)",
-    fcra: "Not applicable",
+    /** e.g. "Society registered under the Haryana Registration and Regulation of Societies Act, 2012" */
+    type: "",
+    regNo: "",
+    darpan: "",
+    pan: "",
+    twelveA: "",
+    eightyG: "",
+    csr1: "",
+    fcra: "",
   },
   bank: {
     accountName: "Sahas Welfare Society",

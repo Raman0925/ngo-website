@@ -41,7 +41,7 @@ export default function TransparencyPage() {
     ["80G approval", r.eightyG],
     ["CSR-1 registration", r.csr1],
     ["FCRA", r.fcra],
-  ];
+  ].filter(([, v]) => v) as [string, string][];
 
   return (
     <>
@@ -61,32 +61,34 @@ export default function TransparencyPage() {
               intro="We keep administration and fundraising costs low so that most of every donation reaches the communities we serve."
             />
           </div>
-          <div className="rounded-3xl bg-white p-8 shadow-soft">
+          <div className="shadow-soft rounded-3xl bg-white p-8">
             <FundChart />
           </div>
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="container-page">
-          <SectionHeading eyebrow="Registration" title="Legal & tax registrations" />
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-line">
-            <table className="w-full text-left text-sm sm:text-base">
-              <caption className="sr-only">Registration numbers of {site.name}</caption>
-              <tbody>
-                {registrations.map(([k, v]) => (
-                  <tr key={k} className="border-b border-line last:border-0 odd:bg-bg">
-                    <th scope="row" className="w-1/3 p-4 font-semibold">
-                      {k}
-                    </th>
-                    <td className="p-4 text-ink-soft">{v}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {registrations.length > 0 && (
+        <section className="section bg-white">
+          <div className="container-page">
+            <SectionHeading eyebrow="Registration" title="Legal & tax registrations" />
+            <div className="border-line mt-8 overflow-x-auto rounded-2xl border">
+              <table className="w-full text-left text-sm sm:text-base">
+                <caption className="sr-only">Registration numbers of {site.name}</caption>
+                <tbody>
+                  {registrations.map(([k, v]) => (
+                    <tr key={k} className="border-line odd:bg-bg border-b last:border-0">
+                      <th scope="row" className="w-1/3 p-4 font-semibold">
+                        {k}
+                      </th>
+                      <td className="text-ink-soft p-4">{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {kinds.map((kind) => {
         const items = reports.filter((rep) => rep.kind === kind);
@@ -100,20 +102,25 @@ export default function TransparencyPage() {
                     <a
                       href={rep.file}
                       download
-                      className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-brand"
+                      className="group border-line shadow-soft hover:border-brand flex items-center gap-4 rounded-2xl border bg-white p-5 transition hover:-translate-y-0.5"
                     >
                       {kind === "Certificate" ? (
-                        <BadgeCheck aria-hidden className="size-8 shrink-0 text-brand" />
+                        <BadgeCheck aria-hidden className="text-brand size-8 shrink-0" />
                       ) : kind === "Policy" ? (
-                        <ShieldCheck aria-hidden className="size-8 shrink-0 text-brand" />
+                        <ShieldCheck aria-hidden className="text-brand size-8 shrink-0" />
                       ) : (
-                        <FileText aria-hidden className="size-8 shrink-0 text-brand" />
+                        <FileText aria-hidden className="text-brand size-8 shrink-0" />
                       )}
                       <span className="flex-1">
                         <span className="block font-semibold">{rep.title}</span>
-                        <span className="block text-sm text-ink-soft">PDF{rep.year !== "—" ? ` · ${rep.year}` : ""}</span>
+                        <span className="text-ink-soft block text-sm">
+                          PDF{rep.year !== "—" ? ` · ${rep.year}` : ""}
+                        </span>
                       </span>
-                      <Download aria-hidden className="size-5 text-accent transition group-hover:translate-y-0.5" />
+                      <Download
+                        aria-hidden
+                        className="text-accent size-5 transition group-hover:translate-y-0.5"
+                      />
                     </a>
                   </li>
                 ))}
@@ -126,13 +133,22 @@ export default function TransparencyPage() {
       <section className="section bg-brand-soft/60">
         <div className="container-page grid gap-8 md:grid-cols-3">
           {[
-            ["Independent board", "Our board of trustees meets quarterly. No trustee receives any remuneration."],
-            ["Annual statutory audit", "Our accounts are audited every year by an independent chartered accountant firm."],
-            ["Zero tolerance", "We have a whistleblower policy — report concerns confidentially to our board chairperson."],
+            [
+              "Independent board",
+              "Our board of trustees meets quarterly. No trustee receives any remuneration.",
+            ],
+            [
+              "Annual statutory audit",
+              "Our accounts are audited every year by an independent chartered accountant firm.",
+            ],
+            [
+              "Zero tolerance",
+              "We have a whistleblower policy — report concerns confidentially to our board chairperson.",
+            ],
           ].map(([t, d]) => (
-            <div key={t} className="rounded-2xl bg-white p-6 shadow-soft">
+            <div key={t} className="shadow-soft rounded-2xl bg-white p-6">
               <h2 className="text-xl font-semibold">{t}</h2>
-              <p className="mt-2 text-ink-soft">{d}</p>
+              <p className="text-ink-soft mt-2">{d}</p>
             </div>
           ))}
         </div>

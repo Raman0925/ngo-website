@@ -26,6 +26,17 @@ const socials = [
 export function Footer() {
   const a = site.contact.address;
   const r = site.registration;
+  const regLine = [
+    r.type,
+    r.regNo && `Reg. No. ${r.regNo}`,
+    r.darpan && `NGO Darpan ${r.darpan}`,
+    r.twelveA && `12A ${r.twelveA}`,
+    r.eightyG && `80G ${r.eightyG}`,
+    r.csr1 && `CSR-1 ${r.csr1}`,
+    r.fcra && `FCRA ${r.fcra}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <footer className="bg-brand-dark text-white/85">
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr]">
@@ -98,10 +109,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-page space-y-2 py-6 text-xs leading-relaxed text-white/70">
-          <p>
-            {r.type}. Reg. No. {r.regNo} · NGO Darpan {r.darpan} · 12A {r.twelveA} · 80G {r.eightyG}{" "}
-            · CSR-1 {r.csr1} · FCRA {r.fcra}.
-          </p>
+          {regLine && <p>{regLine}.</p>}
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved. Donations are eligible
             for tax deduction under Section 80G of the Income Tax Act (old tax regime).
