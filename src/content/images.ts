@@ -75,7 +75,7 @@ const registry = {
   ),
   roadSafetyGroup: reel(
     "DeEkrK6OEAU",
-    "Sahas members gathered on a Rohtak road for a road-safety drive",
+    "Sahas members gathered on a city road for a road-safety drive",
   ),
   birdFeeder: reel("DcvUtyuOMOa", "A volunteer fixing a bird feeder and water bowl to a tree"),
   animalFeeding: reel(
@@ -94,7 +94,7 @@ const registry = {
   ),
   schoolTalk: reel("DbADwnOu8-_", "Students in a school hall listening to a Sahas awareness talk"),
 
-  /* Own photography — plantation drive, IMT Rohtak (July 2026) */
+  /* Own photography — plantation drive, IMT area (July 2026) */
   fieldTeam: field(
     "plantation-drive-01",
     "Sahas volunteers and villagers gathered behind a Sahas banner before a plantation drive",
