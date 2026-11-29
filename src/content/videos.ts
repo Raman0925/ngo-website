@@ -81,7 +81,7 @@ export const workVideos: WorkVideo[] = [
   },
   { id: "DcXcqMgO8Nl", title: "Road-safety awareness session with kids", topic: "Road Safety" },
   { id: "DcEYgx_utcO", title: "Independence Day: awareness and plantation", topic: "Environment" },
-  { id: "Db8aFuiOPF7", title: "Planting roots at IMT Rohtak", topic: "Environment" },
+  { id: "Db8aFuiOPF7", title: "Planting roots at IMT", topic: "Environment" },
   { id: "Dbz74PPuk5w", title: "One month of service, smiles and solidarity", topic: "Community" },
   { id: "DbuQPeCORt9", title: "Sahas in action", topic: "Community" },
   {
@@ -89,7 +89,7 @@ export const workVideos: WorkVideo[] = [
     title: "Road-safety drive: a plant for every seatbelt",
     topic: "Road Safety",
   },
-  { id: "DbdUq56uEpU", title: "Picking up trash at a Rohtak park", topic: "Cleanliness" },
+  { id: "DbdUq56uEpU", title: "Picking up trash at a city park", topic: "Cleanliness" },
   { id: "DbXpRxou0kL", title: "Choose to be a protector", topic: "Environment" },
   {
     id: "DbQIZBvOmVT",
