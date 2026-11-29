@@ -185,17 +185,17 @@ After revival, the pond in Sarsana village held water through the summer for the
   },
   {
     slug: "volunteer-opportunities-hisar-haryana",
-    title: "Volunteer With an NGO in Rohtak, Haryana: Opportunities for Students and Professionals",
+    title: "Volunteer With an NGO in Haryana: Opportunities for Students and Professionals",
     description:
-      "Looking for meaningful volunteer work in Rohtak or remotely? Teaching, health camps, plantation drives, design, writing and more — and how to get started.",
+      "Looking for meaningful volunteer work in Haryana or remotely? Teaching, health camps, plantation drives, design, writing and more — and how to get started.",
     category: "Volunteering",
-    tags: ["volunteer", "Rohtak", "Haryana", "students", "internship"],
+    tags: ["volunteer", "Haryana", "students", "internship"],
     author: "Neha Bansal",
     date: "2026-05-03",
     image: "volunteerShirt",
     body: `Whether you are a college student looking for experience, a professional with a few hours on weekends or a retiree with a lifetime of skills, there is a place for you at Sahas Welfare Society.
 
-## On-ground volunteering in Rohtak district
+## On-ground volunteering
 
 - **Shiksha Kendra tutor.** Teach reading or maths to children for an hour on weekday evenings or weekend mornings.
 - **Health camp support.** Help with registration, crowd management and record-keeping at mobile health camps.
