@@ -10,14 +10,21 @@ export const PRESETS: Record<Frequency, number[]> = {
 
 export const MIN_AMOUNT = 100;
 
-/** Build a UPI deep link that opens any UPI app on mobile with the amount pre-filled. */
+/**
+ * Build a UPI deep link that opens any UPI app on mobile with the amount pre-filled.
+ * Values are percent-encoded (spaces as %20, not "+", which some UPI apps show literally),
+ * keeping the "@" in the UPI ID readable.
+ */
 export function upiLink(amount: number, note: string): string {
-  const params = new URLSearchParams({
+  const params: Record<string, string> = {
     pa: site.bank.upiId,
-    pn: site.bank.accountName,
+    pn: site.bank.upiPayeeName,
     am: String(amount),
     cu: "INR",
     tn: note.slice(0, 50),
-  });
-  return `upi://pay?${params.toString()}`;
+  };
+  const query = Object.entries(params)
+    .map(([key, value]) => `${key}=${encodeURIComponent(value).replaceAll("%40", "@")}`)
+    .join("&");
+  return `upi://pay?${query}`;
 }
