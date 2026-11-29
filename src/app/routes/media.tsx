@@ -38,8 +38,7 @@ const swatches = [
 const pressReleases = [
   {
     date: "2026-10-25",
-    title:
-      "Sahas volunteers clean Sahas Chowk in IMT Rohtak and care for the saplings planted there",
+    title: "Sahas volunteers clean Sahas Chowk in IMT and care for the saplings planted there",
   },
   {
     date: "2026-10-11",
@@ -55,7 +54,7 @@ const pressReleases = [
   },
 ];
 
-const boilerplate = `${site.name} (SAHAS — Spreading Around Happiness And Smiles) is a volunteer-led non-profit founded in ${site.founded} in ${site.contact.address.city}. Its members run plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work, and its work has been covered by Dainik Bhaskar, Punjab Kesari, Amar Ujala and Haribhoomi. Learn more at ${site.url.replace(/^https?:\/\//, "")} or on Instagram @sahas_welfare_society.`;
+const boilerplate = `${site.name} (SAHAS — Spreading Around Happiness And Smiles) is a volunteer-led non-profit founded in ${site.founded} in ${site.contact.address.state}. Its members run plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work, and its work has been covered by Dainik Bhaskar, Punjab Kesari, Amar Ujala and Haribhoomi. Learn more at ${site.url.replace(/^https?:\/\//, "")} or on Instagram @sahas_welfare_society.`;
 
 export default function Media() {
   const [copied, setCopied] = useState(false);
