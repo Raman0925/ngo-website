@@ -9,6 +9,7 @@ import { formatINR } from "~/lib/format";
 import { AmountPicker, FrequencyToggle } from "./amount-picker";
 import { CopyField } from "./copy-field";
 import { MIN_AMOUNT, PRESETS, upiLink, type Frequency } from "./donate-config";
+import upiQrSrc from "./upi-qr.svg";
 
 const GENERAL = "general";
 
@@ -141,9 +142,30 @@ export function DonateWidget() {
             <p className="flex items-center gap-2 font-semibold">
               <Smartphone aria-hidden className="size-4 text-brand" /> UPI
             </p>
+            <figure className="mt-3">
+              <img
+                src={upiQrSrc}
+                alt={`UPI QR code to pay ${site.bank.upiPayeeName} (for ${site.name})`}
+                width={160}
+                height={160}
+                className="size-40 rounded-xl bg-white p-2"
+              />
+              <figcaption className="mt-2 text-xs text-ink-soft">Scan with any UPI app</figcaption>
+            </figure>
             <dl className="mt-2">
               <CopyField label="UPI ID" value={site.bank.upiId} />
+              <div className="py-3">
+                <dt className="text-xs font-semibold tracking-wide text-ink-soft uppercase">
+                  Payee name
+                </dt>
+                <dd className="mt-0.5 text-[0.95rem] text-ink">
+                  {site.bank.upiPayeeName} <span className="text-ink-soft">(for {site.name})</span>
+                </dd>
+              </div>
             </dl>
+            <p className="mt-1 text-xs text-ink-soft">
+              If the UPI app button does not work, scan the QR code or copy the UPI ID.
+            </p>
             <a href={upiLink(amount, `Donation - ${causeName}`)} className="mt-2 hidden text-sm font-semibold text-brand underline sm:inline-block">
               Pay with a UPI app on this device
             </a>
