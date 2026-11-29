@@ -2,7 +2,8 @@ import type { NavGroup, NavLink } from "~/types";
 
 /**
  * Global site settings. Contact details come from Sahas' public banner and Instagram.
- * Registration numbers are left empty until the real ones are added; bank details are still placeholders.
+ * Registration numbers are left empty until the real ones are added; bank account details are
+ * still placeholders (the UPI ID is live).
  */
 export const site = {
   name: "Sahas Welfare Society",
@@ -68,7 +69,17 @@ export const site = {
     ifsc: "SBIN0000000",
     bank: "State Bank of India",
     branch: "Rohtak (dummy)",
-    upiId: "sahaswelfare@sbi",
+    /**
+     * Live UPI ID. If you change it, regenerate the QR code in
+     * src/features/donate/upi-qr.svg so both point to the same account.
+     */
+    upiId: "amitkadian29794-1@okhdfcbank",
+    /**
+     * Name registered on the UPI ID (the bank shows "Amit kadian"). UPI apps display the
+     * bank-verified name before payment, so keep this the same person. Used as the payee name
+     * (pn) in UPI payment links.
+     */
+    upiPayeeName: "Amit Kadian",
   },
   /**
    * Hosted donation page (Razorpay / Stripe / Donorbox). Leave empty until a
