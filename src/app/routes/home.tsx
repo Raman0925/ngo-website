@@ -37,7 +37,7 @@ const WAYS_TO_HELP = [
   {
     Icon: Hand,
     title: "Join a drive",
-    text: "Plant, clean, water and spread the word with us at our next drive in Rohtak. Bring a friend.",
+    text: "Plant, clean, water and spread the word with us at our next drive. Bring a friend.",
     href: ROUTES.volunteer,
     cta: "Volunteer with us",
     image: "fieldPlantingRow",
@@ -74,7 +74,7 @@ export default function HomePage() {
             NGO · Since {site.founded}
           </p>
           <h1 className="mt-4 max-w-3xl text-(length:--text-display) font-semibold text-white">
-            Spreading happiness and smiles across Rohtak.
+            Spreading happiness and smiles in our community.
           </h1>
           <p className="mt-6 max-w-xl text-(length:--text-lead) text-white/90">
             Young volunteers planting trees, running free health camps, making roads safer and
@@ -114,7 +114,7 @@ export default function HomePage() {
                 Our work
               </p>
               <h2 id="work-heading" className="text-(length:--text-h2) font-semibold">
-                Five ways we show up for Rohtak
+                Five ways we show up for our community
               </h2>
               <p className="text-ink-soft mt-4 text-(length:--text-lead)">
                 Volunteers on the ground, drive after drive. Here is where our time goes.
@@ -143,8 +143,8 @@ export default function HomePage() {
               What we've been up to
             </h2>
             <p className="text-ink-soft mt-4 text-(length:--text-lead)">
-              Rohtak's newspapers have reported our drives {pressClippings.length} times so far. Tap
-              a clipping to read it.
+              Local newspapers have reported our drives {pressClippings.length} times so far. Tap a
+              clipping to read it.
             </p>
             <Button asChild variant="secondary" className="mt-8">
               <Link to={`${ROUTES.media}#in-the-news`}>
