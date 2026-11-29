@@ -18,7 +18,7 @@ export const site = {
   mission:
     "To bring people together for hands-on work that keeps our city green and clean, our roads safe and our communities healthy — spreading happiness and smiles along the way.",
   vision:
-    "A greener, healthier and more caring Rohtak, where every citizen takes responsibility for their community.",
+    "A greener, healthier and more caring city, where every citizen takes responsibility for their community.",
   causes: ["Environment", "Health", "Cleanliness", "Road Safety", "Animal Care"],
   contact: {
     email: "welfaresocietysahas@gmail.com",
@@ -68,7 +68,7 @@ export const site = {
     accountNumber: "000000000000",
     ifsc: "SBIN0000000",
     bank: "State Bank of India",
-    branch: "Rohtak (dummy)",
+    branch: "Main branch (dummy)",
     /**
      * Live UPI ID. If you change it, regenerate the QR code in
      * src/features/donate/upi-qr.svg so both point to the same account.
