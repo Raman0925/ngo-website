@@ -17,7 +17,9 @@ Open **`src/content/site.ts`** and replace everything marked dummy:
 
 - Registration numbers (society reg. no., NGO Darpan, PAN, 12A, 80G, CSR-1)
 - Address, email, phone, office hours
-- Bank account and UPI ID (shown on the Donate page)
+- Bank account and UPI ID (shown on the Donate page). The UPI ID is live; `upiPayeeName` must be the
+  name registered on it. If you change the UPI ID, also regenerate the QR code in
+  `src/features/donate/upi-qr.svg` (it encodes `upi://pay` + `pa=<UPI ID>`).
 - Social media links
 - `whatsapp` — the number all forms send to, digits only with country code (currently `917404112023`)
 
