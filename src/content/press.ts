@@ -25,12 +25,11 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "punjab-kesari-2026-10-26-sahas-chowk-plant-care",
     outlet: "Punjab Kesari",
-    edition: "Rohtak Kesari",
     date: "2026-10-26",
     headline: "आई.एम.टी. स्थित साहस चौक पर स्वच्छता व पौध देखभाल अभियान संपन्न",
     title: "Cleanliness and plant-care drive completed at Sahas Chowk, IMT",
     summary:
-      "Volunteers cleared waste around Sahas Chowk in IMT Rohtak, trimmed and watered the saplings planted there and arranged water and food for stray animals.",
+      "Volunteers cleared waste around Sahas Chowk in IMT, trimmed and watered the saplings planted there and arranged water and food for stray animals.",
     topic: "Environment",
     image: clip("punjab-kesari-2026-10-26-sahas-chowk-plant-care", [
       [600, 1002],
@@ -41,7 +40,6 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "bhaskar-2026-10-26-chowk-cleanliness-plant-care",
     outlet: "Dainik Bhaskar",
-    edition: "Rohtak",
     date: "2026-10-26",
     headline: "संस्था ने स्वच्छता व पौधे देखभाल अभियान चलाया",
     title: "Society runs cleanliness and plant-care campaign",
@@ -57,12 +55,11 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "punjab-kesari-2026-10-19-park-cleanliness",
     outlet: "Punjab Kesari",
-    edition: "Rohtak Kesari",
     date: "2026-10-19",
     headline: "पार्क में चलाया स्वच्छता अभियान",
     title: "Cleanliness drive carried out in a local park",
     summary:
-      "The team removed plastic waste and overgrown shrubs from a public park in the IMT area of Rohtak and urged residents to keep public spaces clean.",
+      "The team removed plastic waste and overgrown shrubs from a public park in the IMT area and urged residents to keep public spaces clean.",
     topic: "Cleanliness",
     image: clip("punjab-kesari-2026-10-19-park-cleanliness", [
       [600, 820],
@@ -73,7 +70,6 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "amar-ujala-2026-10-12-health-camp-127",
     outlet: "Amar Ujala",
-    edition: "Rohtak",
     date: "2026-10-12",
     headline: "साहस सोसाइटी ने 127 ग्रामीणों का स्वास्थ्य जांचा",
     title: "Sahas Society checks the health of 127 villagers",
@@ -89,7 +85,6 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "punjab-kesari-2026-10-12-health-camp-127",
     outlet: "Punjab Kesari",
-    edition: "Rohtak Kesari",
     date: "2026-10-12",
     headline: "नि:शुल्क स्वास्थ्य शिविर में 127 लोगों ने करवाई जांच",
     title: "127 people get check-ups at free health camp",
@@ -105,7 +100,6 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "haribhoomi-2026-10-12-health-camp-127",
     outlet: "Haribhoomi",
-    edition: "Rohtak",
     date: "2026-10-12",
     headline: "शिविर में 127 लोगों की हुई जांच, नि:शुल्क दवाइयां भी वितरित की",
     title: "127 people examined at camp, free medicines distributed",
@@ -121,7 +115,6 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "punjab-kesari-2026-10-05-imt-road-potholes",
     outlet: "Punjab Kesari",
-    edition: "Rohtak Kesari",
     date: "2026-10-05",
     headline: "साहस वैलफेयर सोसाइटी के सदस्यों ने भरे आई.एम.टी. मार्ग के गड्ढे",
     title: "Sahas members fill potholes on the IMT road",
@@ -137,7 +130,6 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "punjab-kesari-2026-09-28-environment-cleanliness-drive",
     outlet: "Punjab Kesari",
-    edition: "Rohtak Kesari",
     date: "2026-09-28",
     headline: "सोसाइटी सदस्यों ने पर्यावरण संरक्षण व स्वच्छता को लेकर चलाया विशेष अभियान",
     title: "Members run a special drive for the environment and cleanliness",
@@ -153,7 +145,6 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "bhaskar-2026-09-28-cleanliness-plant-protection",
     outlet: "Dainik Bhaskar",
-    edition: "Rohtak",
     date: "2026-09-28",
     headline: "सोसाइटी का स्वच्छता व पौधा संरक्षण अभियान",
     title: "Society's cleanliness and sapling-protection campaign",
@@ -169,12 +160,11 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "bhaskar-2026-09-07-health-camp-170-workers",
     outlet: "Dainik Bhaskar",
-    edition: "Rohtak",
     date: "2026-09-07",
     headline: "निशुल्क स्वास्थ्य शिविर में 170 मजदूरों को जांचा",
     title: "Free health camp checks 170 daily-wage workers",
     summary:
-      "At the labour chowk on Suncity Road, Rohtak, doctors checked blood pressure, sugar and weight for about 170 workers who rarely get time off for medical care, and gave free medicines.",
+      "At the labour chowk on Suncity Road, doctors checked blood pressure, sugar and weight for about 170 workers who rarely get time off for medical care, and gave free medicines.",
     topic: "Health",
     image: clip("bhaskar-2026-09-07-health-camp-170-workers", [
       [600, 800],
@@ -185,7 +175,6 @@ export const pressClippings: PressClipping[] = [
   {
     slug: "punjab-kesari-2026-07-19-school-plantation-drive",
     outlet: "Punjab Kesari",
-    edition: "Rohtak Kesari",
     date: "2026-07-19",
     headline: "स्कूल परिसर में चलाया स्वच्छता व विशाल पौधारोपण अभियान",
     title: "Cleanliness and mass plantation drive on a school campus",
