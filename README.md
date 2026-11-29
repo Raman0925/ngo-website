@@ -1,6 +1,6 @@
 # Sahas Welfare Society — Website
 
-Production website for **Sahas Welfare Society**, an NGO in Rohtak. Built with React Router v7 (framework mode) + Vite + TypeScript + Tailwind CSS v4. Every page is **prerendered to static HTML** at build time, so search engines see full content without running JavaScript. There is no backend or database — all content lives in typed files in `src/content/`.
+Production website for **Sahas Welfare Society**, an NGO in Haryana. Built with React Router v7 (framework mode) + Vite + TypeScript + Tailwind CSS v4. Every page is **prerendered to static HTML** at build time, so search engines see full content without running JavaScript. There is no backend or database — all content lives in typed files in `src/content/`.
 
 > ⚠️ Organisation details (registration numbers, bank details, team, stats, press) are **dummy placeholders**. Replace them before launch — see [CONTENT_GUIDE.md](./CONTENT_GUIDE.md).
 
