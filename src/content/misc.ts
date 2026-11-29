@@ -94,8 +94,8 @@ export const partners: Partner[] = [
   { name: "GreenField Agro", type: "CSR" },
   { name: "Bharat Fintech", type: "CSR" },
   { name: "The Asha Foundation", type: "Foundation" },
-  { name: "District Administration, Rohtak", type: "Government" },
-  { name: "Gram Panchayats of Rohtak", type: "Community" },
+  { name: "Local District Administration", type: "Government" },
+  { name: "Local Gram Panchayats", type: "Community" },
   { name: "Nirmaan Trust", type: "Foundation" },
   { name: "Sunrise Pharma", type: "CSR" },
 ];
@@ -174,6 +174,8 @@ export const reports: Report[] = [
 
 /* ---------------------------------- Events --------------------------------- */
 
+/** `address` feeds the ICS file, Google Calendar link and Event JSON-LD — for a real upcoming
+ * event, use the full venue address so attendees can find it. */
 export const events: EventItem[] = [
   {
     slug: "run-for-shiksha-2026",
@@ -183,7 +185,7 @@ export const events: EventItem[] = [
     start: "2026-12-13T06:30:00+05:30",
     end: "2026-12-13T10:00:00+05:30",
     venue: "Town Park",
-    address: "Town Park, Rohtak, Haryana",
+    address: "Town Park, Haryana",
     registerUrl: "https://forms.google.com/",
     body: [
       "Lace up for a cause! Choose the 5K fun run or the 10K timed run. Every registration fee goes directly to the Shiksha program.",
@@ -198,7 +200,7 @@ export const events: EventItem[] = [
     start: "2027-01-24T10:00:00+05:30",
     end: "2027-01-25T19:00:00+05:30",
     venue: "Community Hall, Sector 15",
-    address: "Community Hall, Sector 15, Rohtak, Haryana",
+    address: "Community Hall, Sector 15, Haryana",
     body: [
       "Shop handmade clothing, pickles, papads, jute bags and more — all made by members of Sakhi self-help groups.",
       "Entry is free. Corporate buyers can enquire about bulk gifting orders at the help desk.",
@@ -213,7 +215,7 @@ export const events: EventItem[] = [
     start: "2026-07-18T07:00:00+05:30",
     end: "2026-07-19T13:00:00+05:30",
     venue: "12 partner villages",
-    address: "Rohtak district, Haryana",
+    address: "Haryana",
     body: [
       "Thank you to every volunteer, school and panchayat who joined us. Each sapling has been geo-tagged and will be cared for over the next three years.",
     ],
@@ -226,7 +228,7 @@ export const events: EventItem[] = [
     start: "2026-04-12T17:00:00+05:30",
     end: "2026-04-12T20:00:00+05:30",
     venue: "Auditorium, Government College",
-    address: "Rohtak, Haryana",
+    address: "Haryana",
     body: [
       "Children from our Shiksha Kendras performed, and we released our 2025–26 annual report.",
     ],
@@ -243,7 +245,7 @@ export const jobs: Job[] = [
   {
     slug: "program-coordinator-education",
     title: "Program Coordinator – Education",
-    location: "Rohtak, Haryana",
+    location: "Haryana",
     type: "Full-time",
     summary:
       "Lead 15 Shiksha Kendras: train facilitators, track learning outcomes and work with schools and parents.",
@@ -261,7 +263,7 @@ export const jobs: Job[] = [
   {
     slug: "community-health-mobiliser",
     title: "Community Health Mobiliser",
-    location: "Rohtak, Haryana",
+    location: "Haryana",
     type: "Full-time",
     summary:
       "Mobilise communities for health camps and support Swasthya Sakhis in follow-up visits.",
@@ -269,12 +271,12 @@ export const jobs: Job[] = [
       "Plan health camps with village leaders and ASHA workers.",
       "Support Swasthya Sakhis with home visits and record keeping.",
     ],
-    requirements: ["Class 12 pass; ANM/GNM a plus.", "From or familiar with Rohtak district."],
+    requirements: ["Class 12 pass; ANM/GNM a plus.", "From or familiar with the local area."],
   },
   {
     slug: "communications-intern",
     title: "Communications Intern",
-    location: "Rohtak / Remote",
+    location: "Haryana / Remote",
     type: "Internship",
     summary:
       "A 3-month internship writing stories, managing social media and helping with our newsletter.",
@@ -292,7 +294,7 @@ export const gallery: GalleryItem[] = [
   {
     image: "fieldTeam",
     album: "Environment",
-    caption: "Team Sahas before a plantation drive, IMT Rohtak",
+    caption: "Team Sahas before a plantation drive in the IMT area",
   },
   {
     image: "fieldPlanting",
@@ -430,7 +432,7 @@ export const faqs: Faq[] = [
     group: "General",
     question: "Where do you work?",
     answer:
-      "Our work is centred in Rohtak, Haryana — in the IMT area, city parks and roads, and nearby villages such as Morkheri and Kharak Jatan.",
+      "We work in and around the IMT area in Haryana — its parks and roads, and nearby villages such as Morkheri and Kharak Jatan.",
   },
   {
     group: "General",
