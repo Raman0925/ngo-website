@@ -62,7 +62,7 @@ Events automatically move to "Past" after they end.
 
 In `blog/posts-programs.ts` (or `posts-giving.ts`), copy an article and edit:
 
-- `title` — clear and specific; include words people would search for (e.g. "volunteer in Rohtak").
+- `title` — clear and specific; include words people would search for (e.g. "volunteer with an NGO").
 - `description` — 1–2 sentences, 50–200 characters. This is what Google shows under the title.
 - `category` — one of: Education, Health, Women Empowerment, Environment, Giving, Volunteering.
 - `author` — must exactly match a name in `team.ts`.
