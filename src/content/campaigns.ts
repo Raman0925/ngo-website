@@ -41,7 +41,7 @@ export const campaigns: Campaign[] = [
     raised: 1785000,
     donors: 1210,
     deadline: "2027-07-31",
-    program: "green-rohtak",
+    program: "green-drives",
     body: [
       "₹300 plants one native sapling and pays for three years of watering, fencing and care — because a tree that dies in its first summer helps no one.",
       "Every donor receives the GPS location and a photo of their tree after one year.",
