@@ -40,12 +40,12 @@ const timeline = [
   {
     year: "2019",
     title: "The first step",
-    text: "A group of young volunteers in Rohtak comes together as SAHAS — Spreading Around Happiness And Smiles.",
+    text: "A group of young volunteers comes together as SAHAS — Spreading Around Happiness And Smiles.",
   },
   {
     year: "Jul 2026",
     title: "Planting roots",
-    text: "Plantation drives at IMT Rohtak and on Kargil Vijay Diwas at Oxygen Stadium; 101 saplings planted with students at the government school in Kharak Jatan.",
+    text: "Plantation drives in the IMT area and on Kargil Vijay Diwas at Oxygen Stadium; 101 saplings planted with students at the government school in Kharak Jatan.",
   },
   {
     year: "Aug 2026",
@@ -132,9 +132,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        title="Young volunteers, real work, right here in Rohtak"
+        title="Young volunteers, real work, right where we live"
         eyebrow="About Sahas"
-        intro={`${site.name} is a volunteer-led non-profit based in Rohtak since ${site.founded}. SAHAS stands for "Spreading Around Happiness And Smiles" — and "sahas" also means courage: the courage to step up for our city and its people.`}
+        intro={`${site.name} is a volunteer-led non-profit founded in ${site.founded}. SAHAS stands for "Spreading Around Happiness And Smiles" — and "sahas" also means courage: the courage to step up for our city and its people.`}
         crumbs={crumbs}
         image="fieldTeam"
       />
