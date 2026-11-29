@@ -51,7 +51,7 @@ export default function ImpactPage() {
             <SectionHeading
               eyebrow="Where we work"
               title="Rooted in Haryana"
-              intro="Our programs run in six districts of Haryana, with emergency relief extending to Punjab and Himachal Pradesh."
+              intro="Our volunteers work in and around our headquarters, including the nearby villages of Morkheri and Kharak Jatan."
             />
           </div>
           <HaryanaMap />
