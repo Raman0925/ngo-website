@@ -25,14 +25,14 @@ function coverage(cause: CauseArea): Stat[] {
  */
 export const programs: Program[] = [
   {
-    slug: "green-rohtak",
-    title: "Green Rohtak: Plantation & Sapling Care",
+    slug: "green-drives",
+    title: "Green Drives: Plantation & Sapling Care",
     cause: "Environment",
     summary:
       "Plantation drives with schools, sports grounds and residents — and, just as important, coming back every few weeks to weed, water and protect every sapling we plant.",
     image: "fieldPlanting",
     problem:
-      "Rohtak's summers are getting hotter and its roadsides, school campuses and industrial areas have little shade. Saplings planted at one-day events often die within months because nobody returns to look after them.",
+      "Summers are getting hotter, and our roadsides, school campuses and industrial areas have little shade. Saplings planted at one-day events often die within months because nobody returns to look after them.",
     approach: [
       "Plant native saplings with schools, sports clubs and residents — 101 saplings at the government school in Kharak Jatan in a single drive.",
       "Mark national days with plantations, such as Kargil Vijay Diwas at Oxygen Stadium and Independence Day.",
@@ -40,7 +40,7 @@ export const programs: Program[] = [
       "Adopt green spots like Sahas Chowk in IMT and look after them, with 'Maintained by Sahas' boards.",
       "Get children involved so they grow up caring for the trees they planted.",
     ],
-    locations: ["IMT Rohtak", "Kharak Jatan", "Oxygen Stadium"],
+    locations: ["IMT", "Kharak Jatan", "Oxygen Stadium"],
     outcomes: [
       { value: 101, label: "saplings planted at one school in a single drive" },
       ...coverage("Environment"),
@@ -63,7 +63,7 @@ export const programs: Program[] = [
       "Hand out medicines free of cost to those who need them.",
       "Run youth awareness sessions on staying away from drugs.",
     ],
-    locations: ["Suncity Road, Rohtak", "Morkheri"],
+    locations: ["Suncity Road", "Morkheri"],
     outcomes: [
       { value: 297, label: "people given free check-ups at two camps" },
       { value: 170, label: "daily-wage workers checked at the labour chowk" },
@@ -77,7 +77,7 @@ export const programs: Program[] = [
     title: "Clean City Drives",
     cause: "Cleanliness",
     summary:
-      "Clean-ups of parks, roundabouts, stadiums and chowks across Rohtak — and asking residents to help keep them clean.",
+      "Clean-ups of parks, roundabouts, stadiums and chowks across the city — and asking residents to help keep them clean.",
     image: "stadiumCleanup",
     problem:
       "Plastic and rubbish pile up in public parks, around roundabouts and on sports grounds. Once a place looks neglected, more people dump waste there.",
@@ -87,7 +87,7 @@ export const programs: Program[] = [
       "Restore sports grounds with clean-up drives so people can use them again.",
       "Talk to residents and shopkeepers about keeping public spaces clean — including a Diwali clean-up 'beyond our homes'.",
     ],
-    locations: ["IMT Rohtak", "Rohtak city parks"],
+    locations: ["IMT", "City parks"],
     outcomes: coverage("Cleanliness"),
     gallery: ["stadiumCleanup", "cleanupBanner", "cleanupFamily", "litteredSteps"],
     sdgs: [6, 11],
@@ -107,7 +107,7 @@ export const programs: Program[] = [
       "Hold road-safety sessions for schoolchildren.",
       "Raise road problems with the authorities so they are fixed for good.",
     ],
-    locations: ["IMT Road, Rohtak", "Rohtak schools"],
+    locations: ["IMT Road", "Local schools"],
     outcomes: coverage("Road Safety"),
     gallery: ["potholeTeam", "roadSafetyDrive", "roadSafetyKids", "roadSafetyGroup"],
     sdgs: [3, 11],
@@ -120,13 +120,13 @@ export const programs: Program[] = [
       "Bird feeders, water points and food for stray animals — especially through Haryana's hot summers.",
     image: "birdFeeder",
     problem:
-      "In summer, stray animals and birds struggle to find water and food on Rohtak's streets and in its industrial areas.",
+      "In summer, stray animals and birds struggle to find water and food on city streets and in industrial areas.",
     approach: [
       "Build and put up bird feeders and water bowls on trees.",
       "Arrange water and food for stray animals during our drives.",
       "Encourage residents to keep a bowl of water outside their homes and shops.",
     ],
-    locations: ["IMT Rohtak"],
+    locations: ["IMT"],
     outcomes: coverage("Animal Care"),
     gallery: ["birdFeeder", "animalFeeding"],
     sdgs: [15],
