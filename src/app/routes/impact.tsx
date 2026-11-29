@@ -149,7 +149,7 @@ export default function ImpactPage() {
         </div>
       </section>
 
-      <CtaBand title="Help us do more for Rohtak" />
+      <CtaBand title="Help us do more for our community" />
     </>
   );
 }
