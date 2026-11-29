@@ -184,7 +184,7 @@ After revival, the pond in Sarsana village held water through the summer for the
 ₹300 plants and cares for one native tree for three years. Join our next plantation drive as a volunteer, or back the One Lakh Trees campaign.`,
   },
   {
-    slug: "volunteer-opportunities-hisar-haryana",
+    slug: "volunteer-opportunities-haryana",
     title: "Volunteer With an NGO in Haryana: Opportunities for Students and Professionals",
     description:
       "Looking for meaningful volunteer work in Haryana or remotely? Teaching, health camps, plantation drives, design, writing and more — and how to get started.",
