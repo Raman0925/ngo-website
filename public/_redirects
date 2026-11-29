@@ -1,0 +1,4 @@
+# Renamed program page (was /programs/green-rohtak). Static rules match exact paths only,
+# so the trailing-slash variant needs its own line.
+/programs/green-rohtak /programs/green-drives 301
+/programs/green-rohtak/ /programs/green-drives 301
