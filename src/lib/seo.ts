@@ -85,7 +85,7 @@ export function organizationLd(): Record<string, unknown> {
       postalCode: a.postalCode,
       addressCountry: "IN",
     },
-    areaServed: ["Rohtak", "Haryana"],
+    areaServed: ["Haryana"],
     knowsAbout: site.causes,
     sameAs: Object.values(site.social).filter(Boolean),
   };
