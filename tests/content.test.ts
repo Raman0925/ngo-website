@@ -5,6 +5,7 @@ import { campaigns } from "~/content/campaigns";
 import { images } from "~/content/images";
 import { events, faqs, fundUtilisation, gallery, jobs, reports } from "~/content/misc";
 import { programs } from "~/content/programs";
+import { site } from "~/content/site";
 import { stories } from "~/content/stories";
 import { team } from "~/content/team";
 
@@ -136,5 +137,10 @@ describe("content validation", () => {
   it("blog authors are team members", () => {
     const names = new Set(team.map((m) => m.name));
     for (const p of posts) expect(names.has(p.author), `${p.slug} author ${p.author}`).toBe(true);
+  });
+
+  it("UPI details are well-formed", () => {
+    expect(site.bank.upiId).toMatch(/^[\w.-]{2,256}@[a-z][a-z0-9]{1,63}$/i);
+    expect(site.bank.upiPayeeName.trim().length).toBeGreaterThan(1);
   });
 });
