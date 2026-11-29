@@ -36,7 +36,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="theme-color" content="#0f5257" />
         <meta name="author" content={site.name} />
         <meta name="geo.region" content="IN-HR" />
-        <meta name="geo.placename" content={site.contact.address.city} />
+        <meta name="geo.placename" content={site.contact.address.state} />
         <Meta />
         <Links />
       </head>
