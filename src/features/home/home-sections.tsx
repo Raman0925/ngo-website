@@ -210,7 +210,7 @@ export function DrivesTimeline({ limit = 5 }: { limit?: number }) {
 
 const MOSAIC: { id: string; caption: string; tall?: boolean }[] = [
   { id: "kargilPlantation", caption: "Kargil Vijay Diwas plantation, Oxygen Stadium", tall: true },
-  { id: "fieldRow", caption: "Planting a row of saplings, IMT Rohtak" },
+  { id: "fieldRow", caption: "Planting a row of saplings in the IMT area" },
   { id: "healthCampCrowd", caption: "Free medical camp", tall: true },
   { id: "fieldWatering", caption: "Watering every sapling by hand" },
   { id: "cleanupFamily", caption: "A family joins our clean-up drive", tall: true },
