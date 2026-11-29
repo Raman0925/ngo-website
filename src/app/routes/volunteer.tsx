@@ -66,7 +66,7 @@ const roles = [
 const steps = [
   "Send the form below on WhatsApp or email",
   "Our volunteer coordinator calls you within 3 working days",
-  "Attend a 1-hour orientation (online or in Rohtak)",
+  "Attend a 1-hour orientation (online or in person)",
   "Start volunteering — and get a certificate after 20 hours",
 ];
 
