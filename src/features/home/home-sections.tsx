@@ -125,7 +125,7 @@ interface Drive {
 function groupDrives(clippings: PressClipping[]): Drive[] {
   const map = new Map<string, Drive>();
   for (const c of clippings) {
-    const key = `${c.date}|${c.sourceUrl}`;
+    const key = `${c.date}|${c.sourceUrl ?? c.slug}`;
     const drive = map.get(key) ?? { key, date: c.date, clippings: [] };
     drive.clippings.push(c);
     map.set(key, drive);
@@ -137,8 +137,11 @@ function groupDrives(clippings: PressClipping[]): Drive[] {
  * Timeline of recent drives, told through the newspaper clippings that covered them.
  * Each clipping thumbnail opens the full-size reader.
  */
-export function DrivesTimeline({ limit = 5 }: { limit?: number }) {
-  const drives = useMemo(() => groupDrives(pressClippings).slice(0, limit), [limit]);
+export function DrivesTimeline({ limit = 5, exclude }: { limit?: number; exclude?: string }) {
+  const drives = useMemo(
+    () => groupDrives(pressClippings.filter((c) => c.slug !== exclude)).slice(0, limit),
+    [limit, exclude],
+  );
   const items = useMemo(() => drives.flatMap((d) => d.clippings), [drives]);
   const [open, setOpen] = useState<number | null>(null);
 
