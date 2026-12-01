@@ -12,6 +12,26 @@ export const formatNumber = (n: number): string => num.format(n);
 export const formatDate = (iso: string): string => dateFmt.format(new Date(iso));
 export const formatTime = (iso: string): string => timeFmt.format(new Date(iso));
 
+const monthYearFmt = new Intl.DateTimeFormat("en-IN", {
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
+
+/** "YYYY-MM-DD" → "29 November 2026"; "YYYY-MM" (month only) → "November 2026". */
+export function formatPartialDate(date: string): string {
+  return /^\d{4}-\d{2}$/.test(date)
+    ? monthYearFmt.format(new Date(`${date}-15`))
+    : formatDate(date);
+}
+
+/** ISO date → "July 2027". */
+export const formatMonthYear = (iso: string): string => monthYearFmt.format(new Date(iso));
+
+/** 12500000 → "₹1.25 crore". Budgets this size read better in crore than as ₹1,25,00,000. */
+export const formatCrore = (rupees: number): string =>
+  `₹${Number((rupees / 1e7).toFixed(2))} crore`;
+
 /** Estimated reading time in minutes (200 wpm). */
 export function readingTime(text: string): number {
   return Math.max(1, Math.round(text.trim().split(/\s+/).length / 200));
