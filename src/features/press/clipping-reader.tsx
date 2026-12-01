@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, ExternalLink as ExternalIcon } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
 import { LocalImg } from "~/components/shared/local-img";
 import { ExternalLink } from "~/components/shared/misc";
 import { Badge } from "~/components/ui/primitives";
@@ -17,6 +18,21 @@ export function ClippingReader({ items, index, onIndexChange }: ClippingReaderPr
   const item = index === null ? undefined : items[index];
   const count = items.length;
   const go = (delta: number) => index !== null && onIndexChange((index + delta + count) % count);
+
+  // The reader is opened by its parent (no Radix trigger), so return focus to whatever opened it.
+  // Layout effect: runs before Radix moves focus into the dialog.
+  const isOpen = item !== undefined;
+  const returnFocus = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (isOpen) {
+      if (!returnFocus.current && document.activeElement instanceof HTMLElement)
+        returnFocus.current = document.activeElement;
+      return;
+    }
+    const el = returnFocus.current;
+    returnFocus.current = null;
+    if (el?.isConnected) requestAnimationFrame(() => el.focus());
+  }, [isOpen]);
 
   return (
     <Dialog open={item !== undefined} onOpenChange={(open) => !open && onIndexChange(null)}>
