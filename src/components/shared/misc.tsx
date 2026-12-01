@@ -36,15 +36,17 @@ interface SectionHeadingProps {
   align?: "left" | "center";
   className?: string;
   as?: "h1" | "h2";
+  /** id for the heading, so a section can point at it with aria-labelledby. */
+  id?: string;
 }
 
-export function SectionHeading({ eyebrow, title, intro, align = "left", className, as: Tag = "h2" }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, intro, align = "left", className, as: Tag = "h2", id }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
         <p className="mb-3 text-sm font-bold tracking-[0.14em] text-accent uppercase">{eyebrow}</p>
       )}
-      <Tag className="text-(length:--text-h2) font-semibold">{title}</Tag>
+      <Tag id={id} className="text-(length:--text-h2) font-semibold">{title}</Tag>
       {intro && <div className="mt-4 text-(length:--text-lead) text-ink-soft">{intro}</div>}
     </div>
   );
