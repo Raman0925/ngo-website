@@ -105,6 +105,14 @@ In `misc.ts`, find `export const jobs` and copy an entry.
    `summary` (1–2 sentences), `topic`, the `[width, height]` of each file, and `sourceUrl` (the Instagram post).
 5. Run `npm test` — it fails if an image file is missing or the list is out of date order.
 
+### Update the flagship project (home page)
+
+The "Flagship project" block on the home page reads from `src/content/projects.ts`.
+Change `status` as work moves on (e.g. "Phase 1 complete"), and keep the numbers in line with
+the published plan. `clipping` must be the slug of a clipping in `press.ts`. The project also
+appears in the Donate page's "Direct my gift to" list (link: `/donate?campaign=<slug>`).
+`sourceUrl` on a clipping is optional — leave it out if the clipping wasn't posted on Instagram.
+
 ### Add a video (Instagram reel)
 
 1. Copy the reel's shortcode from its link: `instagram.com/reel/`**`Dc8Wyy3OjPD`**`/`.
