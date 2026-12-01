@@ -114,6 +114,11 @@ export const mainNav: NavGroup[] = [
       },
       { label: "Stories of Change", href: "/stories", description: "Real lives, real change" },
       { label: "Campaigns", href: "/campaigns", description: "Urgent appeals you can back today" },
+      {
+        label: "Oxygen Hub project",
+        href: "/projects/oxygen-hub-biodiversity",
+        description: "Our 2-acre forest near IIM Rohtak, with progress updates",
+      },
       { label: "Gallery", href: "/gallery", description: "Photos and videos from the field" },
     ],
   },
