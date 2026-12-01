@@ -23,6 +23,20 @@ const clip = (slug: string, sizes: readonly (readonly [number, number])[]): Loca
 
 export const pressClippings: PressClipping[] = [
   {
+    slug: "haribhoomi-2026-11-30-oxygen-hub-biodiversity",
+    outlet: "Haribhoomi",
+    date: "2026-11-30",
+    headline: "सवा करोड़ की लागत से 'ऑक्सीजन हब बायोडायवर्सिटी' का निर्माण कार्य जारी",
+    title: "Work under way on the ₹1.25 crore 'Oxygen Hub Biodiversity' project",
+    summary:
+      "Sahas is developing an Oxygen Hub of about 25,000 trees in phases, with the first phase due by July 2027. Members held a special plantation drive at the project site.",
+    topic: "Environment",
+    image: clip("haribhoomi-2026-11-30-oxygen-hub-biodiversity", [
+      [600, 426],
+      [971, 690],
+    ]),
+  },
+  {
     slug: "punjab-kesari-2026-10-26-sahas-chowk-plant-care",
     outlet: "Punjab Kesari",
     date: "2026-10-26",
