@@ -1,8 +1,9 @@
 import { ExternalLink as ExternalIcon, Heart, Landmark, Mail, MessageCircle, Smartphone } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "~/components/ui/button";
 import { campaigns } from "~/content/campaigns";
+import { flagshipProject } from "~/content/projects";
 import { site } from "~/content/site";
 import { formatMessage, mailtoUrl, whatsappUrl } from "~/lib/contact-links";
 import { formatINR } from "~/lib/format";
@@ -13,6 +14,12 @@ import upiQrSrc from "./upi-qr.svg";
 
 const GENERAL = "general";
 
+/** Specific causes a donor can direct their gift to: the flagship project, then campaigns. */
+const CAUSES = [
+  { slug: flagshipProject.slug, title: flagshipProject.name },
+  ...campaigns.map((c) => ({ slug: c.slug, title: c.title })),
+];
+
 /**
  * Donation flow without a payment gateway:
  * 1. choose frequency, amount and cause → 2. pay by UPI / bank transfer →
@@ -20,20 +27,27 @@ const GENERAL = "general";
  */
 export function DonateWidget() {
   const [params] = useSearchParams();
-  const initialCampaign = campaigns.some((c) => c.slug === params.get("campaign")) ? (params.get("campaign") ?? GENERAL) : GENERAL;
 
   const [frequency, setFrequency] = useState<Frequency>("one-time");
   const [preset, setPreset] = useState<number>(2000);
   const [custom, setCustom] = useState("");
-  const [cause, setCause] = useState(initialCampaign);
+  // Start from the prerendered default so hydration matches; the effect below applies ?campaign=.
+  const [cause, setCause] = useState(GENERAL);
   const [showBank, setShowBank] = useState(false);
   const bankRef = useRef<HTMLDivElement>(null);
+
+  // The page is prerendered without a query string, so apply ?campaign= after mount. (Setting it
+  // in the initial state leaves the prerendered <select> showing the default after hydration.)
+  const campaignParam = params.get("campaign");
+  useEffect(() => {
+    setCause(campaignParam && CAUSES.some((c) => c.slug === campaignParam) ? campaignParam : GENERAL);
+  }, [campaignParam]);
 
   const customNum = Number(custom);
   const customValid = custom !== "" && Number.isFinite(customNum) && customNum >= MIN_AMOUNT;
   const invalid = custom !== "" && !customValid;
   const amount = customValid ? Math.round(customNum) : preset;
-  const causeName = cause === GENERAL ? "Where it's needed most" : (campaigns.find((c) => c.slug === cause)?.title ?? "General");
+  const causeName = cause === GENERAL ? "Where it's needed most" : (CAUSES.find((c) => c.slug === cause)?.title ?? "General");
   const freqLabel = frequency === "monthly" ? "Monthly" : "One-time";
 
   const message = useMemo(
@@ -88,7 +102,7 @@ export function DonateWidget() {
             className="mt-1.5 w-full cursor-pointer rounded-xl border border-line bg-white px-4 py-3 text-base focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none"
           >
             <option value={GENERAL}>Where it's needed most</option>
-            {campaigns.map((c) => (
+            {CAUSES.map((c) => (
               <option key={c.slug} value={c.slug}>
                 {c.title}
               </option>
