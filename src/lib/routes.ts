@@ -11,8 +11,11 @@ export const ROUTES = {
   story: (slug: string) => `/stories/${slug}`,
   campaigns: "/campaigns",
   campaign: (slug: string) => `/campaigns/${slug}`,
+  project: (slug: string) => `/projects/${slug}`,
   getInvolved: "/get-involved",
   donate: "/donate",
+  /** Donate page with a cause (project or campaign) pre-selected. */
+  donateFor: (slug: string) => `/donate?campaign=${slug}`,
   donateThanks: "/donate/thank-you",
   volunteer: "/volunteer",
   partner: "/partner",
