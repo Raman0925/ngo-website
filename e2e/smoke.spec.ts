@@ -118,3 +118,31 @@ test("gallery videos: embeddable reels play in place, others link to Instagram",
   await expect(external).toHaveAttribute("href", /instagram\.com\/reel\//);
   await expect(external).toHaveAttribute("target", "_blank");
 });
+
+test("project page shows status, milestones and updates", async ({ page }) => {
+  await page.goto("/projects/oxygen-hub-biodiversity");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Oxygen Hub Biodiversity");
+  await expect(page.getByText("2 of 5 milestones done")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Milestones" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "More than 200 saplings planted" })).toBeVisible();
+
+  const report = page.getByRole("button", { name: /read the newspaper report/i });
+  await report.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: /oxygen hub biodiversity/i })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(report).toBeFocused();
+
+  const hero = page.locator("section").first();
+  await expect(hero.getByRole("link", { name: /donate to this project/i })).toHaveAttribute(
+    "href",
+    "/donate?campaign=oxygen-hub-biodiversity",
+  );
+});
+
+test("home page links to the project page", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /follow the progress/i }).click();
+  await expect(page).toHaveURL(/\/projects\/oxygen-hub-biodiversity$/);
+});
