@@ -69,9 +69,40 @@ test("newspaper clippings open in the full-size reader", async ({ page }) => {
   await news.getByRole("listitem").first().getByRole("button").click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("heading")).toBeVisible();
+  // The newest clipping has no Instagram post, so no link; the next one has.
+  await expect(dialog.getByRole("link", { name: /view on instagram/i })).toHaveCount(0);
+  await page.keyboard.press("ArrowRight");
   await expect(dialog.getByRole("link", { name: /view on instagram/i })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+});
+
+test("home page features the flagship project with its press report", async ({ page }) => {
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "Oxygen Hub Biodiversity" });
+  await expect(section.getByRole("heading", { name: "Oxygen Hub Biodiversity" })).toBeVisible();
+  await expect(section.getByText("₹1.25 crore")).toBeVisible();
+  await expect(section.getByRole("link", { name: /support the project/i })).toHaveAttribute(
+    "href",
+    "/donate?campaign=oxygen-hub-biodiversity",
+  );
+  await section.getByRole("button", { name: /read the report/i }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: /oxygen hub biodiversity/i })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
+test("donate links pre-select their cause", async ({ page }) => {
+  // Direct visit (prerendered page + query string)
+  await page.goto("/donate?campaign=oxygen-hub-biodiversity");
+  await expect(page.getByLabel("Direct my gift to")).toHaveValue("oxygen-hub-biodiversity");
+  // In-app navigation from the home page
+  await page.goto("/");
+  await page.getByRole("link", { name: /support the project/i }).click();
+  await expect(page).toHaveURL(/\/donate\?campaign=oxygen-hub-biodiversity$/);
+  await expect(page.getByLabel("Direct my gift to")).toHaveValue("oxygen-hub-biodiversity");
 });
 
 test("gallery videos: embeddable reels play in place, others link to Instagram", async ({
