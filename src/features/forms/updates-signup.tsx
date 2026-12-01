@@ -33,7 +33,7 @@ export function UpdatesSignup({ tone = "light" }: { tone?: "light" | "dark" }) {
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? `${id}-error` : undefined}
           className={cn(
-            "h-12 min-w-0 flex-1 rounded-full px-5 text-base focus:ring-2 focus:outline-none",
+            "h-12 min-w-0 rounded-full px-5 sm:flex-1 text-base focus:ring-2 focus:outline-none",
             dark ? "bg-white/10 text-white placeholder:text-white/70 focus:ring-gold" : "border border-line bg-white text-ink focus:ring-brand/30",
           )}
           {...register("name")}
