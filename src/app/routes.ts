@@ -13,6 +13,7 @@ export default [
   route("stories/:slug", "routes/story-detail.tsx"),
   route("campaigns", "routes/campaigns.tsx"),
   route("campaigns/:slug", "routes/campaign-detail.tsx"),
+  route("projects/:slug", "routes/project-detail.tsx"),
   route("get-involved", "routes/get-involved.tsx"),
   route("donate", "routes/donate.tsx"),
   route("donate/thank-you", "routes/donate-thank-you.tsx"),
