@@ -185,8 +185,28 @@ export interface PressClipping {
   summary: string;
   topic: WorkTopic;
   image: LocalImage;
-  /** Where the clipping was shared (our Instagram post). */
-  sourceUrl: string;
+  /** Where the clipping was shared (our Instagram post), if it was. */
+  sourceUrl?: string;
+}
+
+/** A large, multi-phase project featured on the home page. */
+export interface Project {
+  slug: string;
+  name: string;
+  /** One short line on where the work stands, e.g. "Work underway". */
+  status: string;
+  summary: string;
+  /** Longer-term outcome, in plain words. */
+  outcome: string;
+  /** Total budget in rupees. */
+  budget: number;
+  trees: number;
+  /** ISO date by which the first phase should be complete. */
+  phaseOneBy: string;
+  /** Expected CO₂ absorbed per year once the trees are grown, in tonnes. */
+  co2TonnesPerYear: number;
+  /** Slug of the press clipping that reported the project. */
+  clipping: string;
 }
 
 /** An Instagram reel showing our work. Cover lives at /media/reels/<id>.webp. */
