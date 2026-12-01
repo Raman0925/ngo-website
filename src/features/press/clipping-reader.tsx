@@ -55,12 +55,14 @@ export function ClippingReader({ items, index, onIndexChange }: ClippingReaderPr
                 <time dateTime={item.date}>{formatDate(item.date)}</time>
               </p>
               <DialogDescription className="leading-relaxed">{item.summary}</DialogDescription>
-              <ExternalLink
-                href={item.sourceUrl}
-                className="text-brand inline-flex items-center gap-2 text-sm font-semibold underline"
-              >
-                View on Instagram <ExternalIcon aria-hidden className="size-4" />
-              </ExternalLink>
+              {item.sourceUrl && (
+                <ExternalLink
+                  href={item.sourceUrl}
+                  className="text-brand inline-flex items-center gap-2 text-sm font-semibold underline"
+                >
+                  View on Instagram <ExternalIcon aria-hidden className="size-4" />
+                </ExternalLink>
+              )}
               <div className="border-line mt-auto flex items-center justify-between gap-3 border-t pt-4">
                 <span className="text-ink-soft text-sm">
                   {index + 1} / {count}
