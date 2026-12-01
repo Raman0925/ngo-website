@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "~/components/ui/button";
 import { campaigns } from "~/content/campaigns";
-import { flagshipProject } from "~/content/projects";
+import { projects } from "~/content/projects";
 import { site } from "~/content/site";
 import { formatMessage, mailtoUrl, whatsappUrl } from "~/lib/contact-links";
 import { formatINR } from "~/lib/format";
@@ -14,9 +14,9 @@ import upiQrSrc from "./upi-qr.svg";
 
 const GENERAL = "general";
 
-/** Specific causes a donor can direct their gift to: the flagship project, then campaigns. */
+/** Specific causes a donor can direct their gift to: projects, then campaigns. */
 const CAUSES = [
-  { slug: flagshipProject.slug, title: flagshipProject.name },
+  ...projects.map((p) => ({ slug: p.slug, title: p.name })),
   ...campaigns.map((c) => ({ slug: c.slug, title: c.title })),
 ];
 
