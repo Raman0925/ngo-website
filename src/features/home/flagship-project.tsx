@@ -1,4 +1,4 @@
-import { ArrowRight, Handshake, Heart, Newspaper } from "lucide-react";
+import { ArrowRight, Heart, Newspaper } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { LocalImg } from "~/components/shared/local-img";
@@ -7,25 +7,16 @@ import { Button } from "~/components/ui/button";
 import { pressClippings } from "~/content/press";
 import { flagshipProject as project } from "~/content/projects";
 import { ClippingReader } from "~/features/press/clipping-reader";
-import { formatDate, formatNumber } from "~/lib/format";
+import { formatCrore, formatDate, formatMonthYear, formatNumber } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
 
-const monthYear = new Intl.DateTimeFormat("en-IN", {
-  month: "long",
-  year: "numeric",
-  timeZone: "Asia/Kolkata",
-});
-
-/** "₹1.25 crore" — budgets this size read better in crore than as ₹1,25,00,000. */
-const crore = (rupees: number) => `₹${Number((rupees / 1e7).toFixed(2))} crore`;
-
 const facts = [
-  { value: crore(project.budget), label: "Project budget" },
+  { value: formatCrore(project.budget), label: "Project budget" },
   { value: `~${formatNumber(project.trees)}`, label: "Trees to be planted" },
-  { value: monthYear.format(new Date(project.phaseOneBy)), label: "First phase due" },
+  { value: formatMonthYear(project.phaseOneBy), label: "First phase due" },
   {
     value: `~${formatNumber(project.co2TonnesPerYear)}`,
-    label: "Tonnes of CO₂ absorbed a year, once grown",
+    label: "Est. tonnes of CO₂ absorbed a year, once grown",
   },
 ];
 
@@ -78,38 +69,32 @@ export function FlagshipProject() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button asChild size="lg">
-                  <Link to={`${ROUTES.donate}?campaign=${project.slug}`}>
+                  <Link to={ROUTES.donateFor(project.slug)}>
                     <Heart aria-hidden className="fill-current" /> Support the project
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="secondary">
-                  <Link to={ROUTES.partner}>
-                    <Handshake aria-hidden /> Partner / CSR
+                  <Link to={ROUTES.project(project.slug)}>
+                    Follow the progress <ArrowRight aria-hidden />
                   </Link>
                 </Button>
               </div>
             </div>
 
             {clipping && (
-              <div className="bg-brand-dark flex flex-col justify-center gap-5 p-5 sm:p-10">
+              // One real button; its ::after covers the panel so the clipping image is clickable too.
+              <div className="group bg-brand-dark relative flex flex-col justify-center gap-5 p-5 sm:p-10">
                 <p className="text-gold flex items-center gap-2 text-sm font-semibold">
                   <Newspaper aria-hidden className="size-4" /> In the news
                 </p>
-                {/* Mouse/touch shortcut only: "Read the report" below is the accessible control. */}
-                <button
-                  type="button"
-                  tabIndex={-1}
-                  aria-hidden
-                  onClick={() => setOpen(clippingIndex)}
-                  className="group shadow-lift block overflow-hidden rounded-xl bg-white text-left"
-                >
+                <div className="shadow-lift overflow-hidden rounded-xl bg-white">
                   <LocalImg
                     image={clipping.image}
                     alt=""
                     sizes="(min-width: 1024px) 40vw, 92vw"
                     className="h-auto transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
                   />
-                </button>
+                </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-white/85">
                   <span>
                     <span className="font-semibold text-white">{clipping.outlet}</span> ·{" "}
@@ -118,7 +103,7 @@ export function FlagshipProject() {
                   <button
                     type="button"
                     onClick={() => setOpen(clippingIndex)}
-                    className="focus-visible:ring-gold inline-flex items-center gap-1.5 rounded font-semibold text-white underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                    className="focus-visible:ring-gold inline-flex items-center gap-1.5 rounded font-semibold text-white underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:ring-2 focus-visible:outline-none"
                   >
                     Read the report <ArrowRight aria-hidden className="size-4" />
                   </button>
