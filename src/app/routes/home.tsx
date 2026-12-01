@@ -13,11 +13,13 @@ import { CtaBand, StatStrip } from "~/components/sections/blocks";
 import { Img } from "~/components/shared/img";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
+import { FlagshipProject } from "~/features/home/flagship-project";
 import { DrivesTimeline, FieldMosaic, WorkMosaic } from "~/features/home/home-sections";
 import { UpdatesSignup } from "~/features/forms/updates-signup";
 import { VideoWall } from "~/features/videos/video-wall";
 import { headlineStats } from "~/content/misc";
 import { pressClippings, pressOutlets } from "~/content/press";
+import { flagshipProject } from "~/content/projects";
 import { site } from "~/content/site";
 import { featuredVideos } from "~/content/videos";
 import { ROUTES } from "~/lib/routes";
@@ -105,6 +107,8 @@ export default function HomePage() {
 
       <StatStrip stats={headlineStats} />
 
+      <FlagshipProject />
+
       {/* Our work */}
       <section className="section" aria-labelledby="work-heading">
         <div className="container-page">
@@ -152,7 +156,8 @@ export default function HomePage() {
               </Link>
             </Button>
           </div>
-          <DrivesTimeline limit={5} />
+          {/* The flagship project's report is already shown in its own section above. */}
+          <DrivesTimeline limit={5} exclude={flagshipProject.clipping} />
         </div>
       </section>
 
