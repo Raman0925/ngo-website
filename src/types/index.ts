@@ -189,24 +189,65 @@ export interface PressClipping {
   sourceUrl?: string;
 }
 
-/** A large, multi-phase project featured on the home page. */
+export type MilestoneStatus = "done" | "current" | "upcoming";
+
+export interface ProjectMilestone {
+  label: string;
+  /** When it happened or is due, as shown to visitors (e.g. "November 2026", "By July 2027"). */
+  when: string;
+  detail: string;
+  status: MilestoneStatus;
+}
+
+export interface ProjectUpdate {
+  /** "YYYY-MM-DD", or "YYYY-MM" when only the month is known. Newest first. */
+  date: string;
+  title: string;
+  body: string;
+  /** Slug of a press clipping about this update, if any. */
+  clipping?: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
-  /** One short line on where the work stands, e.g. "Work underway". */
+  /** One short line on where the work stands, e.g. "Planting under way". */
   status: string;
+  /** Short summary used on the home page. */
   summary: string;
+  /** Search-result title and description (keep the title under ~45 characters). */
+  seo: { title: string; description: string };
+  /** Slug of the program this project belongs to (used in the breadcrumb). */
+  program?: string;
+  /** One or two sentences under the project page title. */
+  intro: string;
   /** Longer-term outcome, in plain words. */
   outcome: string;
   /** Total budget in rupees. */
   budget: number;
   trees: number;
+  areaAcres: number;
   /** ISO date by which the first phase should be complete. */
   phaseOneBy: string;
   /** Expected CO₂ absorbed per year once the trees are grown, in tonnes. */
   co2TonnesPerYear: number;
   /** Slug of the press clipping that reported the project. */
   clipping: string;
+  /** Saplings planted so far. `asOf` is a "YYYY-MM-DD" date. */
+  planted: { count: number; atLeast: boolean; asOf: string };
+  location: { label: string; address: string; mapsUrl: string };
+  /** "The idea" — short paragraphs. */
+  idea: string[];
+  benefits: { icon: "air" | "shade" | "wildlife" | "soil"; title: string; text: string }[];
+  plantGroups: {
+    icon: "tall" | "fruit" | "other";
+    name: string;
+    examples: string[];
+    text: string;
+  }[];
+  milestones: ProjectMilestone[];
+  updates: ProjectUpdate[];
+  faqs: { question: string; answer: string }[];
 }
 
 /** An Instagram reel showing our work. Cover lives at /media/reels/<id>.webp. */
