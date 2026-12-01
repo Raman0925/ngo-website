@@ -19,6 +19,17 @@ export function whatsappUrl(text: string, number: string = site.contact.whatsapp
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
+/** WhatsApp link asking how to help at a project site. */
+export function projectVolunteerUrl(projectName: string): string {
+  return whatsappUrl(
+    formatMessage(`I'd like to help at the ${projectName} project`, {
+      Project: projectName,
+      "I can help with": "Planting / watering / spreading the word",
+      Name: "____",
+    }),
+  );
+}
+
 export function mailtoUrl(subject: string, body: string, to: string = site.contact.email): string {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\*/g, ""))}`;
 }
