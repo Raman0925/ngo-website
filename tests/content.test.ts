@@ -6,12 +6,22 @@ import { images } from "~/content/images";
 import { events, faqs, fundUtilisation, gallery, jobs, reports } from "~/content/misc";
 import { pressClippings } from "~/content/press";
 import { programs } from "~/content/programs";
-import { flagshipProject } from "~/content/projects";
+import { flagshipProject, projects } from "~/content/projects";
 import { site } from "~/content/site";
 import { stories } from "~/content/stories";
 import { team } from "~/content/team";
 
 const imageKeys = new Set(Object.keys(images));
+/** A real calendar date in "YYYY-MM-DD" form (rejects 2026-11-31, 2026-13-01, times). */
+const isIsoDate = (s: string) => {
+  const d = new Date(s);
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(s) &&
+    !Number.isNaN(d.getTime()) &&
+    d.toISOString().slice(0, 10) === s
+  );
+};
+const isIsoMonth = (s: string) => /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "slug must be kebab-case");
 const imageKey = z.string().refine(
   (k) => imageKeys.has(k),
@@ -156,6 +166,47 @@ describe("content validation", () => {
       campaigns.some((c) => c.slug === p.slug),
       "slug clashes with a campaign",
     ).toBe(false);
+  });
+
+  it.each(projects.map((p) => [p.slug, p] as const))("project %s is consistent", (_, p) => {
+    expect(p.trees).toBeGreaterThan(0);
+    expect(p.planted.count).toBeGreaterThanOrEqual(0);
+    expect(p.planted.count).toBeLessThanOrEqual(p.trees);
+    expect(isIsoDate(p.planted.asOf), p.planted.asOf).toBe(true);
+    expect(isIsoDate(p.phaseOneBy), p.phaseOneBy).toBe(true);
+    expect(p.location.mapsUrl).toMatch(/^https:\/\/www\.google\.com\/maps\//);
+    expect(p.seo.title.length, "SEO title (site name is appended)").toBeLessThanOrEqual(45);
+    expect(p.seo.description.length).toBeLessThanOrEqual(160);
+    if (p.program)
+      expect(
+        programs.some((x) => x.slug === p.program),
+        p.program,
+      ).toBe(true);
+    // Updates: real "YYYY-MM-DD" or "YYYY-MM" dates, newest first, clippings exist.
+    for (const u of p.updates) {
+      expect(isIsoDate(u.date) || isIsoMonth(u.date), u.date).toBe(true);
+      if (u.clipping)
+        expect(
+          pressClippings.some((c) => c.slug === u.clipping),
+          u.clipping,
+        ).toBe(true);
+    }
+    const dates = p.updates.map((u) => u.date);
+    expect([...dates].sort().reverse()).toEqual(dates);
+    // Milestones run done → current → upcoming.
+    const order = { done: 0, current: 1, upcoming: 2 } as const;
+    const ranks = p.milestones.map((m) => order[m.status]);
+    expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);
+  });
+
+  it("project slugs are unique and don't clash with campaigns", () => {
+    const slugs = projects.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const s of slugs)
+      expect(
+        campaigns.some((c) => c.slug === s),
+        s,
+      ).toBe(false);
   });
 
   it("UPI details are well-formed", () => {
