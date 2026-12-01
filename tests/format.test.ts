@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatINR, formatNumber, percent, readingTime } from "~/lib/format";
+import {
+  formatCrore,
+  formatDate,
+  formatINR,
+  formatMonthYear,
+  formatNumber,
+  formatPartialDate,
+  percent,
+  readingTime,
+} from "~/lib/format";
 
 describe("format", () => {
   it("formats rupees with Indian grouping", () => {
@@ -13,6 +22,14 @@ describe("format", () => {
 
   it("formats dates in IST", () => {
     expect(formatDate("2026-12-13T06:30:00+05:30")).toBe("13 December 2026");
+  });
+
+  it("formats crore, month-year and month-only dates", () => {
+    expect(formatCrore(12_500_000)).toBe("₹1.25 crore");
+    expect(formatCrore(10_000_000)).toBe("₹1 crore");
+    expect(formatMonthYear("2027-07-31")).toBe("July 2027");
+    expect(formatPartialDate("2026-11")).toBe("November 2026");
+    expect(formatPartialDate("2026-11-29")).toBe("29 November 2026");
   });
 
   it("estimates reading time with a 1-minute minimum", () => {
