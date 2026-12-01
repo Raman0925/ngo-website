@@ -4,7 +4,9 @@ import { posts } from "~/content/blog";
 import { campaigns } from "~/content/campaigns";
 import { images } from "~/content/images";
 import { events, faqs, fundUtilisation, gallery, jobs, reports } from "~/content/misc";
+import { pressClippings } from "~/content/press";
 import { programs } from "~/content/programs";
+import { flagshipProject } from "~/content/projects";
 import { site } from "~/content/site";
 import { stories } from "~/content/stories";
 import { team } from "~/content/team";
@@ -137,6 +139,23 @@ describe("content validation", () => {
   it("blog authors are team members", () => {
     const names = new Set(team.map((m) => m.name));
     for (const p of posts) expect(names.has(p.author), `${p.slug} author ${p.author}`).toBe(true);
+  });
+
+  it("flagship project has sane facts and links to a real press clipping", () => {
+    const p = flagshipProject;
+    expect(p.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    expect(p.budget).toBeGreaterThan(0);
+    expect(p.trees).toBeGreaterThan(0);
+    expect(p.co2TonnesPerYear).toBeGreaterThan(0);
+    expect(Number.isNaN(Date.parse(p.phaseOneBy))).toBe(false);
+    expect(
+      pressClippings.some((c) => c.slug === p.clipping),
+      p.clipping,
+    ).toBe(true);
+    expect(
+      campaigns.some((c) => c.slug === p.slug),
+      "slug clashes with a campaign",
+    ).toBe(false);
   });
 
   it("UPI details are well-formed", () => {
