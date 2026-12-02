@@ -1,8 +1,12 @@
 name: CI
 
+# Two sites:
+#   develop → staging    (sahas-welfare-society-staging.ramankumarkannaujiya.workers.dev)
+#   main    → production (sahaswelfaresociety.in)
+# New work goes to develop first; release it by merging develop into main.
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
 
 concurrency:
@@ -26,8 +30,11 @@ jobs:
         run: npm run lint
       - name: Unit tests
         run: npm test
+      # Test the full site, including staging-only content.
       - name: Build (prerender all routes + sitemap)
         run: npm run build
+        env:
+          VITE_SITE_ENV: staging
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Smoke tests
@@ -39,8 +46,38 @@ jobs:
           path: build/client
           retention-days: 7
 
+  deploy-staging:
+    # Every push to develop updates the staging site, after every check passes.
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    environment:
+      name: staging
+      url: https://sahas-welfare-society-staging.ramankumarkannaujiya.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build (staging)
+        run: npm run build
+        env:
+          VITE_SITE_ENV: staging
+      - name: Deploy to Cloudflare Workers (staging)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --env staging
+
   deploy:
-    # Ship to Cloudflare only after every check passes on a push to main.
+    # Every push to main updates the live site, after every check passes.
     needs: verify
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -50,7 +87,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: production
-      url: https://sahas-welfare-society.ramankumarkannaujiya.workers.dev
+      url: https://sahaswelfaresociety.in
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,9 +95,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build
+      - name: Build (production)
         run: npm run build
-      - name: Deploy to Cloudflare Workers
+        env:
+          VITE_SITE_ENV: production
+          VITE_SITE_URL: https://sahaswelfaresociety.in
+      - name: Check the build is safe for the live site
+        run: |
+          if grep -q '^Disallow: /$' build/client/robots.txt; then
+            echo "::error::robots.txt blocks all crawlers - this is a staging build"; exit 1
+          fi
+          if grep -q 'X-Robots-Tag' build/client/_headers; then
+            echo "::error::_headers sets noindex - this is a staging build"; exit 1
+          fi
+      - name: Deploy to Cloudflare Workers (production)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
