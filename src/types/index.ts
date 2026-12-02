@@ -187,6 +187,8 @@ export interface PressClipping {
   image: LocalImage;
   /** Where the clipping was shared (our Instagram post), if it was. */
   sourceUrl?: string;
+  /** Show on the staging site only, not the live site (see src/lib/env.ts). */
+  stagingOnly?: boolean;
 }
 
 export type MilestoneStatus = "done" | "current" | "upcoming";
@@ -248,6 +250,8 @@ export interface Project {
   milestones: ProjectMilestone[];
   updates: ProjectUpdate[];
   faqs: { question: string; answer: string }[];
+  /** Show on the staging site only, not the live site (see src/lib/env.ts). */
+  stagingOnly?: boolean;
 }
 
 /** An Instagram reel showing our work. Cover lives at /media/reels/<id>.webp. */
