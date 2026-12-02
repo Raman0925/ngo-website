@@ -153,6 +153,8 @@ describe("content validation", () => {
 
   it("flagship project has sane facts and links to a real press clipping", () => {
     const p = flagshipProject;
+    expect(p, "flagship project (unit tests see staging-only content)").toBeDefined();
+    if (!p) return;
     expect(p.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     expect(p.budget).toBeGreaterThan(0);
     expect(p.trees).toBeGreaterThan(0);
