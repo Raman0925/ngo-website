@@ -17,6 +17,10 @@ const oxygenHub: Project = {
   stagingOnly: true,
   slug: "oxygen-hub-biodiversity",
   name: "Oxygen Hub Biodiversity",
+  nav: {
+    label: "Oxygen Hub project",
+    description: "Our 2-acre forest near IIM Rohtak, with progress updates",
+  },
   status: "Planting under way",
   summary:
     "A dense forest of about 25,000 trees on 2 acres, planted in phases. Our members are pooling their own resources to build it, and your support helps it grow.",
@@ -161,5 +165,5 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-/** The project featured on the home page, if it's on this site. */
-export const flagshipProject: Project | undefined = getProject(oxygenHub.slug);
+/** The project featured on the home page: the first one on this site, if any. */
+export const flagshipProject: Project | undefined = projects[0];
