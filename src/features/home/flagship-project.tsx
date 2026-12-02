@@ -5,12 +5,12 @@ import { LocalImg } from "~/components/shared/local-img";
 import { Reveal } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
 import { pressClippings } from "~/content/press";
-import { flagshipProject as project } from "~/content/projects";
 import { ClippingReader } from "~/features/press/clipping-reader";
 import { formatCrore, formatDate, formatMonthYear, formatNumber } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
+import type { Project } from "~/types";
 
-const facts = [
+const factsFor = (project: Project) => [
   { value: formatCrore(project.budget), label: "Project budget" },
   { value: `~${formatNumber(project.trees)}`, label: "Trees to be planted" },
   { value: formatMonthYear(project.phaseOneBy), label: "First phase due" },
@@ -24,7 +24,8 @@ const facts = [
  * Home-page feature for the flagship project: the key facts, how to help, and the newspaper
  * report as proof. The clipping opens in the same reader as the rest of our press coverage.
  */
-export function FlagshipProject() {
+export function FlagshipProject({ project }: { project: Project }) {
+  const facts = factsFor(project);
   const clippingIndex = pressClippings.findIndex((c) => c.slug === project.clipping);
   const clipping = pressClippings[clippingIndex];
   const [open, setOpen] = useState<number | null>(null);
