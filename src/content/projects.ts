@@ -1,3 +1,4 @@
+import { SHOW_STAGING_CONTENT } from "../lib/env";
 import type { Project } from "~/types";
 
 /**
@@ -12,6 +13,8 @@ import type { Project } from "~/types";
  * 3. If a milestone is finished, set its status to "done" and the next one to "current".
  */
 const oxygenHub: Project = {
+  // Staging only until the team approves it for the live site.
+  stagingOnly: true,
   slug: "oxygen-hub-biodiversity",
   name: "Oxygen Hub Biodiversity",
   status: "Planting under way",
@@ -151,11 +154,12 @@ const oxygenHub: Project = {
   ],
 };
 
-export const projects: Project[] = [oxygenHub];
+/** Projects on this site (staging-only ones are left out of the live site). */
+export const projects: Project[] = [...(SHOW_STAGING_CONTENT ? [oxygenHub] : [])];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-/** The project featured on the home page. */
-export const flagshipProject = oxygenHub;
+/** The project featured on the home page, if it's on this site. */
+export const flagshipProject: Project | undefined = getProject(oxygenHub.slug);
