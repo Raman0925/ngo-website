@@ -1,3 +1,4 @@
+import { getProject } from "./projects";
 import type { NavGroup, NavLink } from "~/types";
 
 /**
@@ -11,9 +12,7 @@ export const site = {
   tagline: "Spreading Around Happiness And Smiles.",
   description:
     "Sahas Welfare Society is a volunteer-led non-profit running plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work since 2019.",
-  url:
-    (import.meta.env?.VITE_SITE_URL as string | undefined) ||
-    "https://sahas-welfare-society.ramankumarkannaujiya.workers.dev",
+  url: (import.meta.env?.VITE_SITE_URL as string | undefined) || "https://sahaswelfaresociety.in",
   founded: 2019,
   mission:
     "To bring people together for hands-on work that keeps our city green and clean, our roads safe and our communities healthy — spreading happiness and smiles along the way.",
@@ -114,11 +113,16 @@ export const mainNav: NavGroup[] = [
       },
       { label: "Stories of Change", href: "/stories", description: "Real lives, real change" },
       { label: "Campaigns", href: "/campaigns", description: "Urgent appeals you can back today" },
-      {
-        label: "Oxygen Hub project",
-        href: "/projects/oxygen-hub-biodiversity",
-        description: "Our 2-acre forest near IIM Rohtak, with progress updates",
-      },
+      // Only where the project is published (it's staging-only for now).
+      ...(getProject("oxygen-hub-biodiversity")
+        ? [
+            {
+              label: "Oxygen Hub project",
+              href: "/projects/oxygen-hub-biodiversity",
+              description: "Our 2-acre forest near IIM Rohtak, with progress updates",
+            },
+          ]
+        : []),
       { label: "Gallery", href: "/gallery", description: "Photos and videos from the field" },
     ],
   },
