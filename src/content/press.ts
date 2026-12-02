@@ -1,3 +1,4 @@
+import { SHOW_STAGING_CONTENT } from "../lib/env";
 import type { LocalImage, PressClipping } from "~/types";
 
 /**
@@ -21,9 +22,12 @@ const clip = (slug: string, sizes: readonly (readonly [number, number])[]): Loca
   };
 };
 
-export const pressClippings: PressClipping[] = [
+/** Staging only: shown on the staging site, left out of the live site (see src/lib/env.ts). */
+const stagingClippings: PressClipping[] = [
   {
     slug: "haribhoomi-2026-11-30-oxygen-hub-biodiversity",
+    // Goes live together with the Oxygen Hub project (see projects.ts).
+    stagingOnly: true,
     outlet: "Haribhoomi",
     date: "2026-11-30",
     headline: "सवा करोड़ की लागत से 'ऑक्सीजन हब बायोडायवर्सिटी' का निर्माण कार्य जारी",
@@ -36,6 +40,9 @@ export const pressClippings: PressClipping[] = [
       [971, 690],
     ]),
   },
+];
+
+const liveClippings: PressClipping[] = [
   {
     slug: "punjab-kesari-2026-10-26-sahas-chowk-plant-care",
     outlet: "Punjab Kesari",
@@ -199,6 +206,11 @@ export const pressClippings: PressClipping[] = [
     sourceUrl: INSTAGRAM,
   },
 ];
+
+export const pressClippings: PressClipping[] = [
+  ...(SHOW_STAGING_CONTENT ? stagingClippings : []),
+  ...liveClippings,
+].sort((a, b) => b.date.localeCompare(a.date));
 
 /** Unique outlets that have covered us, in order of first appearance. */
 export const pressOutlets = [...new Set(pressClippings.map((c) => c.outlet))];
