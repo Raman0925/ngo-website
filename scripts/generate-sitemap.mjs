@@ -1,13 +1,23 @@
 /**
  * Post-build step:
  *  1. Scans build/client for prerendered index.html files and writes sitemap.xml.
- *  2. Copies build/client/404/index.html → build/client/404.html for static hosts.
+ *  2. On non-production builds (staging), blocks search engines via robots.txt and _headers.
+ *  3. Copies build/client/404/index.html → build/client/404.html for static hosts.
  */
-import { copyFileSync, existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  copyFileSync,
+  existsSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const ROOT = "build/client";
 const SITE_URL = (process.env.VITE_SITE_URL || "https://sahaswelfaresociety.in").replace(/\/$/, "");
+// Same rule as src/lib/env.ts: a build without VITE_SITE_ENV counts as production.
+const SITE_ENV = process.env.VITE_SITE_ENV || "production";
 const EXCLUDE = new Set(["/thank-you", "/donate/thank-you", "/404"]);
 
 if (!existsSync(ROOT)) {
@@ -55,6 +65,13 @@ ${paths
 
 writeFileSync(join(ROOT, "sitemap.xml"), xml);
 console.log(`[sitemap] wrote ${paths.length} URLs to ${ROOT}/sitemap.xml`);
+
+// Keep staging (and any other non-production build) out of search engines.
+if (SITE_ENV !== "production") {
+  writeFileSync(join(ROOT, "robots.txt"), "User-agent: *\nDisallow: /\n");
+  appendFileSync(join(ROOT, "_headers"), "\n/*\n  X-Robots-Tag: noindex, nofollow\n");
+  console.log(`[sitemap] ${SITE_ENV} build: robots.txt blocks all crawlers, X-Robots-Tag: noindex`);
+}
 
 const notFound = join(ROOT, "404", "index.html");
 if (existsSync(notFound)) {
