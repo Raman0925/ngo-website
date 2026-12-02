@@ -213,6 +213,8 @@ export interface ProjectUpdate {
 export interface Project {
   slug: string;
   name: string;
+  /** Link to the project page in the "Our Work" menu. */
+  nav?: { label: string; description: string };
   /** One short line on where the work stands, e.g. "Planting under way". */
   status: string;
   /** Short summary used on the home page. */

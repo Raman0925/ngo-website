@@ -1,4 +1,4 @@
-import { getProject } from "./projects";
+import { projects } from "./projects";
 import type { NavGroup, NavLink } from "~/types";
 
 /**
@@ -113,16 +113,12 @@ export const mainNav: NavGroup[] = [
       },
       { label: "Stories of Change", href: "/stories", description: "Real lives, real change" },
       { label: "Campaigns", href: "/campaigns", description: "Urgent appeals you can back today" },
-      // Only where the project is published (it's staging-only for now).
-      ...(getProject("oxygen-hub-biodiversity")
-        ? [
-            {
-              label: "Oxygen Hub project",
-              href: "/projects/oxygen-hub-biodiversity",
-              description: "Our 2-acre forest near IIM Rohtak, with progress updates",
-            },
-          ]
-        : []),
+      // Project pages, from projects.ts (staging-only projects aren't on the live site).
+      ...projects.flatMap((p) =>
+        p.nav
+          ? [{ label: p.nav.label, href: `/projects/${p.slug}`, description: p.nav.description }]
+          : [],
+      ),
       { label: "Gallery", href: "/gallery", description: "Photos and videos from the field" },
     ],
   },

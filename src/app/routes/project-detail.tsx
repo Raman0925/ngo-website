@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router";
-import type { Route } from "./+types/project-detail";
+import { type MetaFunction, useParams } from "react-router";
 import { NotFoundView } from "~/components/layout/not-found-view";
 import { SectionHeading } from "~/components/shared/misc";
 import {
@@ -37,13 +36,16 @@ function projectCrumbs(p: Project) {
   ];
 }
 
-export const meta: Route.MetaFunction = ({ params }) => {
-  const p = getProject(params.slug);
+// Plain MetaFunction (not the generated Route type): this route is left out of builds without
+// projects, so its generated types may not exist.
+export const meta: MetaFunction = ({ params }) => {
+  const slug = params.slug ?? "";
+  const p = getProject(slug);
   if (!p)
     return seo({
       title: "Page not found",
       description: "This project could not be found.",
-      path: ROUTES.project(params.slug),
+      path: ROUTES.project(slug),
       noindex: true,
     });
   return seo({
