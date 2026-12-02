@@ -10,8 +10,14 @@ import type { LocalImage, PressClipping } from "~/types";
 const INSTAGRAM = "https://www.instagram.com/sahas_welfare_society";
 const post = (shortcode: string) => `${INSTAGRAM}/p/${shortcode}/`;
 
-/** Build a LocalImage for a clipping. `sizes` = [width, height] of each variant, smallest first. */
-const clip = (slug: string, sizes: readonly (readonly [number, number])[]): LocalImage => {
+/**
+ * Build a LocalImage for a clipping. `sizes` = [width, height] of each variant, smallest first.
+ * Marked side-effect free so production builds can drop calls for staging-only clippings.
+ */
+const clip = /* @__NO_SIDE_EFFECTS__ */ (
+  slug: string,
+  sizes: readonly (readonly [number, number])[],
+): LocalImage => {
   const largest = sizes[sizes.length - 1];
   if (!largest) throw new Error(`Clipping "${slug}" needs at least one image size`);
   return {
