@@ -96,18 +96,41 @@ Every image is in one registry: `src/content/images.ts`. Change the `src`, `alt`
 - `sitemap.xml` is generated after each build from the prerendered pages; `robots.txt` points to it.
 - Set `VITE_SITE_URL` to the final domain before the production build so canonical URLs and the sitemap are correct.
 
+## Staging and production
+
+There are two sites, each deployed by CI (`.github/workflows/ci.yml`) after every check passes:
+
+| Branch    | Site       | Address                                                                |
+| --------- | ---------- | ---------------------------------------------------------------------- |
+| `develop` | Staging    | https://sahas-welfare-society-staging.ramankumarkannaujiya.workers.dev |
+| `main`    | Production | https://sahaswelfaresociety.in                                         |
+
+1. Make every change on `develop` first and check it on the staging site.
+2. To release, merge `develop` into `main` (open a pull request from `develop` to `main`).
+
+Staging shows a "Staging site" bar and is kept out of search engines (`robots.txt`, `X-Robots-Tag`
+and a robots meta tag).
+
+**Staging-only content.** Content marked `stagingOnly: true` (in `src/content/projects.ts` and the
+`stagingClippings` list in `src/content/press.ts`) appears on staging but is left out of production
+builds entirely. To publish it, remove `stagingOnly` (move a clipping into `liveClippings`), merge to
+`develop`, check staging, then release to `main`. The rule lives in `src/lib/env.ts` and
+`vite.config.ts`; a build with no `VITE_SITE_ENV` counts as production, so nothing leaks by accident.
+
 ## Deploying to Cloudflare
 
-The site deploys as static assets on Cloudflare Workers (`wrangler.jsonc`):
+The site deploys as static assets on Cloudflare Workers (`wrangler.jsonc`). CI normally does this;
+to deploy by hand:
 
 ```bash
-npx wrangler login        # once
-npm run deploy            # build + wrangler deploy
+npx wrangler login                                          # once
+VITE_SITE_ENV=staging npm run build && npx wrangler deploy --env staging   # staging
+npm run deploy                                              # production
 ```
 
 - `public/_headers` sets security headers (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy) and long-term caching for `/assets/*`.
 - Unknown URLs serve `404.html` (`not_found_handling: "404-page"`).
-- To use a custom domain, add it in the Cloudflare dashboard (Workers → sahas-welfare-society → Settings → Domains & Routes) and update `VITE_SITE_URL` and `public/robots.txt`.
+- The production domains (sahaswelfaresociety.in and www) are attached in the Cloudflare dashboard (Workers → sahas-welfare-society → Domains).
 
 The same `build/client` folder also works on Netlify, Vercel or Cloudflare Pages.
 
