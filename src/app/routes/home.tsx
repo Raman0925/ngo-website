@@ -107,7 +107,7 @@ export default function HomePage() {
 
       <StatStrip stats={headlineStats} />
 
-      <FlagshipProject />
+      {flagshipProject && <FlagshipProject project={flagshipProject} />}
 
       {/* Our work */}
       <section className="section" aria-labelledby="work-heading">
@@ -157,7 +157,7 @@ export default function HomePage() {
             </Button>
           </div>
           {/* The flagship project's report is already shown in its own section above. */}
-          <DrivesTimeline limit={5} exclude={flagshipProject.clipping} />
+          <DrivesTimeline limit={5} exclude={flagshipProject?.clipping} />
         </div>
       </section>
 
