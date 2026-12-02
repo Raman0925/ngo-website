@@ -18,6 +18,7 @@ import { Footer } from "~/components/layout/footer";
 import { Header } from "~/components/layout/header";
 import { NotFoundView } from "~/components/layout/not-found-view";
 import { site } from "~/content/site";
+import { IS_PRODUCTION, IS_STAGING } from "~/lib/env";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
@@ -37,11 +38,22 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="author" content={site.name} />
         <meta name="geo.region" content="IN-HR" />
         <meta name="geo.placename" content={site.contact.address.state} />
+        {/* Only the live site should appear in search results. */}
+        {!IS_PRODUCTION && <meta name="robots" content="noindex, nofollow" />}
         <Meta />
         <Links />
       </head>
       <body>
         <SkipLink />
+        {IS_STAGING && (
+          <p className="bg-gold text-ink px-4 py-1.5 text-center text-sm font-semibold">
+            Staging site for review. The live site is{" "}
+            <a href={site.url} className="underline underline-offset-2">
+              {site.url.replace(/^https:\/\//, "")}
+            </a>
+            .
+          </p>
+        )}
         <Header />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
