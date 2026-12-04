@@ -66,6 +66,7 @@ export const programs: Program[] = [
     ],
     locations: ["Suncity Road", "Morkheri"],
     outcomes: [
+      { value: 3_000, suffix: "+", label: "patients covered across 25+ free health camps" },
       { value: 297, label: "people given free check-ups at two camps" },
       { value: 170, label: "daily-wage workers checked at the labour chowk" },
       ...coverage("Health").slice(0, 1),
