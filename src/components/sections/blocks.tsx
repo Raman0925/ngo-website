@@ -6,7 +6,7 @@ import { Button } from "~/components/ui/button";
 import { impactLadder, partners } from "~/content/misc";
 import { useCountUp } from "~/hooks/use-count-up";
 import { cn } from "~/lib/cn";
-import { formatINR, formatNumber } from "~/lib/format";
+import { formatCompact, formatINR, formatNumber } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
 import type { Stat } from "~/types";
 
@@ -23,7 +23,7 @@ export function StatCounter({ stat, light = false }: { stat: Stat; light?: boole
           light ? "text-white" : "text-brand",
         )}
       >
-        {formatNumber(value)}
+        {stat.compact ? formatCompact(value) : formatNumber(value)}
         {stat.suffix}
       </p>
       <p
