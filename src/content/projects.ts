@@ -34,7 +34,7 @@ const oxygenHub: Project = {
     "Two acres. About 25,000 trees. One dense, living forest that will help clean the air and give wildlife a home.",
   outcome:
     "Over the next three to four years, as the trees grow, the Oxygen Hub is expected to noticeably improve the air around it.",
-  budget: 25_000_000,
+  budget: 12_000_000,
   trees: 25_000,
   areaAcres: 2,
   phaseOneBy: "2027-07-31",
@@ -148,7 +148,7 @@ const oxygenHub: Project = {
     {
       question: "How is the project funded?",
       answer:
-        "The project has a budget of ₹2.5 crore. Our members are funding it by pooling their own resources. Donations help us plant the trees and look after them while they are young.",
+        "The project has a budget of ₹1.2 crore. Our members are funding it by pooling their own resources. Donations help us plant the trees and look after them while they are young.",
     },
     {
       question: "Can I help at the site?",
