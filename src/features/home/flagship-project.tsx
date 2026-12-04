@@ -6,7 +6,7 @@ import { Reveal } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
 import { pressClippings } from "~/content/press";
 import { ClippingReader } from "~/features/press/clipping-reader";
-import { formatCrore, formatDate, formatMonthYear, formatNumber } from "~/lib/format";
+import { formatCrore, formatDate, formatMonthYear, formatNumber, formatRange } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
 import type { Project } from "~/types";
 
@@ -15,7 +15,7 @@ const factsFor = (project: Project) => [
   { value: `~${formatNumber(project.trees)}`, label: "Trees to be planted" },
   { value: formatMonthYear(project.phaseOneBy), label: "First phase due" },
   {
-    value: `~${formatNumber(project.co2TonnesPerYear)}`,
+    value: formatRange(project.co2TonnesPerYear),
     label: "Est. tonnes of CO₂ absorbed a year, once grown",
   },
 ];
