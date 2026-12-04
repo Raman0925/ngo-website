@@ -6,6 +6,7 @@ import {
   formatMonthYear,
   formatNumber,
   formatPartialDate,
+  formatRange,
   percent,
   readingTime,
 } from "~/lib/format";
@@ -27,6 +28,8 @@ describe("format", () => {
   it("formats crore, month-year and month-only dates", () => {
     expect(formatCrore(12_500_000)).toBe("₹1.25 crore");
     expect(formatCrore(10_000_000)).toBe("₹1 crore");
+    expect(formatRange({ min: 700, max: 1_000 })).toBe("700–1,000");
+    expect(formatRange({ min: 500, max: 500 })).toBe("500");
     expect(formatMonthYear("2027-07-31")).toBe("July 2027");
     expect(formatPartialDate("2026-11")).toBe("November 2026");
     expect(formatPartialDate("2026-11-29")).toBe("29 November 2026");
