@@ -233,8 +233,8 @@ export interface Project {
   areaAcres: number;
   /** ISO date by which the first phase should be complete. */
   phaseOneBy: string;
-  /** Expected CO₂ absorbed per year once the trees are grown, in tonnes. */
-  co2TonnesPerYear: number;
+  /** Expected CO₂ absorbed per year once the trees are grown, in tonnes (estimated range). */
+  co2TonnesPerYear: { min: number; max: number };
   /** Slug of the press clipping that reported the project. */
   clipping: string;
   /** Saplings planted so far. `asOf` is a "YYYY-MM-DD" date. */
