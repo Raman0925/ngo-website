@@ -32,6 +32,10 @@ export const formatMonthYear = (iso: string): string => monthYearFmt.format(new 
 export const formatCrore = (rupees: number): string =>
   `₹${Number((rupees / 1e7).toFixed(2))} crore`;
 
+/** { min: 700, max: 1000 } → "700–1,000"; equal ends → "700". */
+export const formatRange = ({ min, max }: { min: number; max: number }): string =>
+  min === max ? formatNumber(min) : `${formatNumber(min)}–${formatNumber(max)}`;
+
 /** Estimated reading time in minutes (200 wpm). */
 export function readingTime(text: string): number {
   return Math.max(1, Math.round(text.trim().split(/\s+/).length / 200));
