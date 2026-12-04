@@ -4,9 +4,9 @@ import type { EventItem, Faq, GalleryItem, Job, Partner, Report, Stat, Testimoni
 
 /** Real, verifiable numbers from our 2026 field work and press coverage. Update as work grows. */
 export const headlineStats: Stat[] = [
-  { value: 40, suffix: "+", label: "community drives" },
+  { value: 150, suffix: "+", label: "community drives" },
   { value: 297, suffix: "+", label: "free health check-ups" },
-  { value: 101, suffix: "+", label: "saplings at one school alone" },
+  { value: 2_700, suffix: "+", label: "saplings planted in government schools" },
   { value: 11, label: "newspaper reports" },
 ];
 
