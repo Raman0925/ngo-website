@@ -28,7 +28,13 @@ import { pressClippings } from "~/content/press";
 import { site } from "~/content/site";
 import { cn } from "~/lib/cn";
 import { projectVolunteerUrl } from "~/lib/contact-links";
-import { formatCrore, formatDate, formatNumber, formatPartialDate } from "~/lib/format";
+import {
+  formatCrore,
+  formatDate,
+  formatNumber,
+  formatPartialDate,
+  formatRange,
+} from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
 import type { MilestoneStatus, Project } from "~/types";
 
@@ -187,7 +193,7 @@ export function ProjectFacts({ project: p }: { project: Project }) {
     { Icon: IndianRupee, value: formatCrore(p.budget), label: "Total budget" },
     {
       Icon: Wind,
-      value: `~${formatNumber(p.co2TonnesPerYear)}`,
+      value: formatRange(p.co2TonnesPerYear),
       label: "Est. tonnes of CO₂ absorbed a year, once grown",
     },
   ];
