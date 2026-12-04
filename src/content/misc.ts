@@ -6,8 +6,8 @@ import type { EventItem, Faq, GalleryItem, Job, Partner, Report, Stat, Testimoni
 export const headlineStats: Stat[] = [
   { value: 150, suffix: "+", label: "community drives" },
   { value: 25, suffix: "+", label: "free health check-up camps" },
-  { value: 3_000, suffix: "+", label: "patients covered" },
-  { value: 2_700, suffix: "+", label: "saplings planted in government schools" },
+  { value: 3_000, suffix: "+", compact: true, label: "patients covered" },
+  { value: 2_700, suffix: "+", compact: true, label: "saplings planted" },
 ];
 
 export const yearlyImpact: { year: string; children: number; women: number; patients: number }[] = [
