@@ -36,6 +36,11 @@ export const formatCrore = (rupees: number): string =>
 export const formatRange = ({ min, max }: { min: number; max: number }): string =>
   min === max ? formatNumber(min) : `${formatNumber(min)}–${formatNumber(max)}`;
 
+const compactFmt = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+
+/** 2700 → "2.7K", 3000 → "3K", 150 → "150". */
+export const formatCompact = (n: number): string => compactFmt.format(n);
+
 /** Estimated reading time in minutes (200 wpm). */
 export function readingTime(text: string): number {
   return Math.max(1, Math.round(text.trim().split(/\s+/).length / 200));
