@@ -82,7 +82,7 @@ test("home page features the flagship project with its press report", async ({ p
   await page.goto("/");
   const section = page.getByRole("region", { name: "Oxygen Hub Biodiversity" });
   await expect(section.getByRole("heading", { name: "Oxygen Hub Biodiversity" })).toBeVisible();
-  await expect(section.getByText("₹1.25 crore")).toBeVisible();
+  await expect(section.getByText("₹1.2 crore")).toBeVisible();
   await expect(section.getByRole("link", { name: /support the project/i })).toHaveAttribute(
     "href",
     "/donate?campaign=oxygen-hub-biodiversity",
@@ -145,4 +145,14 @@ test("home page links to the project page", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /follow the progress/i }).click();
   await expect(page).toHaveURL(/\/projects\/oxygen-hub-biodiversity$/);
+});
+
+test("donate page accepts any amount from ₹1", async ({ page }) => {
+  await page.goto("/donate");
+  const custom = page.getByLabel(/or enter another amount/i);
+  await custom.fill("1");
+  await expect(page.getByText(/minimum donation/i)).toHaveCount(0);
+  await expect(page.getByText(/^₹1 /)).toBeVisible();
+  await custom.fill("0");
+  await expect(page.getByText("Minimum donation is ₹1.")).toBeVisible();
 });

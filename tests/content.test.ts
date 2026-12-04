@@ -158,7 +158,8 @@ describe("content validation", () => {
     expect(p.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     expect(p.budget).toBeGreaterThan(0);
     expect(p.trees).toBeGreaterThan(0);
-    expect(p.co2TonnesPerYear).toBeGreaterThan(0);
+    expect(p.co2TonnesPerYear.min).toBeGreaterThan(0);
+    expect(p.co2TonnesPerYear.max).toBeGreaterThanOrEqual(p.co2TonnesPerYear.min);
     expect(Number.isNaN(Date.parse(p.phaseOneBy))).toBe(false);
     expect(
       pressClippings.some((c) => c.slug === p.clipping),

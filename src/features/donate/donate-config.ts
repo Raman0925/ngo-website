@@ -8,7 +8,8 @@ export const PRESETS: Record<Frequency, number[]> = {
   monthly: [300, 500, 1000, 2000, 5000],
 };
 
-export const MIN_AMOUNT = 100;
+/** Any amount is welcome: even ₹1. */
+export const MIN_AMOUNT = 1;
 
 /**
  * Build a UPI deep link that opens any UPI app on mobile with the amount pre-filled.

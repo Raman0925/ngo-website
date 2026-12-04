@@ -42,6 +42,7 @@ export const programs: Program[] = [
     ],
     locations: ["IMT", "Kharak Jatan", "Oxygen Stadium"],
     outcomes: [
+      { value: 2_700, suffix: "+", compact: true, label: "saplings planted" },
       { value: 101, label: "saplings planted at one school in a single drive" },
       ...coverage("Environment"),
     ],
@@ -65,6 +66,12 @@ export const programs: Program[] = [
     ],
     locations: ["Suncity Road", "Morkheri"],
     outcomes: [
+      {
+        value: 3_000,
+        suffix: "+",
+        compact: true,
+        label: "patients covered across 25+ free health camps",
+      },
       { value: 297, label: "people given free check-ups at two camps" },
       { value: 170, label: "daily-wage workers checked at the labour chowk" },
       ...coverage("Health").slice(0, 1),
