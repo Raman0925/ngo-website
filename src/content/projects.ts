@@ -34,11 +34,11 @@ const oxygenHub: Project = {
     "Two acres. About 25,000 trees. One dense, living forest that will help clean the air and give wildlife a home.",
   outcome:
     "Over the next three to four years, as the trees grow, the Oxygen Hub is expected to noticeably improve the air around it.",
-  budget: 12_500_000,
+  budget: 25_000_000,
   trees: 25_000,
   areaAcres: 2,
   phaseOneBy: "2027-07-31",
-  co2TonnesPerYear: 500,
+  co2TonnesPerYear: { min: 700, max: 1_000 },
   clipping: "haribhoomi-2026-11-30-oxygen-hub-biodiversity",
   planted: { count: 200, atLeast: true, asOf: "2026-11-29" },
   location: {
@@ -122,7 +122,7 @@ const oxygenHub: Project = {
       label: "A mature forest",
       when: "In the next three to four years",
       detail:
-        "Once the trees are fully grown, the forest is expected to absorb about 500 tonnes of CO₂ a year.",
+        "Once the trees are fully grown, the forest is expected to absorb 700 to 1,000 tonnes of CO₂ a year.",
       status: "upcoming",
     },
   ],
@@ -143,12 +143,12 @@ const oxygenHub: Project = {
     {
       question: "When will the forest be ready?",
       answer:
-        "The first phase of planting is due to finish by July 2027. The trees are expected to be fully grown in three to four years, when the Oxygen Hub is expected to absorb about 500 tonnes of carbon dioxide a year.",
+        "The first phase of planting is due to finish by July 2027. The trees are expected to be fully grown in three to four years, when the Oxygen Hub is expected to absorb 700 to 1,000 tonnes of carbon dioxide a year.",
     },
     {
       question: "How is the project funded?",
       answer:
-        "The project has a budget of ₹1.25 crore. Our members are funding it by pooling their own resources. Donations help us plant the trees and look after them while they are young.",
+        "The project has a budget of ₹2.5 crore. Our members are funding it by pooling their own resources. Donations help us plant the trees and look after them while they are young.",
     },
     {
       question: "Can I help at the site?",
