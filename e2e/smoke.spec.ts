@@ -82,7 +82,7 @@ test("home page features the flagship project with its press report", async ({ p
   await page.goto("/");
   const section = page.getByRole("region", { name: "Oxygen Hub Biodiversity" });
   await expect(section.getByRole("heading", { name: "Oxygen Hub Biodiversity" })).toBeVisible();
-  await expect(section.getByText("₹1.25 crore")).toBeVisible();
+  await expect(section.getByText("₹2.5 crore")).toBeVisible();
   await expect(section.getByRole("link", { name: /support the project/i })).toHaveAttribute(
     "href",
     "/donate?campaign=oxygen-hub-biodiversity",
