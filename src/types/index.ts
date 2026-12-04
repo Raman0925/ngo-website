@@ -32,6 +32,8 @@ export interface NavGroup {
 export interface Stat {
   value: number;
   suffix?: string;
+  /** Show the number in short form, e.g. 2700 → "2.7K". */
+  compact?: boolean;
   label: string;
 }
 
