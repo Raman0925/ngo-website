@@ -146,3 +146,13 @@ test("home page links to the project page", async ({ page }) => {
   await page.getByRole("link", { name: /follow the progress/i }).click();
   await expect(page).toHaveURL(/\/projects\/oxygen-hub-biodiversity$/);
 });
+
+test("donate page accepts any amount from ₹1", async ({ page }) => {
+  await page.goto("/donate");
+  const custom = page.getByLabel(/or enter another amount/i);
+  await custom.fill("1");
+  await expect(page.getByText(/minimum donation/i)).toHaveCount(0);
+  await expect(page.getByText(/^₹1 /)).toBeVisible();
+  await custom.fill("0");
+  await expect(page.getByText("Minimum donation is ₹1.")).toBeVisible();
+});
