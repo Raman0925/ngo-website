@@ -160,18 +160,26 @@ test("an admin can open the new-drive form and sees validation errors", async ({
   await expect(page.getByText("Pick a date")).toBeVisible();
 });
 
+/** Where the account controls are: the menu drawer on phones, else the header (photo menu opened). */
+async function openAccountArea(page: Page, isMobile: boolean, signedIn: boolean) {
+  if (isMobile) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    return page.getByRole("dialog");
+  }
+  const header = page.getByRole("banner");
+  if (signedIn) await header.getByRole("button", { name: /Account menu/ }).click();
+  return header;
+}
+
 test("a signed-in admin can reach the dashboard from the header", async ({ page, isMobile }) => {
   await fakeSupabase(page, { role: "admin" });
   await seedSession(page);
   await page.goto("/");
 
-  // Desktop: photo menu in the header. Phones: account links at the top of the menu drawer.
-  const menu = isMobile ? page.getByRole("dialog") : page.getByRole("banner");
-  if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
-  else await menu.getByRole("button", { name: /Account menu/ }).click();
-  await expect(menu.getByText("asha@example.org")).toBeVisible();
-  await expect(menu.getByRole("link", { name: "My drives" })).toHaveAttribute("href", "/account");
-  await menu.getByRole("link", { name: "Admin dashboard" }).click();
+  const area = await openAccountArea(page, isMobile, true);
+  await expect(area.getByText("asha@example.org")).toBeVisible();
+  await expect(area.getByRole("link", { name: "My drives" })).toHaveAttribute("href", "/account");
+  await area.getByRole("link", { name: "Admin dashboard" }).click();
   await expect(page).toHaveURL(/\/admin$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Drives dashboard");
 });
@@ -179,7 +187,6 @@ test("a signed-in admin can reach the dashboard from the header", async ({ page,
 test("signed-out visitors can find Sign in", async ({ page, isMobile }) => {
   await fakeSupabase(page, { role: null });
   await page.goto("/");
-  if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
-  const menu = isMobile ? page.getByRole("dialog") : page.getByRole("banner");
-  await expect(menu.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
+  const area = await openAccountArea(page, isMobile, false);
+  await expect(area.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
 });
