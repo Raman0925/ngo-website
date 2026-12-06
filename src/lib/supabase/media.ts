@@ -8,7 +8,7 @@ const BUCKET = "media";
 export type MediaFolder = "team" | "gallery";
 
 /** Longest side, in pixels, of an uploaded photo. Plenty for the site, small enough to load fast. */
-export const MAX_PHOTO_SIDE = 1600;
+const MAX_PHOTO_SIDE = 1600;
 /** Bigger files are refused before upload (the bucket's own limit is 5 MB). */
 export const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
 export const ACCEPTED_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -43,6 +43,9 @@ async function shrinkPhoto(file: File): Promise<Blob> {
   canvas.height = height;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Could not read that photo.");
+  // JPEG has no transparency: paint white first so see-through PNGs don't turn black.
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, width, height);
   context.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
   return new Promise((resolve, reject) =>

@@ -7,7 +7,14 @@ export const TabsContent = TabsPrimitive.Content;
 
 export function TabsList({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>) {
   return (
-    <TabsPrimitive.List className={cn("inline-flex flex-wrap gap-1 rounded-full bg-muted p-1", className)} {...props} />
+    <TabsPrimitive.List
+      className={cn(
+        // On narrow phones the row scrolls sideways instead of wrapping into a lumpy pill.
+        "bg-muted flex max-w-full gap-1 overflow-x-auto rounded-full p-1 sm:inline-flex",
+        className,
+      )}
+      {...props}
+    />
   );
 }
 
@@ -15,7 +22,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "rounded-full px-5 py-2 text-sm font-semibold text-ink-soft transition-colors hover:text-ink data-[state=active]:bg-white data-[state=active]:text-brand data-[state=active]:shadow-soft",
+        "text-ink-soft hover:text-ink data-[state=active]:text-brand data-[state=active]:shadow-soft shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors data-[state=active]:bg-white sm:px-5",
         className,
       )}
       {...props}

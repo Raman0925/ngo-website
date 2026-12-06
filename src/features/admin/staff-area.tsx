@@ -1,5 +1,5 @@
 import { LogOut } from "lucide-react";
-import type { ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "~/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
@@ -19,7 +19,7 @@ interface Section {
 }
 
 /** Everything staff can manage. Coordinators see all but Staff, which is for admins. */
-export const SECTIONS: Section[] = [
+const SECTIONS: Section[] = [
   { id: "drives", label: "Drives", Component: Dashboard },
   { id: "announcements", label: "Announcements", Component: AnnouncementsAdmin },
   { id: "jobs", label: "Jobs", Component: JobsAdmin },
@@ -35,6 +35,11 @@ export function StaffArea({ session }: { session: StaffSession }) {
   const [params, setParams] = useSearchParams();
   const requested = params.get("section");
   const current = sections.some((s) => s.id === requested) ? requested! : "drives";
+
+  // Tabs load when first opened, then stay mounted, so switching away doesn't throw
+  // away a half-filled form or a save that is still running.
+  const [opened, setOpened] = useState(() => new Set([current]));
+  if (!opened.has(current)) setOpened(new Set(opened).add(current));
 
   const open = (id: string) =>
     setParams(id === "drives" ? {} : { section: id }, { replace: true, preventScrollReset: true });
@@ -61,8 +66,8 @@ export function StaffArea({ session }: { session: StaffSession }) {
           ))}
         </TabsList>
         {sections.map(({ id, Component }) => (
-          <TabsContent key={id} value={id} className="pt-6">
-            <Component session={session} />
+          <TabsContent key={id} value={id} forceMount hidden={current !== id} className="pt-6">
+            {opened.has(id) && <Component session={session} />}
           </TabsContent>
         ))}
       </Tabs>

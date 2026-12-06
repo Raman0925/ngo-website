@@ -11,7 +11,13 @@ vi.mock("~/features/admin/dashboard", () => ({ Dashboard: () => <p>Drives sectio
 vi.mock("~/features/admin/announcements/announcements-admin", () => ({
   AnnouncementsAdmin: () => <p>Announcements section</p>,
 }));
-vi.mock("~/features/admin/jobs/jobs-admin", () => ({ JobsAdmin: () => <p>Jobs section</p> }));
+vi.mock("~/features/admin/jobs/jobs-admin", () => ({
+  JobsAdmin: () => (
+    <label>
+      Jobs section <input />
+    </label>
+  ),
+}));
 vi.mock("~/features/admin/team/team-admin", () => ({ TeamAdmin: () => <p>Team section</p> }));
 vi.mock("~/features/admin/gallery/gallery-admin", () => ({
   GalleryAdmin: () => <p>Gallery section</p>,
@@ -41,8 +47,21 @@ describe("StaffArea", () => {
     renderArea("coordinator");
     expect(screen.getByText("Drives section")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("tab", { name: "Jobs" }));
-    expect(screen.getByText("Jobs section")).toBeInTheDocument();
-    expect(screen.queryByText("Drives section")).not.toBeInTheDocument();
+    expect(screen.getByText("Jobs section")).toBeVisible();
+    expect(screen.getByText("Drives section")).not.toBeVisible();
+  });
+
+  it("only loads a tab once it is opened", () => {
+    renderArea("coordinator");
+    expect(screen.queryByText("Team section")).not.toBeInTheDocument();
+  });
+
+  it("keeps a half-filled form when switching tabs and back", async () => {
+    renderArea("coordinator", "/admin?section=jobs");
+    await userEvent.type(screen.getByRole("textbox", { name: "Jobs section" }), "Field lead");
+    await userEvent.click(screen.getByRole("tab", { name: "Team" }));
+    await userEvent.click(screen.getByRole("tab", { name: "Jobs" }));
+    expect(screen.getByRole("textbox", { name: "Jobs section" })).toHaveValue("Field lead");
   });
 
   it("opens the tab named in the URL", () => {

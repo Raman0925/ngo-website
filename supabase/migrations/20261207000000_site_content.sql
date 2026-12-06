@@ -22,7 +22,8 @@ create table public.announcements (
   title      text not null check (char_length(btrim(title)) between 3 and 120),
   message    text not null check (char_length(btrim(message)) between 3 and 600),
   -- Optional button: a page on this site ("/events") or a full https:// link.
-  link_url   text check (link_url ~ '^(/[^/]|https://)' and char_length(link_url) <= 500),
+  -- "/\" is refused too: browsers read "/\evil.com" as another site.
+  link_url   text check (link_url ~ '^(/[^/\\]|https://)' and char_length(link_url) <= 500),
   link_label text check (char_length(btrim(link_label)) between 2 and 40),
   published  boolean not null default false,
   -- Hidden automatically after this moment. Null = shows until unpublished.
@@ -235,6 +236,26 @@ begin
 end;
 $$;
 
+-- Refuse a change that would take away the last admin role. Two admins demoting
+-- each other at the same time could otherwise leave nobody able to manage staff.
+create function private.keep_one_admin(p_losing_admin uuid)
+returns void
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+begin
+  -- Lock the admin rows so concurrent changes wait for each other.
+  perform 1 from public.staff where role = 'admin' for update;
+  if exists (select 1 from public.staff where user_id = p_losing_admin and role = 'admin')
+     and (select count(*) from public.staff where role = 'admin') <= 1 then
+    raise exception 'last_admin';
+  end if;
+end;
+$$;
+revoke all on function private.keep_one_admin(uuid) from public, anon, authenticated, service_role;
+
 -- Give someone a staff role (or change it). They must have signed in once.
 create function public.add_staff(p_email text, p_role public.staff_role)
 returns uuid
@@ -263,6 +284,10 @@ begin
     raise exception 'cannot_change_self';
   end if;
 
+  if p_role <> 'admin' then
+    perform private.keep_one_admin(v_user_id);
+  end if;
+
   insert into public.staff (user_id, role)
   values (v_user_id, p_role)
   on conflict (user_id) do update set role = excluded.role;
@@ -286,6 +311,7 @@ begin
   if p_user_id = (select auth.uid()) then
     raise exception 'cannot_change_self';
   end if;
+  perform private.keep_one_admin(p_user_id);
   delete from public.staff where user_id = p_user_id;
 end;
 $$;
@@ -318,10 +344,26 @@ create policy "Staff can upload media"
     and (storage.foldername(name))[1] in ('team', 'gallery')
     and (select private.is_staff())
   );
+-- Supabase Storage needs SELECT too: replace and delete find the file first.
+create policy "Staff can view media"
+  on storage.objects for select to authenticated
+  using (bucket_id = 'media' and (select private.is_staff()));
 create policy "Staff can replace media"
   on storage.objects for update to authenticated
-  using (bucket_id = 'media' and (select private.is_staff()))
-  with check (bucket_id = 'media' and (select private.is_staff()));
+  using (
+    bucket_id = 'media'
+    and (storage.foldername(name))[1] in ('team', 'gallery')
+    and (select private.is_staff())
+  )
+  with check (
+    bucket_id = 'media'
+    and (storage.foldername(name))[1] in ('team', 'gallery')
+    and (select private.is_staff())
+  );
 create policy "Staff can delete media"
   on storage.objects for delete to authenticated
-  using (bucket_id = 'media' and (select private.is_staff()));
+  using (
+    bucket_id = 'media'
+    and (storage.foldername(name))[1] in ('team', 'gallery')
+    and (select private.is_staff())
+  );

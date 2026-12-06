@@ -95,6 +95,9 @@ select tests.check(
   'a coordinator can delete a photo');
 insert into storage.objects (bucket_id, name) values ('media', 'gallery/new.jpg');
 select tests.check(true, 'a coordinator can upload to media/gallery');
+select tests.check(
+  tests.rows_affected($$delete from storage.objects where name = 'gallery/new.jpg'$$) = 1,
+  'a coordinator can delete an uploaded photo file');
 select tests.throws(
   $$insert into storage.objects (bucket_id, name) values ('media', 'private/x.jpg')$$,
   'row-level security',
@@ -174,6 +177,10 @@ select tests.throws(
   'announcements_link_url_check',
   'protocol-relative links are rejected');
 select tests.throws(
+  $$insert into public.announcements (title, message, link_url) values ('Bad', 'Link', '/\evil.example')$$,
+  'announcements_link_url_check',
+  'backslash links that browsers treat as another site are rejected');
+select tests.throws(
   $$insert into public.announcements (title, message, link_label) values ('Bad', 'Label', 'Go')$$,
   'announcements_label_needs_link',
   'a button label needs a link');
@@ -187,6 +194,29 @@ select tests.throws(
     values ('Job', 'Here', 'Volunteer', 'A useful summary.', 'http://insecure.example')$$,
   'jobs_apply_url_check',
   'apply links must be https or mailto');
+rollback;
+
+-- Never leave the site without an admin -------------------------------------------
+begin;
+select tests.throws(
+  $$select private.keep_one_admin('aaaaaaaa-0000-0000-0000-000000000001')$$,
+  'last_admin',
+  'the only admin cannot lose their admin role');
+select tests.check(
+  tests.rows_affected($$select private.keep_one_admin('cccccccc-0000-0000-0000-000000000001')$$) = 1,
+  'changing a coordinator is always fine');
+insert into storage.objects (bucket_id, name) values ('media', 'other/keep.jpg');
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000001"}';
+select tests.check(
+  public.add_staff('nina@example.com', 'admin') is not null,
+  'with a second admin');
+select tests.check(
+  tests.rows_affected($$select public.add_staff('nina@example.com', 'coordinator')$$) = 1,
+  'an admin can demote another admin while one admin remains');
+select tests.check(
+  tests.rows_affected($$delete from storage.objects where name = 'other/keep.jpg'$$) = 0,
+  'staff cannot delete files outside the team and gallery folders');
 rollback;
 
 -- Storage bucket ---------------------------------------------------------------

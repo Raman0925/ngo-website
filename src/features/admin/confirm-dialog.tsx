@@ -9,7 +9,7 @@ interface ConfirmDialogProps {
   title: string;
   /** What will happen, in plain words. */
   description: ReactNode;
-  /** e.g. "Delete job". The busy label is "Deleting…". */
+  /** e.g. "Delete job". */
   confirmLabel: string;
   onConfirm: () => Promise<void>;
   onClose: () => void;
@@ -67,7 +67,7 @@ export function ConfirmDialog({
             disabled={busy}
             onClick={() => void confirm()}
           >
-            {busy ? "Deleting…" : confirmLabel}
+            {busy ? "Working…" : confirmLabel}
           </Button>
           <Button variant="ghost" onClick={close}>
             Keep it
