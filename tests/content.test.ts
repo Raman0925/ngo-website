@@ -201,4 +201,8 @@ describe("content validation", () => {
     expect(site.bank.upiId).toMatch(/^[\w.-]{2,256}@[a-z][a-z0-9]{1,63}$/i);
     expect(site.bank.upiPayeeName.trim().length).toBeGreaterThan(1);
   });
+
+  it("WhatsApp Community link is a WhatsApp invite", () => {
+    expect(site.contact.whatsappCommunityUrl).toMatch(/^https:\/\/chat\.whatsapp\.com\/\w+$/);
+  });
 });
