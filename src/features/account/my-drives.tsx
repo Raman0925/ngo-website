@@ -1,43 +1,22 @@
-import { useCallback, useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link } from "react-router";
 import { EmptyState } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
 import { Skeleton } from "~/components/ui/primitives";
 import { ROUTES } from "~/lib/routes";
-import { listMyRegistrations, splitByDate, type MyRegistration } from "./api";
+import { splitByDate, type MyRegistration } from "./api";
 import { DriveSummary } from "./drive-summary";
+import { myRegistrationsQuery } from "./queries";
 import { UpcomingItem } from "./upcoming-registration";
-
-type LoadState =
-  | { status: "loading" }
-  | { status: "error" }
-  | { status: "ready"; registrations: MyRegistration[] };
 
 /** The signed-in volunteer's registrations: upcoming (cancellable) and past. */
 export function MyDrives({ userId }: { userId: string }) {
-  const [state, setState] = useState<LoadState>({ status: "loading" });
+  const query = useQuery(myRegistrationsQuery(userId));
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
-  const load = useCallback(async () => {
-    setState({ status: "loading" });
-    try {
-      setState({ status: "ready", registrations: await listMyRegistrations(userId) });
-    } catch {
-      setState({ status: "error" });
-    }
-  }, [userId]);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const removeRegistration = (cancelled: MyRegistration) => {
-    setState((s) =>
-      s.status === "ready"
-        ? { ...s, registrations: s.registrations.filter((r) => r.id !== cancelled.id) }
-        : s,
-    );
+  const showCancelled = (cancelled: MyRegistration) => {
     setError("");
     setNotice(`Your registration for ${cancelled.drive?.title ?? "the drive"} was cancelled.`);
   };
@@ -60,9 +39,10 @@ export function MyDrives({ userId }: { userId: string }) {
       </p>
       <div className="mt-6">
         <MyDrivesBody
-          state={state}
-          onRetry={load}
-          onCancelled={removeRegistration}
+          registrations={query.data}
+          failed={query.isError && !query.isFetching}
+          onRetry={() => void query.refetch()}
+          onCancelled={showCancelled}
           onError={showError}
         />
       </div>
@@ -71,22 +51,16 @@ export function MyDrives({ userId }: { userId: string }) {
 }
 
 interface MyDrivesBodyProps {
-  state: LoadState;
+  /** Undefined while loading or after an error. */
+  registrations: MyRegistration[] | undefined;
+  failed: boolean;
   onRetry: () => void;
   onCancelled: (registration: MyRegistration) => void;
   onError: (message: string) => void;
 }
 
-function MyDrivesBody({ state, onRetry, onCancelled, onError }: MyDrivesBodyProps) {
-  if (state.status === "loading")
-    return (
-      <div role="status">
-        <span className="sr-only">Loading your drives…</span>
-        <Skeleton className="h-24" />
-      </div>
-    );
-
-  if (state.status === "error")
+function MyDrivesBody({ registrations, failed, onRetry, onCancelled, onError }: MyDrivesBodyProps) {
+  if (failed)
     return (
       <EmptyState title="We couldn't load your drives">
         <Button type="button" variant="secondary" className="mt-4" onClick={onRetry}>
@@ -95,7 +69,15 @@ function MyDrivesBody({ state, onRetry, onCancelled, onError }: MyDrivesBodyProp
       </EmptyState>
     );
 
-  const { upcoming, past } = splitByDate(state.registrations);
+  if (!registrations)
+    return (
+      <div role="status">
+        <span className="sr-only">Loading your drives…</span>
+        <Skeleton className="h-24" />
+      </div>
+    );
+
+  const { upcoming, past } = splitByDate(registrations);
   if (upcoming.length === 0 && past.length === 0)
     return (
       <EmptyState title="You haven't registered for a drive yet">

@@ -1,5 +1,5 @@
 import type { User } from "@supabase/supabase-js";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "./support/render";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { MemoryRouter } from "react-router";

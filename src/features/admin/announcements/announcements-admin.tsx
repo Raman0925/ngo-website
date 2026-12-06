@@ -1,10 +1,9 @@
+import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import type { Announcement } from "~/lib/supabase/database.types";
 import { ConfirmDialog } from "../confirm-dialog";
-import { LoadFailed } from "../load-failed";
-import { upsertRow } from "../rows";
+import { QueryView } from "../query-view";
 import { usePendingFocus } from "../use-pending-focus";
-import { useRows } from "../use-rows";
 import { AnnouncementForm } from "./announcement-form";
 import {
   announcementToForm,
@@ -14,7 +13,7 @@ import {
   type AnnouncementFormInput,
 } from "./announcement-form-schema";
 import { AnnouncementList } from "./announcement-list";
-import { deleteAnnouncement, listAnnouncements, saveAnnouncement } from "./api";
+import { adminAnnouncementsQuery, useDeleteAnnouncement, useSaveAnnouncement } from "./queries";
 import { announcementStatus } from "./status";
 
 type View =
@@ -33,12 +32,9 @@ function savedMessage(saved: Announcement): string {
  * It ignores the `session` prop the tabs pass: every staff member may do everything here.
  */
 export function AnnouncementsAdmin() {
-  const {
-    rows: announcements,
-    setRows: setAnnouncements,
-    loadError,
-    reload,
-  } = useRows(listAnnouncements, "Could not load announcements.");
+  const announcements = useQuery(adminAnnouncementsQuery);
+  const saveAnnouncement = useSaveAnnouncement();
+  const deleteAnnouncement = useDeleteAnnouncement();
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<Announcement | null>(null);
@@ -54,14 +50,12 @@ export function AnnouncementsAdmin() {
   const showList = (message = "") => show({ kind: "list" }, message);
 
   const save = async (data: AnnouncementFormData, id?: string) => {
-    const saved = await saveAnnouncement(formToAnnouncement(data), id);
-    setAnnouncements((rows) => upsertRow(rows ?? [], saved));
+    const saved = await saveAnnouncement.mutateAsync({ values: formToAnnouncement(data), id });
     showList(savedMessage(saved));
   };
 
   const remove = async (a: Announcement) => {
-    await deleteAnnouncement(a.id);
-    setAnnouncements((rows) => (rows ?? []).filter((r) => r.id !== a.id));
+    await deleteAnnouncement.mutateAsync(a.id);
     setNotice(`Deleted “${a.title}”.`);
   };
 
@@ -79,26 +73,26 @@ export function AnnouncementsAdmin() {
             onSave={(data) => save(data, view.id)}
             onCancel={() => showList()}
           />
-        ) : loadError ? (
-          <LoadFailed message={loadError} onRetry={() => void reload()} />
-        ) : announcements === null ? (
-          <p className="text-ink-soft">Loading announcements…</p>
         ) : (
-          <AnnouncementList
-            announcements={announcements}
-            onNew={() =>
-              show({ kind: "form", title: "New announcement", values: emptyAnnouncementForm() })
-            }
-            onEdit={(a) =>
-              show({
-                kind: "form",
-                title: "Edit announcement",
-                values: announcementToForm(a),
-                id: a.id,
-              })
-            }
-            onDelete={setToDelete}
-          />
+          <QueryView query={announcements} loadingText="Loading announcements…">
+            {(rows) => (
+              <AnnouncementList
+                announcements={rows}
+                onNew={() =>
+                  show({ kind: "form", title: "New announcement", values: emptyAnnouncementForm() })
+                }
+                onEdit={(a) =>
+                  show({
+                    kind: "form",
+                    title: "Edit announcement",
+                    values: announcementToForm(a),
+                    id: a.id,
+                  })
+                }
+                onDelete={setToDelete}
+              />
+            )}
+          </QueryView>
         )}
       </div>
 

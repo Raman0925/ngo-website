@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { upsertRow } from "~/features/admin/rows";
+import { upsertRow, withoutId, withSaved } from "~/lib/query/list-updaters";
 
 const a = { id: "a", title: "First" };
 const b = { id: "b", title: "Second" };
@@ -25,5 +25,18 @@ describe("upsertRow", () => {
     upsertRow(rows, { id: "a", title: "Changed" });
     upsertRow(rows, c);
     expect(rows).toEqual([a, b]);
+  });
+});
+
+describe("withSaved / withoutId", () => {
+  it("update a cached list", () => {
+    const edited = { id: "b", title: "Edited" };
+    expect(withSaved(edited)([a, b])).toEqual([a, edited]);
+    expect(withoutId("a")([a, b])).toEqual([b]);
+  });
+
+  it("leave a list that hasn't loaded yet alone", () => {
+    expect(withSaved(a)(undefined)).toBeUndefined();
+    expect(withoutId("a")(undefined)).toBeUndefined();
   });
 });

@@ -52,7 +52,7 @@ function DrivesMessage({
 interface UpcomingDrivesProps {
   state: DrivesState;
   user: User | null;
-  onRegistered: (driveId: string, people: number) => void;
+  onRegistered?: (driveId: string, people: number) => void;
   onRetry: () => void;
 }
 

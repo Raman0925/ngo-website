@@ -1,12 +1,11 @@
+import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import type { TeamMemberRow } from "~/lib/supabase/database.types";
 import { deletePhoto } from "~/lib/supabase/media";
 import { ConfirmDialog } from "../confirm-dialog";
-import { LoadFailed } from "../load-failed";
-import { upsertRow } from "../rows";
+import { QueryView } from "../query-view";
 import { usePendingFocus } from "../use-pending-focus";
-import { useRows } from "../use-rows";
-import { deleteTeamMember, listTeamMembers, saveTeamMember } from "./api";
+import { adminTeamQuery, useDeleteTeamMember, useSaveTeamMember } from "./queries";
 import { TeamForm } from "./team-form";
 import {
   emptyTeamForm,
@@ -31,12 +30,9 @@ function forgetPhoto(path: string | null) {
 
 /** The Team tab: people shown on /about/team. Any staff member can add, edit and remove. */
 export function TeamAdmin() {
-  const {
-    rows: members,
-    setRows: setMembers,
-    loadError,
-    reload,
-  } = useRows(listTeamMembers, "Could not load the team.");
+  const members = useQuery(adminTeamQuery);
+  const saveMember = useSaveTeamMember();
+  const deleteMember = useDeleteTeamMember();
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<TeamMemberRow | null>(null);
@@ -52,9 +48,11 @@ export function TeamAdmin() {
   const showList = (message = "") => show({ kind: "list" }, message);
 
   const save = async (data: TeamFormData, photoPath: string | null, member?: TeamMemberRow) => {
-    const saved = await saveTeamMember(formToMember(data, photoPath), member?.id);
+    const saved = await saveMember.mutateAsync({
+      values: formToMember(data, photoPath),
+      id: member?.id,
+    });
     if (member?.photo_path && member.photo_path !== photoPath) forgetPhoto(member.photo_path);
-    setMembers((rows) => upsertRow(rows ?? [], saved));
     showList(
       saved.published
         ? `Saved ${saved.name}.`
@@ -63,9 +61,8 @@ export function TeamAdmin() {
   };
 
   const remove = async (member: TeamMemberRow) => {
-    await deleteTeamMember(member.id);
+    await deleteMember.mutateAsync(member.id);
     forgetPhoto(member.photo_path);
-    setMembers((rows) => (rows ?? []).filter((m) => m.id !== member.id));
     setNotice(`Deleted ${member.name}.`);
   };
 
@@ -84,19 +81,19 @@ export function TeamAdmin() {
             onSave={(data, photoPath) => save(data, photoPath, view.member)}
             onCancel={() => showList()}
           />
-        ) : loadError ? (
-          <LoadFailed message={loadError} onRetry={() => void reload()} />
-        ) : members === null ? (
-          <p className="text-ink-soft">Loading the team…</p>
         ) : (
-          <TeamList
-            members={members}
-            onNew={() => show({ kind: "form", title: "Add a person", values: emptyTeamForm() })}
-            onEdit={(member) =>
-              show({ kind: "form", title: "Edit person", values: memberToForm(member), member })
-            }
-            onDelete={setToDelete}
-          />
+          <QueryView query={members} loadingText="Loading the team…">
+            {(rows) => (
+              <TeamList
+                members={rows}
+                onNew={() => show({ kind: "form", title: "Add a person", values: emptyTeamForm() })}
+                onEdit={(member) =>
+                  show({ kind: "form", title: "Edit person", values: memberToForm(member), member })
+                }
+                onDelete={setToDelete}
+              />
+            )}
+          </QueryView>
         )}
       </div>
 

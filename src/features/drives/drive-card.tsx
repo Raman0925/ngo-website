@@ -43,7 +43,7 @@ interface DriveCardProps {
   /** People already registered. */
   taken: number;
   user: User | null;
-  onRegistered: (driveId: string, people: number) => void;
+  onRegistered?: (driveId: string, people: number) => void;
 }
 
 /** An upcoming drive with its details and a Register button. */
@@ -54,7 +54,7 @@ export function DriveCard({ drive, taken, user, onRegistered }: DriveCardProps) 
   const [registeredHere, setRegisteredHere] = useState(false);
   const handleRegistered = (driveId: string, people: number) => {
     setRegisteredHere(true);
-    onRegistered(driveId, people);
+    onRegistered?.(driveId, people);
   };
 
   return (

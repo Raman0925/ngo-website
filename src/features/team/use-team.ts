@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
-import { listPublishedTeam } from "./api";
+import { useQuery } from "@tanstack/react-query";
 import { memberFromRow, sortMembers, STATIC_TEAM, type TeamCard } from "./members";
+import { publishedTeamQuery } from "./queries";
+import type { TeamMemberRow } from "~/lib/supabase/database.types";
+
+// Stable reference, so select only reruns when the rows change.
+const toCards = (rows: TeamMemberRow[]) => sortMembers(rows).map(memberFromRow);
 
 /**
  * The people to show on /about/team. Published database members replace the site's own
@@ -8,21 +12,9 @@ import { memberFromRow, sortMembers, STATIC_TEAM, type TeamCard } from "./member
  * published) the site's list stays, so the prerendered page never flashes empty.
  */
 export function useTeam(): TeamCard[] {
-  const [dbTeam, setDbTeam] = useState<TeamCard[]>([]);
-
-  useEffect(() => {
-    let active = true;
-    listPublishedTeam()
-      .then((rows) => {
-        if (active) setDbTeam(sortMembers(rows).map(memberFromRow));
-      })
-      .catch(() => {
-        // Keep the site's own list; the page still works.
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
+  const { data: dbTeam = [] } = useQuery({
+    ...publishedTeamQuery,
+    select: toCards,
+  });
   return dbTeam.length > 0 ? dbTeam : STATIC_TEAM;
 }

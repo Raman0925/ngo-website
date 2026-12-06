@@ -1,5 +1,5 @@
 import type { Session, User } from "@supabase/supabase-js";
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "./support/render";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useAuth } from "~/features/auth/use-auth";
 import { getSupabase, type Supabase } from "~/lib/supabase/client";

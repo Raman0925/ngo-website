@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen } from "./support/render";
 import { describe, expect, it } from "vitest";
 import { headingsOf, RichText } from "~/components/shared/rich-text";
 

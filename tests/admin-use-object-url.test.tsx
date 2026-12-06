@@ -1,4 +1,4 @@
-import { renderHook } from "@testing-library/react";
+import { renderHook } from "./support/render";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useObjectUrl } from "~/features/admin/use-object-url";
 

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen } from "./support/render";
 import { describe, expect, it } from "vitest";
 import { FormError } from "~/features/admin/form-error";
 

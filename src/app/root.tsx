@@ -16,10 +16,12 @@ import { Analytics } from "~/components/layout/analytics";
 import { CookieBanner, FloatingActions, SkipLink } from "~/components/layout/floating";
 import { Footer } from "~/components/layout/footer";
 import { Header } from "~/components/layout/header";
+import { ForgetPrivateDataOnSignOut } from "~/features/auth/forget-on-sign-out";
 import { AuthProvider } from "~/features/auth/use-auth";
 import { NotFoundView } from "~/components/layout/not-found-view";
 import { site } from "~/content/site";
 import { IS_PRODUCTION, IS_STAGING } from "~/lib/env";
+import { QueryProvider } from "~/lib/query/query-provider";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
@@ -55,13 +57,16 @@ export function Layout({ children }: { children: ReactNode }) {
             .
           </p>
         )}
-        <AuthProvider>
-          <Header />
-          <main id="main" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
-        </AuthProvider>
+        <QueryProvider>
+          <AuthProvider>
+            <ForgetPrivateDataOnSignOut />
+            <Header />
+            <main id="main" tabIndex={-1} className="outline-none">
+              {children}
+            </main>
+            <Footer />
+          </AuthProvider>
+        </QueryProvider>
         <FloatingActions />
         <CookieBanner />
         <Analytics />

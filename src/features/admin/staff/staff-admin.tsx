@@ -1,68 +1,56 @@
 import { ArrowDownUp, Trash2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/primitives";
 import type { StaffMember, StaffRole } from "~/lib/supabase/database.types";
 import type { StaffSession } from "../access-gate";
 import { ConfirmDialog } from "../confirm-dialog";
-import { LoadFailed } from "../load-failed";
-import { useRows } from "../use-rows";
+import { QueryView } from "../query-view";
 import { AddStaffForm } from "./add-staff-form";
 import type { AddStaffData } from "./add-staff-schema";
-import { addStaff, listStaff, removeStaff, ROLE_LABELS } from "./api";
+import { ROLE_LABELS } from "./api";
+import { staffQuery, useAddStaff, useChangeStaffRole, useRemoveStaff } from "./queries";
 
 const sameEmail = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 const otherRole = (role: StaffRole): StaffRole => (role === "admin" ? "coordinator" : "admin");
 
 /** The Staff tab (admins only): who can open /admin, and with which role. */
 export function StaffAdmin({ session }: { session: StaffSession }) {
-  const {
-    rows: staff,
-    setRows: setStaff,
-    loadError,
-    reload,
-  } = useRows(listStaff, "Could not load staff.");
+  const staff = useQuery(staffQuery);
+  const addStaff = useAddStaff();
+  const changeStaffRole = useChangeStaffRole();
+  const removeStaff = useRemoveStaff();
+  const busyId = changeStaffRole.isPending ? changeStaffRole.variables.member.user_id : null;
   const [notice, setNotice] = useState("");
   const [rowError, setRowError] = useState("");
-  const [busyId, setBusyId] = useState<string | null>(null);
   const [toRemove, setToRemove] = useState<StaffMember | null>(null);
 
   const add = async ({ email, role }: AddStaffData) => {
     setNotice("");
     setRowError("");
-    const existing = staff?.some((s) => sameEmail(s.email, email));
-    await addStaff(email, role);
+    const existing = staff.data?.some((s) => sameEmail(s.email, email));
+    await addStaff.mutateAsync({ email, role });
     setNotice(
       existing
         ? `Changed ${email} to ${ROLE_LABELS[role]}.`
         : `Added ${email} as ${ROLE_LABELS[role]}.`,
     );
-    // The database only returns the new id, so reload to show the row with its email.
-    // If that fails the person was still added; they appear on the next visit.
-    const fresh = await listStaff().catch(() => undefined);
-    if (fresh) setStaff(fresh);
   };
 
   const changeRole = async (member: StaffMember, role: StaffRole) => {
     setNotice("");
     setRowError("");
-    setBusyId(member.user_id);
     try {
-      await addStaff(member.email, role);
-      setStaff((rows) =>
-        (rows ?? []).map((s) => (s.user_id === member.user_id ? { ...s, role } : s)),
-      );
+      await changeStaffRole.mutateAsync({ member, role });
       setNotice(`Changed ${member.email} to ${ROLE_LABELS[role]}.`);
     } catch (error) {
       setRowError(error instanceof Error ? error.message : "Could not change the role.");
-    } finally {
-      setBusyId(null);
     }
   };
 
   const remove = async (member: StaffMember) => {
-    await removeStaff(member.user_id);
-    setStaff((rows) => (rows ?? []).filter((s) => s.user_id !== member.user_id));
+    await removeStaff.mutateAsync(member);
     setNotice(`Removed ${member.email} from staff.`);
   };
 
@@ -87,26 +75,26 @@ export function StaffAdmin({ session }: { session: StaffSession }) {
         </p>
       )}
 
-      {loadError ? (
-        <LoadFailed message={loadError} onRetry={() => void reload()} />
-      ) : staff === null ? (
-        <p className="text-ink-soft">Loading staff…</p>
-      ) : staff.length === 0 ? (
-        <p className="text-ink-soft">No staff yet.</p>
-      ) : (
-        <ul className="space-y-3" aria-label="Staff members">
-          {staff.map((member) => (
-            <StaffRow
-              key={member.user_id}
-              member={member}
-              isYou={sameEmail(member.email, session.email)}
-              busy={busyId === member.user_id}
-              onChangeRole={() => void changeRole(member, otherRole(member.role))}
-              onRemove={() => setToRemove(member)}
-            />
-          ))}
-        </ul>
-      )}
+      <QueryView query={staff} loadingText="Loading staff…">
+        {(rows) =>
+          rows.length === 0 ? (
+            <p className="text-ink-soft">No staff yet.</p>
+          ) : (
+            <ul className="space-y-3" aria-label="Staff members">
+              {rows.map((member) => (
+                <StaffRow
+                  key={member.user_id}
+                  member={member}
+                  isYou={sameEmail(member.email, session.email)}
+                  busy={busyId === member.user_id}
+                  onChangeRole={() => void changeRole(member, otherRole(member.role))}
+                  onRemove={() => setToRemove(member)}
+                />
+              ))}
+            </ul>
+          )
+        }
+      </QueryView>
 
       <AddStaffForm onAdd={add} />
 

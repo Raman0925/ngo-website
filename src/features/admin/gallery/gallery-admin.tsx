@@ -1,33 +1,30 @@
+import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import type { GalleryPhoto } from "~/lib/supabase/database.types";
 import { mediaUrl } from "~/lib/supabase/media";
 import { ConfirmDialog } from "../confirm-dialog";
-import { LoadFailed } from "../load-failed";
-import { upsertRow } from "../rows";
+import { QueryView } from "../query-view";
 import { usePendingFocus } from "../use-pending-focus";
-import { useRows } from "../use-rows";
-import {
-  addGalleryPhoto,
-  deleteGalleryPhoto,
-  listGalleryPhotos,
-  updateGalleryPhoto,
-  type PhotoDetails,
-} from "./api";
+import type { PhotoDetails } from "./api";
 import { PhotoForm } from "./photo-form";
 import { emptyPhotoForm, photoToForm } from "./photo-form-schema";
 import { PhotoGrid } from "./photo-grid";
+import {
+  adminGalleryQuery,
+  useAddGalleryPhoto,
+  useDeleteGalleryPhoto,
+  useUpdateGalleryPhoto,
+} from "./queries";
 
 /** The list (with the upload form on top), or the form for editing one photo. */
 type View = { kind: "list" } | { kind: "edit"; photo: GalleryPhoto };
 
 /** The Gallery tab: upload photos for /gallery, then edit, hide or delete them. */
 export function GalleryAdmin() {
-  const {
-    rows: photos,
-    setRows: setPhotos,
-    loadError,
-    reload,
-  } = useRows(listGalleryPhotos, "Could not load the photos.");
+  const photos = useQuery(adminGalleryQuery);
+  const addPhoto = useAddGalleryPhoto();
+  const updatePhoto = useUpdateGalleryPhoto();
+  const deletePhoto = useDeleteGalleryPhoto();
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<GalleryPhoto | null>(null);
@@ -44,8 +41,7 @@ export function GalleryAdmin() {
   };
 
   const upload = async (file: File, details: PhotoDetails) => {
-    const saved = await addGalleryPhoto(file, details);
-    setPhotos((rows) => upsertRow(rows ?? [], saved)); // new, so it goes first
+    const saved = await addPhoto.mutateAsync({ file, details });
     setUploadRound((n) => n + 1);
     show(
       { kind: "list" },
@@ -56,14 +52,12 @@ export function GalleryAdmin() {
   };
 
   const saveEdit = async (photo: GalleryPhoto, details: PhotoDetails) => {
-    const saved = await updateGalleryPhoto(photo.id, details);
-    setPhotos((rows) => upsertRow(rows ?? [], saved));
+    const saved = await updatePhoto.mutateAsync({ id: photo.id, details });
     show({ kind: "list" }, `Saved “${saved.caption}”.`);
   };
 
   const remove = async (photo: GalleryPhoto) => {
-    await deleteGalleryPhoto(photo);
-    setPhotos((rows) => (rows ?? []).filter((p) => p.id !== photo.id));
+    await deletePhoto.mutateAsync(photo);
     setNotice(`Deleted “${photo.caption}”.`);
   };
 
@@ -104,21 +98,21 @@ export function GalleryAdmin() {
 
             <section aria-labelledby="gallery-uploads-heading" className="space-y-4">
               <h3 id="gallery-uploads-heading" className="text-lg font-semibold">
-                Uploaded photos{photos && ` (${photos.length})`}
+                Uploaded photos{photos.data && ` (${photos.data.length})`}
               </h3>
-              {loadError ? (
-                <LoadFailed message={loadError} onRetry={() => void reload()} />
-              ) : photos === null ? (
-                <p className="text-ink-soft">Loading photos…</p>
-              ) : photos.length === 0 ? (
-                <p className="text-ink-soft">No photos uploaded yet.</p>
-              ) : (
-                <PhotoGrid
-                  photos={photos}
-                  onEdit={(photo) => show({ kind: "edit", photo })}
-                  onDelete={setToDelete}
-                />
-              )}
+              <QueryView query={photos} loadingText="Loading photos…">
+                {(rows) =>
+                  rows.length === 0 ? (
+                    <p className="text-ink-soft">No photos uploaded yet.</p>
+                  ) : (
+                    <PhotoGrid
+                      photos={rows}
+                      onEdit={(photo) => show({ kind: "edit", photo })}
+                      onDelete={setToDelete}
+                    />
+                  )
+                }
+              </QueryView>
             </section>
           </div>
         )}

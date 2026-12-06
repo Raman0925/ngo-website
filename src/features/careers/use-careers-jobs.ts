@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
-import { listPublishedJobs } from "./api";
+import { useQuery } from "@tanstack/react-query";
 import { jobFromRow, STATIC_JOBS, type CareerJob } from "./jobs";
+import { publishedJobsQuery } from "./queries";
+import type { JobRow } from "~/lib/supabase/database.types";
+
+// Stable reference, so select only reruns when the rows change.
+const toCareerJobs = (rows: JobRow[]) => rows.map(jobFromRow);
 
 /**
  * The jobs to show on /careers. Published database jobs replace the site's own list once
@@ -8,21 +12,9 @@ import { jobFromRow, STATIC_JOBS, type CareerJob } from "./jobs";
  * the site's list stays, so the prerendered page never flashes empty.
  */
 export function useCareersJobs(): CareerJob[] {
-  const [dbJobs, setDbJobs] = useState<CareerJob[]>([]);
-
-  useEffect(() => {
-    let active = true;
-    listPublishedJobs()
-      .then((rows) => {
-        if (active) setDbJobs(rows.map(jobFromRow));
-      })
-      .catch(() => {
-        // Keep the site's own list; the page still works.
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
+  const { data: dbJobs = [] } = useQuery({
+    ...publishedJobsQuery,
+    select: toCareerJobs,
+  });
   return dbJobs.length > 0 ? dbJobs : STATIC_JOBS;
 }

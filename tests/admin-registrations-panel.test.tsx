@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, within } from "./support/render";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { listRegistrations, setAttended } from "~/features/admin/api";
@@ -191,16 +191,6 @@ describe("RegistrationsPanel", () => {
       await user.clear(search());
       expect(names()).toHaveLength(2);
     });
-  });
-
-  it("reports how many people attended, for prefilling the results", async () => {
-    const onAttendedTotal = vi.fn();
-    render(
-      <RegistrationsPanel drive={makeDrive()} onBack={vi.fn()} onAttendedTotal={onAttendedTotal} />,
-    );
-    await screen.findByText("Asha Verma", { selector: "p" });
-    // Reported from an effect after the rows render, so wait for it.
-    await waitFor(() => expect(onAttendedTotal).toHaveBeenLastCalledWith(3));
   });
 
   it("goes back to the drive list", async () => {

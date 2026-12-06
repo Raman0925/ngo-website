@@ -8,8 +8,9 @@ import { Button } from "~/components/ui/button";
 import { Field, Input, Select } from "~/components/ui/field";
 import { Honeypot } from "~/features/forms/send";
 import { ROUTES } from "~/lib/routes";
-import { myLatestRegistration, registerForDrive } from "./api";
+import { myLatestRegistration } from "./api";
 import { nameFromMetadata, spotsLeftLabel } from "./helpers";
+import { useRegisterForDrive } from "./queries";
 import { registrationErrorMessage, registrationSchema, type RegistrationValues } from "./shared";
 
 /** The shared schema plus a honeypot field that real visitors never see. */
@@ -40,6 +41,7 @@ export function RegistrationForm({
   onRegistered,
 }: RegistrationFormProps) {
   const id = useId();
+  const registration = useRegisterForDrive();
   const [serverError, setServerError] = useState("");
   const errorRef = useRef<HTMLParagraphElement>(null);
   const {
@@ -86,7 +88,7 @@ export function RegistrationForm({
     // Bots fill the hidden field: pretend it worked without saving anything.
     if (website) return onRegistered(values);
     try {
-      await registerForDrive(driveId, values);
+      await registration.mutateAsync({ driveId, values });
       onRegistered(values);
     } catch (error) {
       setServerError(registrationErrorMessage(error));

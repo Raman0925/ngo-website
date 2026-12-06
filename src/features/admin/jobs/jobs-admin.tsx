@@ -1,11 +1,9 @@
+import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import type { JobRow } from "~/lib/supabase/database.types";
 import { ConfirmDialog } from "../confirm-dialog";
-import { LoadFailed } from "../load-failed";
-import { upsertRow } from "../rows";
+import { QueryView } from "../query-view";
 import { usePendingFocus } from "../use-pending-focus";
-import { useRows } from "../use-rows";
-import { deleteJob, listAllJobs, saveJob } from "./api";
 import { JobForm } from "./job-form";
 import {
   emptyJobForm,
@@ -15,6 +13,7 @@ import {
   type JobFormInput,
 } from "./job-form-schema";
 import { JobList } from "./job-list";
+import { adminJobsQuery, useDeleteJob, useSaveJob } from "./queries";
 
 /** What the tab is showing: the list or the job form. */
 type View =
@@ -22,12 +21,9 @@ type View =
 
 /** The Jobs tab: openings shown on /careers. Any staff member can add, edit and delete. */
 export function JobsAdmin() {
-  const {
-    rows: jobs,
-    setRows: setJobs,
-    loadError,
-    reload,
-  } = useRows(listAllJobs, "Could not load jobs.");
+  const jobs = useQuery(adminJobsQuery);
+  const saveJob = useSaveJob();
+  const deleteJob = useDeleteJob();
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<JobRow | null>(null);
@@ -43,16 +39,14 @@ export function JobsAdmin() {
   const showList = (message = "") => show({ kind: "list" }, message);
 
   const save = async (data: JobFormData, jobId?: string) => {
-    const saved = await saveJob(formToJob(data), jobId);
-    setJobs((rows) => upsertRow(rows ?? [], saved));
+    const saved = await saveJob.mutateAsync({ values: formToJob(data), id: jobId });
     showList(
       saved.published ? `Saved “${saved.title}”.` : "Saved as draft — not on the website yet.",
     );
   };
 
   const remove = async (job: JobRow) => {
-    await deleteJob(job.id);
-    setJobs((rows) => (rows ?? []).filter((j) => j.id !== job.id));
+    await deleteJob.mutateAsync(job.id);
     setNotice(`Deleted “${job.title}”.`);
   };
 
@@ -70,19 +64,19 @@ export function JobsAdmin() {
             onSave={(data) => save(data, view.jobId)}
             onCancel={() => showList()}
           />
-        ) : loadError ? (
-          <LoadFailed message={loadError} onRetry={() => void reload()} />
-        ) : jobs === null ? (
-          <p className="text-ink-soft">Loading jobs…</p>
         ) : (
-          <JobList
-            jobs={jobs}
-            onNew={() => show({ kind: "form", title: "New job", values: emptyJobForm() })}
-            onEdit={(job) =>
-              show({ kind: "form", title: "Edit job", values: jobToForm(job), jobId: job.id })
-            }
-            onDelete={setToDelete}
-          />
+          <QueryView query={jobs} loadingText="Loading jobs…">
+            {(rows) => (
+              <JobList
+                jobs={rows}
+                onNew={() => show({ kind: "form", title: "New job", values: emptyJobForm() })}
+                onEdit={(job) =>
+                  show({ kind: "form", title: "Edit job", values: jobToForm(job), jobId: job.id })
+                }
+                onDelete={setToDelete}
+              />
+            )}
+          </QueryView>
         )}
       </div>
 

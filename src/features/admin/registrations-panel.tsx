@@ -1,12 +1,13 @@
 import { ArrowLeft, Download, MessageCircle, Phone } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/field";
 import { Card } from "~/components/ui/primitives";
 import { formatDriveWhen } from "~/features/drives/shared";
 import type { Drive, Registration } from "~/lib/supabase/database.types";
-import { listRegistrations, setAttended } from "./api";
 import { downloadCsv, registrationsCsv, registrationsFileName } from "./csv";
+import { registrationsQuery, useSetAttended } from "./queries";
 import {
   formatPhone,
   matchesSearch,
@@ -19,52 +20,31 @@ import { formatIndiaDateTime } from "./time";
 interface RegistrationsPanelProps {
   drive: Drive;
   onBack: () => void;
-  /** Told the number of people marked as attended, so "Edit" can prefill the results. */
-  onAttendedTotal?: (people: number) => void;
 }
 
 const messageOf = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;
 
 /** Who signed up for one drive, with call/WhatsApp links and an attendance checklist. */
-export function RegistrationsPanel({ drive, onBack, onAttendedTotal }: RegistrationsPanelProps) {
-  const [registrations, setRegistrations] = useState<Registration[] | null>(null);
+export function RegistrationsPanel({ drive, onBack }: RegistrationsPanelProps) {
+  const query = useQuery(registrationsQuery(drive.id));
+  const attendance = useSetAttended(drive.id);
+  const registrations = query.data ?? null;
+  const loadError = query.isError ? messageOf(query.error, "Could not load registrations.") : "";
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
   /** Registrations whose attendance is being saved; their checkbox waits until it's done. */
   const [savingIds, setSavingIds] = useState<string[]>([]);
 
-  useEffect(() => {
-    let active = true;
-    listRegistrations(drive.id).then(
-      (rows) => active && setRegistrations(rows),
-      (error: unknown) => active && setMessage(messageOf(error, "Could not load registrations.")),
-    );
-    return () => {
-      active = false;
-    };
-  }, [drive.id]);
-
   const totals = registrationTotals(registrations ?? []);
 
-  useEffect(() => {
-    if (registrations) onAttendedTotal?.(totals.attended);
-  }, [registrations, totals.attended, onAttendedTotal]);
-
   const toggleAttended = async (registration: Registration, attended: boolean) => {
-    const update = (value: boolean | null) =>
-      setRegistrations(
-        (rows) =>
-          rows?.map((r) => (r.id === registration.id ? { ...r, attended: value } : r)) ?? null,
-      );
-    update(attended); // Show the tick straight away; undo it if saving fails.
     setSavingIds((ids) => [...ids, registration.id]);
     setMessage("");
     try {
-      await setAttended(registration.id, attended);
+      await attendance.mutateAsync({ registration, attended });
       setMessage(`${registration.name} marked as ${attended ? "attended" : "not attended"}.`);
     } catch (error) {
-      update(registration.attended);
       setMessage(messageOf(error, "Could not update attendance."));
     } finally {
       setSavingIds((ids) => ids.filter((id) => id !== registration.id));
@@ -107,11 +87,11 @@ export function RegistrationsPanel({ drive, onBack, onAttendedTotal }: Registrat
       </Button>
 
       <p aria-live="polite" className="text-ink-soft min-h-5 text-sm">
-        {message}
+        {message || loadError}
       </p>
 
       {registrations === null ? (
-        !message && <p className="text-ink-soft">Loading registrations…</p>
+        !loadError && <p className="text-ink-soft">Loading registrations…</p>
       ) : registrations.length === 0 ? (
         <p className="text-ink-soft">No one has registered yet.</p>
       ) : (

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { queryOptions, useQuery } from "@tanstack/react-query";
+import { queryKeys } from "~/lib/query/keys";
 import { getSupabase } from "~/lib/supabase/client";
 import { mediaUrl } from "~/lib/supabase/media";
 import type { GalleryAlbum } from "~/lib/supabase/database.types";
@@ -50,24 +51,20 @@ export async function listUploadedPhotos(): Promise<UploadedGalleryItem[]> {
     .filter((item) => item.src !== "");
 }
 
+/** Published uploaded photos for /gallery. */
+export const uploadedPhotosQuery = queryOptions({
+  queryKey: queryKeys.gallery.published(),
+  queryFn: () => listUploadedPhotos(),
+});
+
+/** Stable empty list, so the page doesn't re-render on a "new" []. */
+const NO_PHOTOS: UploadedGalleryItem[] = [];
+
 /**
  * Uploaded photos for /gallery, loaded in the browser after the prerendered page shows.
  * Starts (and stays, if anything goes wrong) as an empty list.
  */
 export function useUploadedPhotos(): UploadedGalleryItem[] {
-  const [photos, setPhotos] = useState<UploadedGalleryItem[]>([]);
-  useEffect(() => {
-    let active = true;
-    listUploadedPhotos()
-      .then((rows) => {
-        if (active) setPhotos(rows);
-      })
-      .catch(() => {
-        // Keep showing the built-in photos only.
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-  return photos;
+  const { data = NO_PHOTOS } = useQuery(uploadedPhotosQuery);
+  return data;
 }

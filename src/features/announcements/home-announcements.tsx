@@ -1,10 +1,11 @@
 import { ArrowRight, Megaphone } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { ExternalLink } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/cn";
-import { isInternalLink, isSafeLink, listLiveAnnouncements, type PublicAnnouncement } from "./api";
+import { isInternalLink, isSafeLink } from "./api";
+import { liveAnnouncementsQuery } from "./queries";
 
 /** Wider screens fit the cards side by side; how many columns depends on how many there are. */
 const GRID_COLUMNS: Record<number, string> = {
@@ -19,21 +20,7 @@ const GRID_COLUMNS: Record<number, string> = {
  * when Supabase isn't set up, or when the request fails: the home page looks fine without it.
  */
 export function HomeAnnouncements() {
-  const [announcements, setAnnouncements] = useState<PublicAnnouncement[]>([]);
-
-  useEffect(() => {
-    let active = true;
-    listLiveAnnouncements()
-      .then((rows) => {
-        if (active) setAnnouncements(rows);
-      })
-      .catch(() => {
-        // Nice to have: on error the section simply stays hidden.
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+  const { data: announcements = [] } = useQuery(liveAnnouncementsQuery);
 
   if (announcements.length === 0) return null;
 

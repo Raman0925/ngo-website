@@ -1,8 +1,9 @@
 import { CalendarX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
-import { cancelRegistration, type MyRegistration } from "./api";
+import type { MyRegistration } from "./api";
 import { DriveSummary } from "./drive-summary";
+import { useCancelRegistration } from "./queries";
 
 interface UpcomingItemProps {
   registration: MyRegistration;
@@ -13,7 +14,7 @@ interface UpcomingItemProps {
 /** An upcoming registration with a two-step "Cancel" (asks to confirm first). */
 export function UpcomingItem({ registration, onCancelled, onError }: UpcomingItemProps) {
   const [confirming, setConfirming] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const cancel = useCancelRegistration();
   const itemRef = useRef<HTMLLIElement>(null);
   // Set by the handlers below; after the next render, focus goes to the item's first button
   // ("Yes, cancel" when asking, "Cancel" otherwise) so keyboard users don't lose their place.
@@ -30,13 +31,12 @@ export function UpcomingItem({ registration, onCancelled, onError }: UpcomingIte
     setConfirming(value);
   };
 
+  const busy = cancel.isPending;
   const confirm = async () => {
-    setBusy(true);
     try {
-      await cancelRegistration(registration.id);
+      await cancel.mutateAsync(registration.id);
       onCancelled(registration);
     } catch {
-      setBusy(false);
       ask(false);
       onError(
         "We couldn't cancel this registration. The drive may have already started — message us on WhatsApp.",

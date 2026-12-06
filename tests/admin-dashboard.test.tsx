@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "./support/render";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { StaffSession } from "~/features/admin/access-gate";
@@ -66,7 +66,8 @@ describe("Dashboard: drive list", () => {
     expect(item).toHaveTextContent("Tree plantation");
     expect(item).toHaveTextContent("Open");
     expect(item).toHaveTextContent("Mon, 14 Dec · 7:00 am – 9:00 am · Sector 10 park");
-    expect(item).toHaveTextContent("12 people registered of 50");
+    // Counts load after the list, so the drives show without waiting for them.
+    await waitFor(() => expect(item).toHaveTextContent("12 people registered of 50"));
     expect(spotsTaken).toHaveBeenCalledWith(["up", "dr", "pa"]);
   });
 

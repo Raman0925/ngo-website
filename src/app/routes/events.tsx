@@ -26,7 +26,7 @@ export function meta() {
 
 export default function Events() {
   // Drives load in the browser after the prerendered shell appears.
-  const { state, reload, addTaken } = useDrives();
+  const { state, reload } = useDrives();
   const { user } = useAuth();
   const past = state.status === "ready" ? state.past : [];
   const unavailable = state.status === "unavailable";
@@ -52,7 +52,7 @@ export default function Events() {
         <div className="container-page">
           <SectionHeading id="upcoming-drives" eyebrow="Upcoming" title="Upcoming drives" />
           <div className="mt-10">
-            <UpcomingDrives state={state} user={user} onRegistered={addTaken} onRetry={reload} />
+            <UpcomingDrives state={state} user={user} onRetry={reload} />
           </div>
         </div>
       </section>

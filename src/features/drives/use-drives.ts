@@ -1,57 +1,24 @@
-import { useCallback, useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getSupabase } from "~/lib/supabase/client";
-import type { Drive } from "~/lib/supabase/database.types";
-import { listPastDrives, listUpcomingDrives, spotsTaken } from "./api";
+import { publicDrivesQuery, type PublicDrives } from "./queries";
 
 export type DrivesState =
   | { status: "loading" }
   | { status: "unavailable" }
   | { status: "error" }
-  | {
-      status: "ready";
-      upcoming: Drive[];
-      past: Drive[];
-      /** People registered per drive id. */
-      taken: Record<string, number>;
-    };
+  | ({ status: "ready" } & PublicDrives);
 
-async function loadDrives(): Promise<DrivesState> {
-  const [upcoming, past] = await Promise.all([listUpcomingDrives(), listPastDrives()]);
-  const limited = upcoming.filter((d) => d.capacity !== null).map((d) => d.id);
-  // Spots are a nice-to-have: if the count fails, still show the drives.
-  const taken = await spotsTaken(limited).catch(() => ({}));
-  return { status: "ready", upcoming, past, taken };
-}
-
-/** Loads the public drives list in the browser (never during prerender). */
+/** The public drives list, loaded in the browser (never during prerender). */
 export function useDrives() {
-  const [state, setState] = useState<DrivesState>({ status: "loading" });
+  const available = getSupabase() !== null;
+  const query = useQuery({ ...publicDrivesQuery, enabled: available });
 
-  const load = useCallback(async () => {
-    if (!getSupabase()) {
-      setState({ status: "unavailable" });
-      return;
-    }
-    setState({ status: "loading" });
-    try {
-      setState(await loadDrives());
-    } catch {
-      setState({ status: "error" });
-    }
-  }, []);
+  let state: DrivesState;
+  if (!available) state = { status: "unavailable" };
+  else if (query.isSuccess) state = { status: "ready", ...query.data };
+  // While "Try again" is loading, show the spinner rather than the old error.
+  else if (query.isError && !query.isFetching) state = { status: "error" };
+  else state = { status: "loading" };
 
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  /** Count a new registration straight away so "spots left" stays honest. */
-  const addTaken = useCallback((driveId: string, people: number) => {
-    setState((s) =>
-      s.status === "ready"
-        ? { ...s, taken: { ...s.taken, [driveId]: (s.taken[driveId] ?? 0) + people } }
-        : s,
-    );
-  }, []);
-
-  return { state, reload: load, addTaken };
+  return { state, reload: () => void query.refetch() };
 }

@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "./support/render";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -192,9 +192,9 @@ describe("/gallery when uploads arrive late", () => {
     expect(shapeBefore).not.toBe("");
     expect(gridCaptions().indexOf(first)).toBe(0);
 
-    await act(async () => finish({ data: rows, error: null }));
+    finish({ data: rows, error: null });
     // The tile moved two places down, but its shape stays the same.
-    expect(gridCaptions().indexOf(first)).toBe(2);
+    await waitFor(() => expect(gridCaptions().indexOf(first)).toBe(2));
     expect(tile().style.aspectRatio).toBe(shapeBefore);
   });
 
