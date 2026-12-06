@@ -13,6 +13,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Least privilege for the GITHUB_TOKEN: jobs only need to read the repo.
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -35,6 +39,9 @@ jobs:
         run: npm run build
         env:
           VITE_SITE_ENV: staging
+          # Fake Supabase project: the e2e tests intercept every call to it.
+          VITE_SUPABASE_URL: https://example.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_test
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Smoke tests
@@ -46,9 +53,24 @@ jobs:
           path: build/client
           retention-days: 7
 
+  db-tests:
+    # Migrations + RLS tests against a throwaway local Postgres 16 (see supabase/README.md).
+    # Pinned: Ubuntu 24.04 ships Postgres 16; newer images don't have that package.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Postgres 16
+        run: |
+          if [ ! -x /usr/lib/postgresql/16/bin/initdb ]; then
+            sudo apt-get update && sudo apt-get install -y postgresql-16
+          fi
+      - name: Database tests
+        run: bash supabase/tests/run.sh
+
   deploy-staging:
     # Every push to develop updates the staging site, after every check passes.
-    needs: verify
+    needs: [verify, db-tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -69,6 +91,9 @@ jobs:
         run: npm run build
         env:
           VITE_SITE_ENV: staging
+          # Public values (RLS protects the data), set in the "staging" GitHub environment.
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - name: Deploy to Cloudflare Workers (staging)
         uses: cloudflare/wrangler-action@v3
         with:
@@ -78,7 +103,7 @@ jobs:
 
   deploy:
     # Every push to main updates the live site, after every check passes.
-    needs: verify
+    needs: [verify, db-tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -100,6 +125,9 @@ jobs:
         env:
           VITE_SITE_ENV: production
           VITE_SITE_URL: https://sahaswelfaresociety.in
+          # Public values (RLS protects the data), set in the "production" GitHub environment.
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - name: Check the build is safe for the live site
         run: |
           if grep -q '^Disallow: /$' build/client/robots.txt; then

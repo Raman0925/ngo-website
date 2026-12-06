@@ -37,7 +37,7 @@ src/
   components/layout/      Header (mega-menu), MobileNav, Footer, PageHeader/Breadcrumbs, cookie banner
   components/sections/    Cards, StatStrip, CtaBand, Testimonials, LogoWall, Timeline…
   components/shared/      Img, RichText, ShareButtons, Pagination…
-  features/               forms/, blog/, events/, gallery/ — feature-specific logic
+  features/               forms/, blog/, drives/, account/, gallery/ — feature-specific logic
   content/                ✏️ ALL editable content
   lib/                    seo.ts (meta + JSON-LD), format.ts, ics.ts, contact-links.ts, routes.ts
 public/                   favicon, OG image, robots.txt, _headers, reports/ and documents/ PDFs
