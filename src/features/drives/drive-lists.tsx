@@ -29,22 +29,26 @@ function DrivesMessage({
   title,
   text,
   onRetry,
+  showCommunityLink,
 }: {
   title: string;
   text: string;
   onRetry?: () => void;
+  showCommunityLink: boolean;
 }) {
   return (
     <EmptyState title={title}>
       <p>{text}</p>
-      <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <WhatsAppCommunityButton />
-        {onRetry && (
-          <Button type="button" variant="secondary" size="lg" onClick={onRetry}>
-            <RefreshCw aria-hidden /> Try again
-          </Button>
-        )}
-      </div>
+      {(showCommunityLink || onRetry) && (
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {showCommunityLink && <WhatsAppCommunityButton />}
+          {onRetry && (
+            <Button type="button" variant="secondary" size="lg" onClick={onRetry}>
+              <RefreshCw aria-hidden /> Try again
+            </Button>
+          )}
+        </div>
+      )}
     </EmptyState>
   );
 }
@@ -54,15 +58,23 @@ interface UpcomingDrivesProps {
   user: User | null;
   onRegistered?: (driveId: string, people: number) => void;
   onRetry: () => void;
+  showCommunityLink?: boolean;
 }
 
-export function UpcomingDrives({ state, user, onRegistered, onRetry }: UpcomingDrivesProps) {
+export function UpcomingDrives({
+  state,
+  user,
+  onRegistered,
+  onRetry,
+  showCommunityLink = true,
+}: UpcomingDrivesProps) {
   switch (state.status) {
     case "loading":
       return <LoadingDrives />;
     case "unavailable":
       return (
         <DrivesMessage
+          showCommunityLink={showCommunityLink}
           title="Drive schedule coming soon"
           text="Join the WhatsApp Community to hear about the next drive first."
         />
@@ -70,6 +82,7 @@ export function UpcomingDrives({ state, user, onRegistered, onRetry }: UpcomingD
     case "error":
       return (
         <DrivesMessage
+          showCommunityLink={showCommunityLink}
           title="We couldn't load the drives"
           text="Please check your connection and try again, or ask us on WhatsApp."
           onRetry={onRetry}
@@ -79,6 +92,7 @@ export function UpcomingDrives({ state, user, onRegistered, onRetry }: UpcomingD
       if (state.upcoming.length === 0)
         return (
           <DrivesMessage
+            showCommunityLink={showCommunityLink}
             title="No drives scheduled yet"
             text="Join the WhatsApp Community to hear first when the next one is announced."
           />

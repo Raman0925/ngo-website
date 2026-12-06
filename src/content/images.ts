@@ -228,10 +228,6 @@ const registry = {
     "photo-1522202176988-66273c2fd55f",
     "Young women and men laughing while working on laptops",
   ),
-  youthGroup: unsplash(
-    "photo-1517486808906-6ca8b3f04846",
-    "A group of young volunteers sitting together outdoors",
-  ),
   foodDistribution: unsplash(
     "photo-1609139003551-ee40f5f73ec0",
     "Masked volunteers handing out food packets to community members",

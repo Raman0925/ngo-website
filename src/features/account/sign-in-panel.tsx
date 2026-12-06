@@ -1,7 +1,7 @@
 import { CalendarCheck, UserRoundCheck } from "lucide-react";
-import { useState } from "react";
 import { Link } from "react-router";
 import { Button } from "~/components/ui/button";
+import { useGoogleSignIn } from "~/features/auth/use-google-sign-in";
 import { ROUTES } from "~/lib/routes";
 
 const benefits = [
@@ -10,16 +10,8 @@ const benefits = [
 ];
 
 /** Signed-out view: why sign in, plus the Google button. Signing in is always optional. */
-export function SignInPanel({ onSignIn }: { onSignIn: () => Promise<void> }) {
-  const [error, setError] = useState("");
-  const signIn = async () => {
-    setError("");
-    try {
-      await onSignIn();
-    } catch {
-      setError("We couldn't start Google sign-in. Please try again.");
-    }
-  };
+export function SignInPanel({ returnTo }: { returnTo: string }) {
+  const { signIn, error } = useGoogleSignIn(returnTo);
 
   return (
     <div className="border-line shadow-lift mx-auto max-w-lg rounded-3xl border bg-white p-6 sm:p-8">
@@ -32,7 +24,7 @@ export function SignInPanel({ onSignIn }: { onSignIn: () => Promise<void> }) {
           </li>
         ))}
       </ul>
-      <Button type="button" size="lg" className="mt-8 w-full" onClick={signIn}>
+      <Button type="button" size="lg" className="mt-8 w-full" onClick={() => void signIn()}>
         Continue with Google
       </Button>
       {error && (

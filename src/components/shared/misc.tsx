@@ -3,7 +3,11 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cn } from "~/lib/cn";
 
 /** External link that always opens safely in a new tab. */
-export function ExternalLink({ children, className, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
+export function ExternalLink({
+  children,
+  className,
+  ...props
+}: AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
     <a target="_blank" rel="noopener noreferrer" className={className} {...props}>
       {children}
@@ -13,7 +17,15 @@ export function ExternalLink({ children, className, ...props }: AnchorHTMLAttrib
 }
 
 /** Fade/slide-up on scroll. Disabled when the user prefers reduced motion. */
-export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const reduce = useReducedMotion();
   if (reduce) return <div className={className}>{children}</div>;
   return (
@@ -40,14 +52,24 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-export function SectionHeading({ eyebrow, title, intro, align = "left", className, as: Tag = "h2", id }: SectionHeadingProps) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  intro,
+  align = "left",
+  className,
+  as: Tag = "h2",
+  id,
+}: SectionHeadingProps) {
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
-        <p className="mb-3 text-sm font-bold tracking-[0.14em] text-accent uppercase">{eyebrow}</p>
+        <p className="text-accent mb-3 text-sm font-bold tracking-[0.14em] uppercase">{eyebrow}</p>
       )}
-      <Tag id={id} className="text-(length:--text-h2) font-semibold">{title}</Tag>
-      {intro && <div className="mt-4 text-(length:--text-lead) text-ink-soft">{intro}</div>}
+      <Tag id={id} className="text-(length:--text-h2) font-semibold">
+        {title}
+      </Tag>
+      {intro && <div className="text-ink-soft mt-4 text-(length:--text-lead)">{intro}</div>}
     </div>
   );
 }
@@ -66,7 +88,7 @@ export function Avatar({ name, className }: { name: string; className?: string }
     <div
       aria-hidden
       className={cn(
-        "flex aspect-square items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-dark font-display text-2xl font-semibold text-white",
+        "from-brand to-brand-dark font-display flex aspect-square items-center justify-center rounded-full bg-gradient-to-br text-2xl font-semibold text-white",
         className,
       )}
     >
@@ -77,9 +99,9 @@ export function Avatar({ name, className }: { name: string; className?: string }
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-line bg-white/60 p-10 text-center">
+    <div className="border-line rounded-2xl border border-dashed bg-white/60 p-6 text-center sm:p-10">
       <p className="font-display text-xl font-semibold">{title}</p>
-      {children && <div className="mt-2 text-ink-soft">{children}</div>}
+      {children && <div className="text-ink-soft mt-2">{children}</div>}
     </div>
   );
 }

@@ -34,7 +34,7 @@ const ways = [
   {
     Icon: HandHeart,
     title: "Volunteer",
-    text: "Teach, support health camps, plant trees — on the ground in Haryana or remotely.",
+    text: "Sign up, register for a drive near you and join our WhatsApp Community.",
     href: ROUTES.volunteer,
     image: "volunteerShirt",
   },

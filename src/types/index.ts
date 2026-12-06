@@ -117,12 +117,6 @@ export interface Partner {
   type: "CSR" | "Foundation" | "Government" | "Community";
 }
 
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-}
-
 export interface Report {
   year: string;
   title: string;

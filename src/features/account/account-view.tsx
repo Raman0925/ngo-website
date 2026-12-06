@@ -12,7 +12,7 @@ import { SignInPanel } from "./sign-in-panel";
 
 /** /account: optional Google sign-in for volunteers, then their drives. */
 export function AccountView() {
-  const { status, user, role, signInWithGoogle, signOut } = useAuth();
+  const { status, user, role, signOut } = useAuth();
 
   if (status === "loading")
     return (
@@ -35,8 +35,7 @@ export function AccountView() {
       </EmptyState>
     );
 
-  if (status === "signed-out" || !user)
-    return <SignInPanel onSignIn={() => signInWithGoogle(ROUTES.account)} />;
+  if (status === "signed-out" || !user) return <SignInPanel returnTo={ROUTES.account} />;
 
   const firstName = nameFromMetadata(user.user_metadata).split(" ")[0];
   return (

@@ -1,4 +1,4 @@
-import type { Faq, GalleryItem, Job, Partner, Report, Stat, Testimonial } from "~/types";
+import type { Faq, GalleryItem, Job, Partner, Report, Stat } from "~/types";
 
 /* ---------------------------------- Impact --------------------------------- */
 
@@ -62,28 +62,6 @@ export const evaluations: { title: string; org: string; year: string; summary: s
     year: "2024",
     summary:
       "Estimated every ₹1 invested generated ₹4.2 in social and economic value for participating households.",
-  },
-];
-
-/* ------------------------------- Testimonials ------------------------------ */
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Sahas is one of the few partners who send us real numbers every quarter, not just photos. Our employees love volunteering with them.",
-    name: "CSR Head",
-    role: "Manufacturing company (CSR partner)",
-  },
-  {
-    quote:
-      "I've given monthly for three years. The annual report shows exactly where every rupee went.",
-    name: "Ritu Arora",
-    role: "Monthly donor, Gurugram",
-  },
-  {
-    quote: "Volunteering at the Shiksha Kendra every Sunday is the best part of my week.",
-    name: "Aman Khurana",
-    role: "Volunteer since 2023",
   },
 ];
 

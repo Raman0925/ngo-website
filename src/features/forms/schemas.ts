@@ -14,24 +14,18 @@ export const contactSchema = z.object({
   name,
   phone,
   email: optionalEmail,
-  subject: z.enum(["General enquiry", "Donation", "Volunteering", "Partnership / CSR", "Media", "Other"]),
+  subject: z.enum([
+    "General enquiry",
+    "Donation",
+    "Volunteering",
+    "Partnership / CSR",
+    "Media",
+    "Other",
+  ]),
   message: z.string().trim().min(10, "Please write at least 10 characters").max(2000),
   website: honeypot,
 });
 export type ContactValues = z.infer<typeof contactSchema>;
-
-export const volunteerSchema = z.object({
-  name,
-  phone,
-  email: optionalEmail,
-  city: z.string().trim().min(2, "Please enter your city"),
-  role: z.enum(["Shiksha Kendra tutor", "Health camp support", "Plantation drives", "Events", "Relief", "Remote / skills-based"]),
-  availability: z.enum(["Weekday evenings", "Weekends", "Flexible", "One-time event"]),
-  skills: z.string().trim().max(500).optional(),
-  consent: z.literal(true, { errorMap: () => ({ message: "Please confirm to continue" }) }),
-  website: honeypot,
-});
-export type VolunteerValues = z.infer<typeof volunteerSchema>;
 
 export const partnerSchema = z.object({
   name,
@@ -39,8 +33,20 @@ export const partnerSchema = z.object({
   designation: z.string().trim().max(80).optional(),
   phone,
   email,
-  interest: z.enum(["CSR project", "Employee volunteering", "Cause-marketing", "Foundation grant", "In-kind support"]),
-  budget: z.enum(["Under ₹10 lakh", "₹10–50 lakh", "₹50 lakh – ₹1 crore", "Above ₹1 crore", "Not decided"]),
+  interest: z.enum([
+    "CSR project",
+    "Employee volunteering",
+    "Cause-marketing",
+    "Foundation grant",
+    "In-kind support",
+  ]),
+  budget: z.enum([
+    "Under ₹10 lakh",
+    "₹10–50 lakh",
+    "₹50 lakh – ₹1 crore",
+    "Above ₹1 crore",
+    "Not decided",
+  ]),
   message: z.string().trim().max(2000).optional(),
   website: honeypot,
 });
