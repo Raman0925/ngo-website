@@ -109,7 +109,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Phones show the account in the menu drawer instead. */}
+          {/* On phones the account sits at the top of the menu drawer. */}
           <div className="hidden sm:block">
             <AccountMenu />
           </div>

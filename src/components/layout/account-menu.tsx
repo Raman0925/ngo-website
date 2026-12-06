@@ -1,6 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { CalendarHeart, LayoutDashboard, LogOut, UserRound } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { Link, useLocation } from "react-router";
 import { useAuth } from "~/features/auth/use-auth";
 import { avatarUrl, displayName, initial } from "~/features/auth/user-display";
@@ -15,14 +15,14 @@ export function AccountMenu() {
   const { status, user, role, signOut } = useAuth();
 
   // Keep the space while we check, so the header doesn't jump.
-  if (status === "loading") return <span aria-hidden className="size-10" />;
+  if (status === "loading") return <span aria-hidden className="block size-10" />;
   if (status === "unavailable") return null;
 
   if (status === "signed-out" || !user) {
     return (
       <Link
         to={ROUTES.account}
-        className="text-ink hover:bg-muted hover:text-brand hidden items-center gap-1.5 rounded-full px-3 py-2 text-[0.95rem] font-semibold transition-colors sm:flex"
+        className="text-ink hover:bg-muted hover:text-brand flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.95rem] font-semibold transition-colors"
       >
         <UserRound aria-hidden className="size-4" />
         Sign in
@@ -30,7 +30,8 @@ export function AccountMenu() {
     );
   }
 
-  return <SignedInMenu user={user} isStaff={role !== null} signOut={signOut} />;
+  const isStaff = role !== null;
+  return <SignedInMenu user={user} isStaff={isStaff} signOut={signOut} />;
 }
 
 function SignedInMenu({
@@ -43,17 +44,24 @@ function SignedInMenu({
   signOut: () => Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
   const name = displayName(user);
+  const close = () => setOpen(false);
 
   useEffect(() => setOpen(false), [location.pathname]);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      // Put keyboard users back where they were.
+      if (wrapperRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
+    };
     const onClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (!wrapperRef.current?.contains(e.target as Node)) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
@@ -63,14 +71,19 @@ function SignedInMenu({
     };
   }, [open]);
 
+  // Close when keyboard focus moves out of the menu.
+  const onBlur = (e: FocusEvent<HTMLDivElement>) => {
+    if (!wrapperRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+  };
+
   const itemClass =
     "flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left font-medium text-ink transition-colors hover:bg-brand-soft";
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={wrapperRef} className="relative" onBlur={onBlur}>
       <button
+        ref={buttonRef}
         type="button"
-        aria-haspopup="true"
         aria-expanded={open}
         aria-controls="account-menu"
         aria-label={`Account menu for ${name}`}
@@ -92,14 +105,14 @@ function SignedInMenu({
         </div>
         <ul className="pt-2">
           <li>
-            <Link to={ROUTES.account} className={itemClass}>
+            <Link to={ROUTES.account} className={itemClass} onClick={close}>
               <CalendarHeart aria-hidden className="text-brand size-4" />
               My drives
             </Link>
           </li>
           {isStaff && (
             <li>
-              <Link to={ROUTES.admin} className={itemClass}>
+              <Link to={ROUTES.admin} className={itemClass} onClick={close}>
                 <LayoutDashboard aria-hidden className="text-brand size-4" />
                 Admin dashboard
               </Link>
@@ -110,7 +123,7 @@ function SignedInMenu({
               type="button"
               className={itemClass}
               onClick={() => {
-                setOpen(false);
+                close();
                 void signOut();
               }}
             >
@@ -152,11 +165,12 @@ export function Avatar({ user, className }: { user: User; className?: string }) 
   );
 }
 
-/** Account links for the mobile drawer. */
+/** Account links at the top of the phone menu drawer. */
 export function MobileAccountLinks() {
   const { status, user, role, signOut } = useAuth();
   if (status === "loading" || status === "unavailable") return null;
 
+  const isStaff = role !== null;
   const linkClass = "block border-b border-line py-4 font-display text-lg font-semibold";
   if (status === "signed-out" || !user) {
     return (
@@ -177,7 +191,7 @@ export function MobileAccountLinks() {
       <Link to={ROUTES.account} className={linkClass}>
         My drives
       </Link>
-      {role !== null && (
+      {isStaff && (
         <Link to={ROUTES.admin} className={linkClass}>
           Admin dashboard
         </Link>
