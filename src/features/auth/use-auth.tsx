@@ -1,5 +1,5 @@
 import type { User } from "@supabase/supabase-js";
-import { useCallback, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { getSupabase } from "~/lib/supabase/client";
 import type { StaffRole } from "~/lib/supabase/database.types";
 
@@ -12,14 +12,34 @@ export interface AuthState {
   role: StaffRole | null;
 }
 
+type AuthValue = AuthState & {
+  signInWithGoogle: (returnTo: string) => Promise<void>;
+  signOut: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthValue | null>(null);
+
+/** Runs the sign-in listener once for the whole site; everything below reads it with useAuth(). */
+export function AuthProvider({ children }: { children: ReactNode }) {
+  return <AuthContext.Provider value={useAuthSource(true)}>{children}</AuthContext.Provider>;
+}
+
 /**
  * Current sign-in state. Login is optional for volunteers; staff need it for /admin.
  * Returns "unavailable" when this build has no Supabase settings.
+ * Reads the shared AuthProvider; without one (e.g. in a unit test) it listens on its own.
  */
-export function useAuth() {
+export function useAuth(): AuthValue {
+  const shared = useContext(AuthContext);
+  const own = useAuthSource(shared === null);
+  return shared ?? own;
+}
+
+function useAuthSource(enabled: boolean): AuthValue {
   const [state, setState] = useState<AuthState>({ status: "loading", user: null, role: null });
 
   useEffect(() => {
+    if (!enabled) return;
     const supabase = getSupabase();
     if (!supabase) {
       setState({ status: "unavailable", user: null, role: null });
@@ -67,7 +87,7 @@ export function useAuth() {
       active = false;
       data.subscription.unsubscribe();
     };
-  }, []);
+  }, [enabled]);
 
   /** Start Google sign-in. Throws if it couldn't start, so the caller can show a message. */
   const signInWithGoogle = useCallback(async (returnTo: string) => {

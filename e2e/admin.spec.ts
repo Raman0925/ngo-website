@@ -112,7 +112,7 @@ async function seedSession(page: Page) {
 test("signed-out visitors see the staff sign-in", async ({ page }) => {
   await fakeSupabase(page, { role: null });
   await page.goto("/admin");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Drives dashboard");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Staff dashboard");
   await expect(page.getByRole("heading", { name: "Staff sign-in" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Continue with Google" })).toBeEnabled();
 });
@@ -158,4 +158,35 @@ test("an admin can open the new-drive form and sees validation errors", async ({
   await page.getByRole("button", { name: "Save drive" }).click();
   await expect(page.getByText("At least 3 characters")).toBeVisible();
   await expect(page.getByText("Pick a date")).toBeVisible();
+});
+
+/** Where the account controls are: the menu drawer on phones, else the header (photo menu opened). */
+async function openAccountArea(page: Page, isMobile: boolean, signedIn: boolean) {
+  if (isMobile) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    return page.getByRole("dialog");
+  }
+  const header = page.getByRole("banner");
+  if (signedIn) await header.getByRole("button", { name: /Account menu/ }).click();
+  return header;
+}
+
+test("a signed-in admin can reach the dashboard from the header", async ({ page, isMobile }) => {
+  await fakeSupabase(page, { role: "admin" });
+  await seedSession(page);
+  await page.goto("/");
+
+  const area = await openAccountArea(page, isMobile, true);
+  await expect(area.getByText("asha@example.org")).toBeVisible();
+  await expect(area.getByRole("link", { name: "My drives" })).toHaveAttribute("href", "/account");
+  await area.getByRole("link", { name: "Admin dashboard" }).click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Staff dashboard");
+});
+
+test("signed-out visitors can find Sign in", async ({ page, isMobile }) => {
+  await fakeSupabase(page, { role: null });
+  await page.goto("/");
+  const area = await openAccountArea(page, isMobile, false);
+  await expect(area.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
 });

@@ -16,6 +16,7 @@ import { Analytics } from "~/components/layout/analytics";
 import { CookieBanner, FloatingActions, SkipLink } from "~/components/layout/floating";
 import { Footer } from "~/components/layout/footer";
 import { Header } from "~/components/layout/header";
+import { AuthProvider } from "~/features/auth/use-auth";
 import { NotFoundView } from "~/components/layout/not-found-view";
 import { site } from "~/content/site";
 import { IS_PRODUCTION, IS_STAGING } from "~/lib/env";
@@ -54,11 +55,13 @@ export function Layout({ children }: { children: ReactNode }) {
             .
           </p>
         )}
-        <Header />
-        <main id="main" tabIndex={-1} className="outline-none">
-          {children}
-        </main>
-        <Footer />
+        <AuthProvider>
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+        </AuthProvider>
         <FloatingActions />
         <CookieBanner />
         <Analytics />

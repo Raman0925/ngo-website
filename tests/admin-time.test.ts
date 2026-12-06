@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
   addDays,
+  formatIndiaDate,
   formatIndiaDateTime,
   formatIndiaForCsv,
   indiaToIso,
@@ -156,5 +157,13 @@ describe("formatting", () => {
   it("formatIndiaForCsv gives a sortable India date and time", () => {
     expect(formatIndiaForCsv("2026-12-05T10:15:00Z")).toBe("2026-12-05 15:45");
     expect(formatIndiaForCsv("2026-12-05T18:45:00Z")).toBe("2026-12-06 00:15");
+  });
+});
+
+describe("formatIndiaDate", () => {
+  it("shows the India date", () => {
+    expect(formatIndiaDate("2026-12-31T18:29:59.999Z")).toBe("31 Dec 2026");
+    // 8 pm UTC on the 31st is already 1 January in India.
+    expect(formatIndiaDate("2026-12-31T20:00:00Z")).toBe("1 Jan 2027");
   });
 });

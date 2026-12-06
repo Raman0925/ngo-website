@@ -6,6 +6,7 @@ import { Button } from "~/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "~/components/ui/dialog";
 import { mainNav, site } from "~/content/site";
 import { ROUTES } from "~/lib/routes";
+import { MobileAccountLinks } from "./account-menu";
 
 /** Slide-in drawer navigation for small screens. */
 export function MobileNav() {
@@ -23,6 +24,7 @@ export function MobileNav() {
       <DialogContent side="right" closeLabel="Close menu" className="p-6 pt-16">
         <DialogTitle className="sr-only">Menu</DialogTitle>
         <DialogDescription className="sr-only">Site navigation</DialogDescription>
+        <MobileAccountLinks />
         <nav aria-label="Mobile">
           <Accordion type="single" collapsible>
             {mainNav.map((group) => (

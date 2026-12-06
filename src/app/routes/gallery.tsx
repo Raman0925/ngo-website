@@ -3,17 +3,19 @@ import { useMemo, useState } from "react";
 import type { Route } from "./+types/gallery";
 import { PageHeader } from "~/components/layout/page-header";
 import { CtaBand } from "~/components/sections/blocks";
-import { Img } from "~/components/shared/img";
 import { ExternalLink, SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
 import { gallery, galleryVideos } from "~/content/misc";
 import { INSTAGRAM_PROFILE, workVideos } from "~/content/videos";
+import { GALLERY_ALBUMS } from "~/features/gallery/albums";
+import { GalleryImage } from "~/features/gallery/gallery-image";
 import { Lightbox } from "~/features/gallery/lightbox";
 import { LiteYouTube } from "~/features/gallery/lite-youtube";
+import { tileRatio } from "~/features/gallery/tile-ratio";
+import { entryKey, useUploadedPhotos, type GalleryEntry } from "~/features/gallery/uploaded-photos";
 import { VideoWall } from "~/features/videos/video-wall";
 import { cn } from "~/lib/cn";
 import { breadcrumbLd, seo } from "~/lib/seo";
-import type { GalleryItem } from "~/types";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -30,24 +32,23 @@ export const meta: Route.MetaFunction = () =>
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
-const albums: ("All" | GalleryItem["album"])[] = [
-  "All",
-  "Education",
-  "Health",
-  "Community",
-  "Events",
-  "Environment",
-];
-/** Vary aspect ratios for a natural masonry rhythm. */
-const ratios = ["4/3", "3/4", "1/1", "3/2"] as const;
+const albums = ["All", ...GALLERY_ALBUMS] as const;
 
 export default function Gallery() {
   const [album, setAlbum] = useState<(typeof albums)[number]>("All");
-  const [open, setOpen] = useState<number | null>(null);
-  const items = useMemo(
-    () => (album === "All" ? gallery : gallery.filter((g) => g.album === album)),
-    [album],
-  );
+  // Photos uploaded from /admin come first; the built-in photos follow.
+  const uploaded = useUploadedPhotos();
+  const items = useMemo(() => {
+    const all: GalleryEntry[] = [...uploaded, ...gallery];
+    return album === "All" ? all : all.filter((g) => g.album === album);
+  }, [album, uploaded]);
+  // Remember the open photo by key, not position: uploads arriving late shift the positions.
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const openIndex = items.findIndex((item) => entryKey(item) === openKey);
+  const setOpen = (index: number | null) => {
+    const item = index === null ? undefined : items[index];
+    setOpenKey(item ? entryKey(item) : null);
+  };
 
   return (
     <>
@@ -80,9 +81,10 @@ export default function Gallery() {
 
           <ul className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
             {items.map((item, i) => {
-              const ratio = ratios[i % ratios.length] ?? "4/3";
+              const key = entryKey(item);
+              const ratio = tileRatio(key);
               return (
-                <li key={`${item.image}-${item.caption}`} className="mb-5 break-inside-avoid">
+                <li key={key} className="mb-5 break-inside-avoid">
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
@@ -90,8 +92,8 @@ export default function Gallery() {
                     aria-label={`Open image: ${item.caption}`}
                     style={{ aspectRatio: ratio }}
                   >
-                    <Img
-                      id={item.image}
+                    <GalleryImage
+                      item={item}
                       ratio={ratio}
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       className="transition-transform duration-500 group-hover:scale-105"
@@ -137,7 +139,7 @@ export default function Gallery() {
         </div>
       </section>
 
-      <Lightbox items={items} index={open} onIndexChange={setOpen} />
+      <Lightbox items={items} index={openIndex === -1 ? null : openIndex} onIndexChange={setOpen} />
       <CtaBand />
     </>
   );

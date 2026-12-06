@@ -79,6 +79,18 @@ export function formatIndiaDateTime(iso: string): string {
   return dateTimeFmt.format(new Date(iso));
 }
 
+const dateFmt = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
+
+/** India date for lists, e.g. "31 Dec 2026". */
+export function formatIndiaDate(iso: string): string {
+  return dateFmt.format(new Date(iso));
+}
+
 /** Spreadsheet-friendly India time, e.g. "2026-12-05 15:45". */
 export function formatIndiaForCsv(iso: string): string {
   const { date, time } = isoToIndia(iso);
