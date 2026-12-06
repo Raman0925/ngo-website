@@ -26,7 +26,6 @@ export default [
   route("blog", "routes/blog.tsx"),
   route("blog/:slug", "routes/blog-post.tsx"),
   route("events", "routes/events.tsx"),
-  route("events/:slug", "routes/event-detail.tsx"),
   route("gallery", "routes/gallery.tsx"),
   route("media", "routes/media.tsx"),
   route("faq", "routes/faq.tsx"),
