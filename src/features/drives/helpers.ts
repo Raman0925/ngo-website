@@ -27,8 +27,8 @@ export function spotsLeftLabel(left: number): string {
 }
 
 /**
- * Link to join the Sahas WhatsApp Community. Until the team shares the invite link,
- * it opens a WhatsApp chat asking to be added.
+ * Link to join the Sahas WhatsApp Community. If the invite link is ever removed,
+ * it falls back to a WhatsApp chat asking to be added.
  */
 export function communityUrl(inviteUrl: string = site.contact.whatsappCommunityUrl): string {
   return (
