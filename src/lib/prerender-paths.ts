@@ -26,6 +26,7 @@ export const staticPaths = [
   "/careers",
   "/blog",
   "/events",
+  "/account",
   "/gallery",
   "/media",
   "/faq",
