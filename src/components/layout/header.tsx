@@ -5,6 +5,7 @@ import { Button } from "~/components/ui/button";
 import { mainNav } from "~/content/site";
 import { cn } from "~/lib/cn";
 import { ROUTES } from "~/lib/routes";
+import { AccountMenu } from "./account-menu";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 
@@ -108,6 +109,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Phones show the account in the menu drawer instead. */}
+          <div className="hidden sm:block">
+            <AccountMenu />
+          </div>
           <Button asChild size="md" className="max-sm:h-10 max-sm:px-4">
             <Link to={ROUTES.donate}>
               <Heart aria-hidden className="fill-current" />
