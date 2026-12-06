@@ -1,4 +1,3 @@
-import { LogOut } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import type { Drive } from "~/lib/supabase/database.types";
@@ -26,6 +25,7 @@ type View =
   | { kind: "form"; title: string; values: DriveFormInput; driveId?: string }
   | { kind: "registrations"; drive: Drive };
 
+/** The Drives tab: list, create and edit drives, and see who registered. */
 export function Dashboard({ session }: { session: StaffSession }) {
   const [drives, setDrives] = useState<Drive[] | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -92,17 +92,6 @@ export function Dashboard({ session }: { session: StaffSession }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-muted/70 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm">
-        <p>
-          Signed in as <strong>{session.email}</strong> (
-          {session.role === "admin" ? "Admin" : "Coordinator"})
-        </p>
-        <Button variant="ghost" size="sm" onClick={() => void session.signOut()}>
-          <LogOut aria-hidden />
-          Sign out
-        </Button>
-      </div>
-
       <p role="status" className="text-success min-h-5 text-sm font-semibold">
         {notice}
       </p>

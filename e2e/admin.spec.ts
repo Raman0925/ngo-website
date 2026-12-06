@@ -112,7 +112,7 @@ async function seedSession(page: Page) {
 test("signed-out visitors see the staff sign-in", async ({ page }) => {
   await fakeSupabase(page, { role: null });
   await page.goto("/admin");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Drives dashboard");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Staff dashboard");
   await expect(page.getByRole("heading", { name: "Staff sign-in" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Continue with Google" })).toBeEnabled();
 });
@@ -181,7 +181,7 @@ test("a signed-in admin can reach the dashboard from the header", async ({ page,
   await expect(area.getByRole("link", { name: "My drives" })).toHaveAttribute("href", "/account");
   await area.getByRole("link", { name: "Admin dashboard" }).click();
   await expect(page).toHaveURL(/\/admin$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Drives dashboard");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Staff dashboard");
 });
 
 test("signed-out visitors can find Sign in", async ({ page, isMobile }) => {

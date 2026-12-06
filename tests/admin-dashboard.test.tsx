@@ -60,14 +60,6 @@ afterEach(() => {
 });
 
 describe("Dashboard: drive list", () => {
-  it("shows who is signed in and lets them sign out", async () => {
-    const { session, user } = renderDashboard("coordinator");
-    expect(screen.getByText("asha@example.org")).toBeInTheDocument();
-    expect(screen.getByText(/Coordinator/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Sign out" }));
-    expect(session.signOut).toHaveBeenCalledOnce();
-  });
-
   it("lists upcoming drives with when, where, status and people registered", async () => {
     renderDashboard();
     const item = within(await screen.findByRole("list")).getByRole("listitem");
