@@ -38,7 +38,7 @@ describe("AccountMenu", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("keeps a placeholder while sign-in is checked", () => {
+  it("shows no controls while sign-in is checked", () => {
     mockAuth("loading");
     renderIn(<AccountMenu />);
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
@@ -99,12 +99,32 @@ describe("AccountMenu", () => {
     expect(signOut).toHaveBeenCalledOnce();
   });
 
-  it("closes on Escape", async () => {
+  it("closes on Escape and puts focus back on the button", async () => {
     mockAuth("signed-in", asha);
     renderIn(<AccountMenu />);
     const button = screen.getByRole("button", { name: /account menu/i });
     await userEvent.click(button);
+    screen.getByRole("link", { name: "My drives" }).focus();
     await userEvent.keyboard("{Escape}");
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(button).toHaveFocus();
+  });
+
+  it("closes on a click outside", async () => {
+    mockAuth("signed-in", asha);
+    renderIn(<AccountMenu />);
+    const button = screen.getByRole("button", { name: /account menu/i });
+    await userEvent.click(button);
+    await userEvent.click(document.body);
+    expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("closes when a menu link is clicked", async () => {
+    mockAuth("signed-in", asha);
+    renderIn(<AccountMenu />);
+    const button = screen.getByRole("button", { name: /account menu/i });
+    await userEvent.click(button);
+    await userEvent.click(screen.getByRole("link", { name: "My drives" }));
     expect(button).toHaveAttribute("aria-expanded", "false");
   });
 });
@@ -122,13 +142,24 @@ describe("MobileAccountLinks", () => {
     expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
   });
 
-  it("shows name, email and staff links when signed in as staff", async () => {
+  it("shows name, email and staff links when signed in as staff", () => {
     mockAuth("signed-in", asha, "coordinator");
     renderIn(<MobileAccountLinks />);
     expect(screen.getByText("Asha Rani")).toBeInTheDocument();
     expect(screen.getByText("asha@example.org")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "My drives" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Admin dashboard" })).toBeInTheDocument();
+  });
+
+  it("hides the staff link from volunteers", () => {
+    mockAuth("signed-in", asha);
+    renderIn(<MobileAccountLinks />);
+    expect(screen.queryByRole("link", { name: "Admin dashboard" })).not.toBeInTheDocument();
+  });
+
+  it("signs out", async () => {
+    mockAuth("signed-in", asha);
+    renderIn(<MobileAccountLinks />);
     await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(signOut).toHaveBeenCalledOnce();
   });
