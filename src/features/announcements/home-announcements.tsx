@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { ExternalLink } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/cn";
-import { isInternalLink, listLiveAnnouncements, type PublicAnnouncement } from "./api";
+import { isInternalLink, isSafeLink, listLiveAnnouncements, type PublicAnnouncement } from "./api";
 
 /** Wider screens fit the cards side by side; how many columns depends on how many there are. */
 const GRID_COLUMNS: Record<number, string> = {
@@ -24,7 +24,9 @@ export function HomeAnnouncements() {
   useEffect(() => {
     let active = true;
     listLiveAnnouncements()
-      .then((rows) => active && setAnnouncements(rows))
+      .then((rows) => {
+        if (active) setAnnouncements(rows);
+      })
       .catch(() => {
         // Nice to have: on error the section simply stays hidden.
       });
@@ -58,7 +60,7 @@ export function HomeAnnouncements() {
             >
               <h3 className="text-lg font-semibold">{a.title}</h3>
               <p className="text-ink-soft mt-2 flex-1 whitespace-pre-line">{a.message}</p>
-              {a.link_url && a.link_label && (
+              {a.link_url && a.link_label && isSafeLink(a.link_url) && (
                 <AnnouncementButton url={a.link_url} label={a.link_label} />
               )}
             </li>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getSupabase } from "~/lib/supabase/client";
 import { mediaUrl } from "~/lib/supabase/media";
+import type { GalleryAlbum } from "~/lib/supabase/database.types";
 import type { GalleryItem } from "~/types";
 
 /** A photo staff uploaded from /admin. Shown from its public URL rather than the image registry. */
@@ -8,7 +9,7 @@ export interface UploadedGalleryItem {
   id: string;
   /** Full public URL of the photo. */
   src: string;
-  album: GalleryItem["album"];
+  album: GalleryAlbum;
   /** Also the photo's alt text. */
   caption: string;
 }
@@ -57,10 +58,13 @@ export function useUploadedPhotos(): UploadedGalleryItem[] {
   const [photos, setPhotos] = useState<UploadedGalleryItem[]>([]);
   useEffect(() => {
     let active = true;
-    listUploadedPhotos().then(
-      (rows) => active && setPhotos(rows),
-      () => undefined, // Keep showing the built-in photos only.
-    );
+    listUploadedPhotos()
+      .then((rows) => {
+        if (active) setPhotos(rows);
+      })
+      .catch(() => {
+        // Keep showing the built-in photos only.
+      });
     return () => {
       active = false;
     };

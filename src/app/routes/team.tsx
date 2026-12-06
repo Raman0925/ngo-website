@@ -27,7 +27,7 @@ export const meta: Route.MetaFunction = () =>
 
 export default function TeamPage() {
   // The site's own team, replaced in the browser by people published from /admin.
-  const groups = groupMembers(useTeam());
+  const groups = groupMembers(useTeam(), (m) => m.group);
   return (
     <>
       <PageHeader
@@ -48,7 +48,8 @@ export default function TeamPage() {
                     className="border-line shadow-soft flex h-full flex-col rounded-2xl border bg-white p-6"
                   >
                     <div className="flex items-center gap-4">
-                      <MemberPhoto name={m.name} photoUrl={m.photoUrl} className="size-16" />
+                      {/* The name is right beside the photo, so the photo needs no alt text of its own. */}
+                      <MemberPhoto name={m.name} photoUrl={m.photoUrl} alt="" className="size-16" />
                       <div>
                         <h3 className="text-lg font-semibold">{m.name}</h3>
                         <p className="text-accent text-sm font-semibold">{m.role}</p>

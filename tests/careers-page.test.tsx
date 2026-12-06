@@ -1,18 +1,15 @@
 import "@testing-library/jest-dom/vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Careers from "~/app/routes/careers";
 import { jobs as staticJobs } from "~/content/misc";
 import { listPublishedJobs } from "~/features/careers/api";
-import { getSupabase, type Supabase } from "~/lib/supabase/client";
 import type { JobRow } from "~/lib/supabase/database.types";
 
-vi.mock("~/lib/supabase/client", () => ({ getSupabase: vi.fn() }));
 vi.mock("~/features/careers/api", () => ({ listPublishedJobs: vi.fn() }));
 
-const mockGetSupabase = vi.mocked(getSupabase);
 const mockList = vi.mocked(listPublishedJobs);
 
 function makeJob(overrides: Partial<JobRow> = {}): JobRow {
@@ -46,7 +43,6 @@ const staticTitle = staticJobs[0]!.title;
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mockGetSupabase.mockReturnValue({} as Supabase);
   mockList.mockResolvedValue([]);
 });
 
@@ -58,17 +54,10 @@ describe("/careers: the site's own roles (fallback)", () => {
     for (const job of staticJobs) expect(screen.getByText(job.title)).toBeInTheDocument();
   });
 
-  it("keeps the site's roles when Supabase isn't configured, without calling the API", async () => {
-    mockGetSupabase.mockReturnValue(null);
-    renderPage();
-    expect(screen.getByText(staticTitle)).toBeInTheDocument();
-    await Promise.resolve();
-    expect(mockList).not.toHaveBeenCalled();
-  });
-
-  it("keeps the site's roles when no jobs are published yet", async () => {
+  it("keeps the site's roles when no jobs are published yet (or Supabase isn't set up)", async () => {
     renderPage();
     await waitFor(() => expect(mockList).toHaveBeenCalled());
+    await act(async () => {});
     expect(positionsHeading()).toHaveTextContent(`(${staticJobs.length})`);
     expect(screen.getByText(staticTitle)).toBeInTheDocument();
   });
@@ -77,7 +66,8 @@ describe("/careers: the site's own roles (fallback)", () => {
     mockList.mockRejectedValue(new Error("offline"));
     renderPage();
     await waitFor(() => expect(mockList).toHaveBeenCalled());
-    await Promise.resolve();
+    await act(async () => {});
+    expect(positionsHeading()).toHaveTextContent(`(${staticJobs.length})`);
     expect(screen.getByText(staticTitle)).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
@@ -85,6 +75,8 @@ describe("/careers: the site's own roles (fallback)", () => {
   it("offers WhatsApp and email for a role", async () => {
     const user = userEvent.setup();
     renderPage();
+    await waitFor(() => expect(mockList).toHaveBeenCalled());
+    await act(async () => {});
     await user.click(screen.getByRole("button", { name: new RegExp(staticTitle) }));
     expect(screen.getByRole("link", { name: /Apply on WhatsApp/ })).toHaveAttribute(
       "href",

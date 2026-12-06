@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { getSupabase } from "~/lib/supabase/client";
 import { listPublishedTeam } from "./api";
 import { memberFromRow, sortMembers, STATIC_TEAM, type TeamCard } from "./members";
 
@@ -12,7 +11,6 @@ export function useTeam(): TeamCard[] {
   const [dbTeam, setDbTeam] = useState<TeamCard[]>([]);
 
   useEffect(() => {
-    if (!getSupabase()) return;
     let active = true;
     listPublishedTeam()
       .then((rows) => {

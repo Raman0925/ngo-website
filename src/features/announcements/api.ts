@@ -2,7 +2,7 @@ import { getSupabase } from "~/lib/supabase/client";
 import type { Announcement } from "~/lib/supabase/database.types";
 
 /** How many announcements the home page shows at most. */
-export const HOME_ANNOUNCEMENTS_LIMIT = 3;
+const HOME_ANNOUNCEMENTS_LIMIT = 3;
 
 /** The parts of an announcement visitors see. */
 export type PublicAnnouncement = Pick<
@@ -34,5 +34,14 @@ export async function listLiveAnnouncements(
   return data ?? [];
 }
 
-/** True for a link to a page on this site ("/events"), which opens without reloading. */
-export const isInternalLink = (url: string) => /^\/[^/]/.test(url);
+/**
+ * True for a link to a page on this site ("/events"), which opens without reloading.
+ * "//other-site" and "/\other-site" lead to another website, so they don't count.
+ */
+export const isInternalLink = (url: string) => /^\/[^/\\]/.test(url);
+
+/**
+ * True for a link the home page may turn into a button: a page on this site or an https://
+ * link. The database checks this too; checking again means a bad value never becomes a link.
+ */
+export const isSafeLink = (url: string) => isInternalLink(url) || url.startsWith("https://");

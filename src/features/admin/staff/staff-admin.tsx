@@ -1,10 +1,12 @@
 import { ArrowDownUp, Trash2 } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/primitives";
 import type { StaffMember, StaffRole } from "~/lib/supabase/database.types";
 import type { StaffSession } from "../access-gate";
 import { ConfirmDialog } from "../confirm-dialog";
+import { LoadFailed } from "../load-failed";
+import { useRows } from "../use-rows";
 import { AddStaffForm } from "./add-staff-form";
 import type { AddStaffData } from "./add-staff-schema";
 import { addStaff, listStaff, removeStaff, ROLE_LABELS } from "./api";
@@ -14,25 +16,16 @@ const otherRole = (role: StaffRole): StaffRole => (role === "admin" ? "coordinat
 
 /** The Staff tab (admins only): who can open /admin, and with which role. */
 export function StaffAdmin({ session }: { session: StaffSession }) {
-  const [staff, setStaff] = useState<StaffMember[] | null>(null);
-  const [loadError, setLoadError] = useState("");
+  const {
+    rows: staff,
+    setRows: setStaff,
+    loadError,
+    reload,
+  } = useRows(listStaff, "Could not load staff.");
   const [notice, setNotice] = useState("");
   const [rowError, setRowError] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [toRemove, setToRemove] = useState<StaffMember | null>(null);
-
-  const load = useCallback(async () => {
-    setLoadError("");
-    try {
-      setStaff(await listStaff());
-    } catch (error) {
-      setLoadError(error instanceof Error ? error.message : "Could not load staff.");
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   const add = async ({ email, role }: AddStaffData) => {
     setNotice("");
@@ -46,7 +39,8 @@ export function StaffAdmin({ session }: { session: StaffSession }) {
     );
     // The database only returns the new id, so reload to show the row with its email.
     // If that fails the person was still added; they appear on the next visit.
-    setStaff(await listStaff().catch(() => staff));
+    const fresh = await listStaff().catch(() => undefined);
+    if (fresh) setStaff(fresh);
   };
 
   const changeRole = async (member: StaffMember, role: StaffRole) => {
@@ -94,12 +88,7 @@ export function StaffAdmin({ session }: { session: StaffSession }) {
       )}
 
       {loadError ? (
-        <div role="alert" className="space-y-3">
-          <p className="text-danger font-medium">{loadError}</p>
-          <Button variant="secondary" size="sm" onClick={() => void load()}>
-            Try again
-          </Button>
-        </div>
+        <LoadFailed message={loadError} onRetry={() => void reload()} />
       ) : staff === null ? (
         <p className="text-ink-soft">Loading staff…</p>
       ) : staff.length === 0 ? (

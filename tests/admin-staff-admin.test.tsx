@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { StaffSession } from "~/features/admin/access-gate";
@@ -187,6 +187,30 @@ describe("StaffAdmin: adding staff", () => {
     await user.click(screen.getByRole("button", { name: "Add staff" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Added nina@example.com");
     expect(screen.getByText("ravi@example.org", IN_LIST)).toBeInTheDocument();
+  });
+
+  it("doesn't bring back someone removed while the add was saving", async () => {
+    let finishAdd = () => {};
+    vi.mocked(addStaff).mockImplementationOnce(
+      () => new Promise<void>((resolve) => (finishAdd = resolve)),
+    );
+    const user = renderStaff();
+    await screen.findByText("ravi@example.org", IN_LIST);
+    await user.type(screen.getByLabelText(/^Email/), "nina@example.com");
+    await user.click(screen.getByRole("button", { name: "Add staff" }));
+
+    // While the add is still saving, remove Ravi.
+    await user.click(screen.getByRole("button", { name: "Remove ravi@example.org" }));
+    await user.click(screen.getByRole("button", { name: "Remove from staff" }));
+    await waitFor(() =>
+      expect(screen.queryByText("ravi@example.org", IN_LIST)).not.toBeInTheDocument(),
+    );
+
+    // The add finishes, but reloading the list fails: Ravi must stay gone.
+    vi.mocked(listStaff).mockRejectedValueOnce(new Error("offline"));
+    await act(async () => finishAdd());
+    expect(await screen.findByRole("status")).toHaveTextContent("Added nina@example.com");
+    expect(screen.queryByText("ravi@example.org", IN_LIST)).not.toBeInTheDocument();
   });
 });
 

@@ -5,9 +5,10 @@ import { indiaToIso, isoToIndia, isValidDate } from "../time";
 /**
  * A button link is either a page on this site ("/events") or a full https:// link.
  * The database refuses anything else (e.g. "http://", "javascript:", "//other-site").
+ * Browsers read "/\other-site" like "//other-site", so a backslash can't follow the "/" either.
  */
 export function isAllowedLink(value: string): boolean {
-  if (/^\/[^/\s]\S*$/.test(value)) return true;
+  if (/^\/[^/\\\s]\S*$/.test(value)) return true;
   try {
     return value.startsWith("https://") && new URL(value).protocol === "https:";
   } catch {

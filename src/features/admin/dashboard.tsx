@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "~/components/ui/button";
 import type { Drive } from "~/lib/supabase/database.types";
 import type { StaffSession } from "./access-gate";
 import { spotsTaken } from "~/features/drives/api";
@@ -16,7 +15,9 @@ import {
   type DriveFormInput,
 } from "./drive-form-schema";
 import { DriveList } from "./drive-list";
+import { LoadFailed } from "./load-failed";
 import { RegistrationsPanel } from "./registrations-panel";
+import { upsertRow } from "./rows";
 import { usePendingFocus } from "./use-pending-focus";
 
 /** What the dashboard is showing: the list, the drive form, or one drive's registrations. */
@@ -75,7 +76,7 @@ export function Dashboard({ session }: { session: StaffSession }) {
 
   const save = async (data: DriveFormData, driveId?: string) => {
     const saved = await saveDrive(formToDrive(data), driveId);
-    setDrives((rows) => [saved, ...(rows ?? []).filter((d) => d.id !== saved.id)]);
+    setDrives((rows) => upsertRow(rows ?? [], saved));
     setTab(tabFor(saved));
     showList(
       saved.status === "draft"
@@ -114,12 +115,7 @@ export function Dashboard({ session }: { session: StaffSession }) {
             }}
           />
         ) : loadError ? (
-          <div role="alert" className="space-y-3">
-            <p className="text-danger font-medium">{loadError}</p>
-            <Button variant="secondary" size="sm" onClick={() => void load()}>
-              Try again
-            </Button>
-          </div>
+          <LoadFailed message={loadError} onRetry={() => void load()} />
         ) : drives === null ? (
           <p className="text-ink-soft">Loading drives…</p>
         ) : (

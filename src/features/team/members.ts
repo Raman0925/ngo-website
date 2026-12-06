@@ -50,12 +50,16 @@ export function memberFromRow(row: TeamMemberRow): TeamCard {
   };
 }
 
-/** People grouped in TEAM_GROUPS order, keeping their order within a group; empty groups left out. */
-export function groupMembers<T extends { group: TeamGroup }>(
+/**
+ * People grouped in TEAM_GROUPS order, keeping their order within a group; empty groups left
+ * out. `groupOf` reads a person's group (`m.group` on the page, `m.team_group` for rows).
+ */
+export function groupMembers<T>(
   members: T[],
+  groupOf: (member: T) => TeamGroup,
 ): { group: TeamGroup; members: T[] }[] {
   return TEAM_GROUPS.map((group) => ({
     group,
-    members: members.filter((m) => m.group === group),
+    members: members.filter((m) => groupOf(m) === group),
   })).filter((g) => g.members.length > 0);
 }

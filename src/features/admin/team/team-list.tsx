@@ -2,7 +2,7 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/primitives";
 import { MemberPhoto } from "~/features/team/member-photo";
-import { sortMembers, TEAM_GROUPS } from "~/features/team/members";
+import { groupMembers, sortMembers } from "~/features/team/members";
 import type { TeamMemberRow } from "~/lib/supabase/database.types";
 import { mediaUrl } from "~/lib/supabase/media";
 
@@ -15,11 +15,7 @@ interface TeamListProps {
 
 /** Everyone, grouped and ordered like the public team page, with Edit and Delete. */
 export function TeamList({ members, onNew, onEdit, onDelete }: TeamListProps) {
-  const sorted = sortMembers(members);
-  const groups = TEAM_GROUPS.map((group) => ({
-    group,
-    people: sorted.filter((m) => m.team_group === group),
-  })).filter((g) => g.people.length > 0);
+  const groups = groupMembers(sortMembers(members), (m) => m.team_group);
 
   return (
     <div className="space-y-5">
@@ -39,7 +35,7 @@ export function TeamList({ members, onNew, onEdit, onDelete }: TeamListProps) {
       {groups.length === 0 ? (
         <p className="text-ink-soft">No one added yet. Start with “Add a person”.</p>
       ) : (
-        groups.map(({ group, people }) => (
+        groups.map(({ group, members: people }) => (
           <section key={group} aria-labelledby={`team-group-${slug(group)}`} className="space-y-3">
             <h3 id={`team-group-${slug(group)}`} className="text-lg font-semibold">
               {group} ({people.length})

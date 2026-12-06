@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -66,22 +66,37 @@ describe("/gallery without uploaded photos", () => {
     vi.mocked(getSupabase).mockReturnValue(null);
     renderPage();
     expect(gridCaptions()).toEqual(staticCaptions());
-    await Promise.resolve();
+    await waitFor(() => expect(getSupabase).toHaveBeenCalled());
+    await act(async () => {});
     expect(gridCaptions()).toEqual(staticCaptions());
   });
 
   it("shows exactly the built-in photos when loading fails", async () => {
-    const query = useFake({ data: null, error: { message: "Failed to fetch" } });
+    useFake({ data: null, error: { message: "Failed to fetch" } });
     renderPage();
-    await query;
-    await Promise.resolve();
+    await waitFor(() => expect(getSupabase).toHaveBeenCalled());
+    await act(async () => {});
     expect(gridCaptions()).toEqual(staticCaptions());
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("offers every album as a filter, after All", async () => {
+    vi.mocked(getSupabase).mockReturnValue(null);
+    renderPage();
+    const group = screen.getByRole("group", { name: "Filter by album" });
+    expect(
+      within(group)
+        .getAllByRole("button")
+        .map((b) => b.textContent),
+    ).toEqual(["All", "Education", "Health", "Community", "Events", "Environment"]);
+    await waitFor(() => expect(getSupabase).toHaveBeenCalled());
+    await act(async () => {});
   });
 
   it("filters the built-in photos by album", async () => {
     vi.mocked(getSupabase).mockReturnValue(null);
     const user = renderPage();
+    await waitFor(() => expect(getSupabase).toHaveBeenCalled());
     await user.click(filter("Health"));
     expect(filter("Health")).toHaveAttribute("aria-pressed", "true");
     expect(filter("All")).toHaveAttribute("aria-pressed", "false");
@@ -167,6 +182,22 @@ describe("/gallery with uploaded photos", () => {
 });
 
 describe("/gallery when uploads arrive late", () => {
+  it("keeps each built-in tile's shape when uploaded photos arrive in front of it", async () => {
+    let finish: (result: Result) => void = () => {};
+    useFake(new Promise<Result>((resolve) => (finish = resolve)));
+    renderPage();
+    const first = staticCaptions()[0]!;
+    const tile = () => screen.getByRole("button", { name: `Open image: ${first}` });
+    const shapeBefore = tile().style.aspectRatio;
+    expect(shapeBefore).not.toBe("");
+    expect(gridCaptions().indexOf(first)).toBe(0);
+
+    await act(async () => finish({ data: rows, error: null }));
+    // The tile moved two places down, but its shape stays the same.
+    expect(gridCaptions().indexOf(first)).toBe(2);
+    expect(tile().style.aspectRatio).toBe(shapeBefore);
+  });
+
   it("keeps the same photo open in the lightbox", async () => {
     let finish: (result: Result) => void = () => {};
     useFake(new Promise<Result>((resolve) => (finish = resolve)));

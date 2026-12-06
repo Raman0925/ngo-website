@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   isInternalLink,
+  isSafeLink,
   listLiveAnnouncements,
   type PublicAnnouncement,
 } from "~/features/announcements/api";
@@ -108,8 +109,25 @@ describe("isInternalLink", () => {
     ["/blog/post#top", true],
     ["https://example.org", false],
     ["//example.org", false],
+    // Browsers treat a backslash like a slash, so this is another website.
+    ["/\\example.org", false],
+    ["/", false],
   ])("%s → %s", (url, expected) => {
     expect(isInternalLink(url)).toBe(expected);
+  });
+});
+
+describe("isSafeLink", () => {
+  it.each([
+    ["/events", true],
+    ["https://forms.example.org", true],
+    ["//example.org", false],
+    ["/\\example.org", false],
+    ["http://example.org", false],
+    ["javascript:alert(1)", false],
+    ["mailto:a@b.co", false],
+  ])("%s → %s", (url, expected) => {
+    expect(isSafeLink(url)).toBe(expected);
   });
 });
 
@@ -170,6 +188,17 @@ describe("HomeAnnouncements", () => {
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
+
+  it.each(["javascript:alert(1)", "//evil.example", "/\\evil.example", "http://example.org"])(
+    "shows no button for the unsafe link %s",
+    async (url) => {
+      useFake({ data: [{ ...plantation, link_url: url }] });
+      renderHome();
+      await screen.findByRole("heading", { name: plantation.title });
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(screen.queryByText("Register now")).not.toBeInTheDocument();
+    },
+  );
 
   it("shows no button when there is no link", async () => {
     useFake({ data: [thanks] });

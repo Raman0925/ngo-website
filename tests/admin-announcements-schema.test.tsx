@@ -9,7 +9,7 @@ import {
   isAllowedLink,
   type AnnouncementFormInput,
 } from "~/features/admin/announcements/announcement-form-schema";
-import { announcementStatus, formatIndiaDate } from "~/features/admin/announcements/status";
+import { announcementStatus } from "~/features/admin/announcements/status";
 import type { Announcement } from "~/lib/supabase/database.types";
 
 const makeAnnouncement = (overrides: Partial<Announcement> = {}): Announcement => ({
@@ -60,6 +60,8 @@ describe("isAllowedLink", () => {
   it.each([
     "/",
     "//evil.example",
+    // Browsers treat a backslash like a slash, so this is another website too.
+    "/\\evil.example",
     "/ spaces",
     "events",
     "http://example.org",
@@ -250,13 +252,5 @@ describe("announcementStatus", () => {
   it("can be asked about another moment", () => {
     const a = { published: true, ends_at: "2026-12-31T18:29:59.999Z" };
     expect(announcementStatus(a, new Date("2027-01-01T00:00:00Z"))).toBe("ended");
-  });
-});
-
-describe("formatIndiaDate", () => {
-  it("shows the India date", () => {
-    expect(formatIndiaDate("2026-12-31T18:29:59.999Z")).toBe("31 Dec 2026");
-    // 8 pm UTC on the 31st is already 1 January in India.
-    expect(formatIndiaDate("2026-12-31T20:00:00Z")).toBe("1 Jan 2027");
   });
 });

@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { PhotoForm } from "~/features/admin/gallery/photo-form";
 import {
   emptyPhotoForm,
-  formToDetails,
   photoFormSchema,
   photoToForm,
   type PhotoFormData,
@@ -69,7 +68,8 @@ describe("photoFormSchema", () => {
   it("maps a photo to the form and back", () => {
     const form = photoToForm(photo);
     expect(form).toEqual({ caption: photo.caption, album: "Health", published: false });
-    expect(formToDetails(photoFormSchema.parse(form))).toEqual(form);
+    // The parsed form is exactly the columns to save.
+    expect(photoFormSchema.parse(form)).toEqual(form);
   });
 });
 

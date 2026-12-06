@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "~/components/ui/button";
+import { useRef, useState } from "react";
 import type { GalleryPhoto } from "~/lib/supabase/database.types";
 import { mediaUrl } from "~/lib/supabase/media";
 import { ConfirmDialog } from "../confirm-dialog";
+import { LoadFailed } from "../load-failed";
+import { upsertRow } from "../rows";
 import { usePendingFocus } from "../use-pending-focus";
+import { useRows } from "../use-rows";
 import {
   addGalleryPhoto,
   deleteGalleryPhoto,
@@ -12,7 +14,7 @@ import {
   type PhotoDetails,
 } from "./api";
 import { PhotoForm } from "./photo-form";
-import { emptyPhotoForm, formToDetails, photoToForm } from "./photo-form-schema";
+import { emptyPhotoForm, photoToForm } from "./photo-form-schema";
 import { PhotoGrid } from "./photo-grid";
 
 /** The list (with the upload form on top), or the form for editing one photo. */
@@ -20,26 +22,17 @@ type View = { kind: "list" } | { kind: "edit"; photo: GalleryPhoto };
 
 /** The Gallery tab: upload photos for /gallery, then edit, hide or delete them. */
 export function GalleryAdmin() {
-  const [photos, setPhotos] = useState<GalleryPhoto[] | null>(null);
-  const [loadError, setLoadError] = useState("");
+  const {
+    rows: photos,
+    setRows: setPhotos,
+    loadError,
+    reload,
+  } = useRows(listGalleryPhotos, "Could not load the photos.");
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<GalleryPhoto | null>(null);
   // Bumped after each upload so the upload form starts fresh (empty file picker and caption).
   const [uploadRound, setUploadRound] = useState(0);
-
-  const load = useCallback(async () => {
-    setLoadError("");
-    try {
-      setPhotos(await listGalleryPhotos());
-    } catch (error) {
-      setLoadError(error instanceof Error ? error.message : "Could not load the photos.");
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
@@ -52,7 +45,7 @@ export function GalleryAdmin() {
 
   const upload = async (file: File, details: PhotoDetails) => {
     const saved = await addGalleryPhoto(file, details);
-    setPhotos((rows) => [saved, ...(rows ?? [])]); // newest first
+    setPhotos((rows) => upsertRow(rows ?? [], saved)); // new, so it goes first
     setUploadRound((n) => n + 1);
     show(
       { kind: "list" },
@@ -64,7 +57,7 @@ export function GalleryAdmin() {
 
   const saveEdit = async (photo: GalleryPhoto, details: PhotoDetails) => {
     const saved = await updateGalleryPhoto(photo.id, details);
-    setPhotos((rows) => (rows ?? []).map((p) => (p.id === saved.id ? saved : p)));
+    setPhotos((rows) => upsertRow(rows ?? [], saved));
     show({ kind: "list" }, `Saved “${saved.caption}”.`);
   };
 
@@ -86,7 +79,7 @@ export function GalleryAdmin() {
             title="Edit photo"
             initialValues={photoToForm(view.photo)}
             existingPhotoUrl={mediaUrl(view.photo.photo_path)}
-            onSave={(data) => saveEdit(view.photo, formToDetails(data))}
+            onSave={(data) => saveEdit(view.photo, data)}
             onCancel={() => show({ kind: "list" })}
           />
         ) : (
@@ -106,9 +99,7 @@ export function GalleryAdmin() {
               title="Upload a photo"
               headingLevel="h3"
               initialValues={emptyPhotoForm()}
-              onSave={(data, file) =>
-                file ? upload(file, formToDetails(data)) : Promise.resolve()
-              }
+              onSave={(data, file) => (file ? upload(file, data) : Promise.resolve())}
             />
 
             <section aria-labelledby="gallery-uploads-heading" className="space-y-4">
@@ -116,12 +107,7 @@ export function GalleryAdmin() {
                 Uploaded photos{photos && ` (${photos.length})`}
               </h3>
               {loadError ? (
-                <div role="alert" className="space-y-3">
-                  <p className="text-danger font-medium">{loadError}</p>
-                  <Button variant="secondary" size="sm" onClick={() => void load()}>
-                    Try again
-                  </Button>
-                </div>
+                <LoadFailed message={loadError} onRetry={() => void reload()} />
               ) : photos === null ? (
                 <p className="text-ink-soft">Loading photos…</p>
               ) : photos.length === 0 ? (

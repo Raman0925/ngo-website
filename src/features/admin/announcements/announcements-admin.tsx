@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "~/components/ui/button";
+import { useRef, useState } from "react";
 import type { Announcement } from "~/lib/supabase/database.types";
 import { ConfirmDialog } from "../confirm-dialog";
+import { LoadFailed } from "../load-failed";
+import { upsertRow } from "../rows";
 import { usePendingFocus } from "../use-pending-focus";
+import { useRows } from "../use-rows";
 import { AnnouncementForm } from "./announcement-form";
 import {
   announcementToForm,
@@ -18,8 +20,6 @@ import { announcementStatus } from "./status";
 type View =
   { kind: "list" } | { kind: "form"; title: string; values: AnnouncementFormInput; id?: string };
 
-const newestFirst = (a: Announcement, b: Announcement) => b.created_at.localeCompare(a.created_at);
-
 /** What to tell staff after a save, depending on whether visitors can see it. */
 function savedMessage(saved: Announcement): string {
   const status = announcementStatus(saved);
@@ -33,24 +33,15 @@ function savedMessage(saved: Announcement): string {
  * It ignores the `session` prop the tabs pass: every staff member may do everything here.
  */
 export function AnnouncementsAdmin() {
-  const [announcements, setAnnouncements] = useState<Announcement[] | null>(null);
-  const [loadError, setLoadError] = useState("");
+  const {
+    rows: announcements,
+    setRows: setAnnouncements,
+    loadError,
+    reload,
+  } = useRows(listAnnouncements, "Could not load announcements.");
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<Announcement | null>(null);
-
-  const load = useCallback(async () => {
-    setLoadError("");
-    try {
-      setAnnouncements(await listAnnouncements());
-    } catch (error) {
-      setLoadError(error instanceof Error ? error.message : "Could not load announcements.");
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
@@ -64,9 +55,7 @@ export function AnnouncementsAdmin() {
 
   const save = async (data: AnnouncementFormData, id?: string) => {
     const saved = await saveAnnouncement(formToAnnouncement(data), id);
-    setAnnouncements((rows) =>
-      [saved, ...(rows ?? []).filter((a) => a.id !== saved.id)].sort(newestFirst),
-    );
+    setAnnouncements((rows) => upsertRow(rows ?? [], saved));
     showList(savedMessage(saved));
   };
 
@@ -91,12 +80,7 @@ export function AnnouncementsAdmin() {
             onCancel={() => showList()}
           />
         ) : loadError ? (
-          <div role="alert" className="space-y-3">
-            <p className="text-danger font-medium">{loadError}</p>
-            <Button variant="secondary" size="sm" onClick={() => void load()}>
-              Try again
-            </Button>
-          </div>
+          <LoadFailed message={loadError} onRetry={() => void reload()} />
         ) : announcements === null ? (
           <p className="text-ink-soft">Loading announcements…</p>
         ) : (

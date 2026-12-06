@@ -193,6 +193,38 @@ describe("JobsAdmin: creating and editing", () => {
     expect(screen.queryByRole("heading", { name: "Program Coordinator" })).not.toBeInTheDocument();
   });
 
+  it("keeps an edited job in its place in the list", async () => {
+    vi.mocked(saveJob).mockImplementation(async (values, id) => ({ ...draft, ...values, id: id! }));
+    const user = renderJobs();
+    await user.click(await screen.findByRole("button", { name: "Edit Weekend Volunteer" }));
+    const title = screen.getByLabelText(/^Job title/);
+    await user.clear(title);
+    await user.type(title, "Weekend Helper");
+    await user.click(screen.getByRole("button", { name: "Save job" }));
+
+    await screen.findByRole("heading", { name: "Weekend Helper" });
+    const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    expect(titles).toEqual(["Program Coordinator", "Weekend Helper"]);
+  });
+
+  it("puts a new job at the top of the list", async () => {
+    vi.mocked(saveJob).mockImplementation(async (values) => ({
+      ...published,
+      ...values,
+      id: "j3",
+    }));
+    const user = renderJobs();
+    await user.click(await screen.findByRole("button", { name: "New job" }));
+    await user.type(screen.getByLabelText(/^Job title/), "Accountant");
+    await user.type(screen.getByLabelText(/^Location/), "Rohtak");
+    await user.type(screen.getByLabelText(/^Summary/), "Keep our books in order every month.");
+    await user.click(screen.getByRole("button", { name: "Save job" }));
+
+    await screen.findByRole("heading", { name: "Accountant" });
+    const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    expect(titles).toEqual(["Accountant", "Program Coordinator", "Weekend Volunteer"]);
+  });
+
   it("keeps the form open and shows the error when saving fails", async () => {
     vi.mocked(saveJob).mockRejectedValue(
       new Error("Could not save the job. Your account isn't allowed to do this."),

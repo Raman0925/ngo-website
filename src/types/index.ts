@@ -1,5 +1,7 @@
 /** Shared content types. Every file in src/content is validated against these at build time. */
 
+import type { GalleryAlbum, JobType, TeamGroup } from "~/lib/supabase/database.types";
+
 export interface ImageAsset {
   id: string;
   /** Remote or local URL of the original image. */
@@ -84,7 +86,8 @@ export interface Campaign {
 export interface TeamMember {
   name: string;
   role: string;
-  group: "Founders" | "Leadership" | "Board of Trustees" | "Advisors";
+  /** Same groups as people added from /admin. */
+  group: TeamGroup;
   bio: string;
   linkedin?: string;
 }
@@ -131,7 +134,8 @@ export interface Job {
   slug: string;
   title: string;
   location: string;
-  type: "Full-time" | "Part-time" | "Fellowship" | "Internship";
+  /** Same types as jobs added from /admin. */
+  type: JobType;
   summary: string;
   responsibilities: string[];
   requirements: string[];
@@ -139,7 +143,8 @@ export interface Job {
 
 export interface GalleryItem {
   image: string;
-  album: "Education" | "Health" | "Community" | "Events" | "Environment";
+  /** Same albums as photos uploaded from /admin. */
+  album: GalleryAlbum;
   caption: string;
 }
 

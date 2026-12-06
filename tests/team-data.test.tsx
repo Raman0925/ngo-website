@@ -8,11 +8,11 @@ import {
   STATIC_TEAM,
   TEAM_GROUPS,
 } from "~/features/team/members";
-import { requireSupabase } from "~/lib/supabase/client";
+import { getSupabase } from "~/lib/supabase/client";
 import type { TeamMemberRow } from "~/lib/supabase/database.types";
 import { asSupabase, fakeClient, fakeQuery } from "./support/fake-supabase";
 
-vi.mock("~/lib/supabase/client", () => ({ requireSupabase: vi.fn() }));
+vi.mock("~/lib/supabase/client", () => ({ getSupabase: vi.fn() }));
 vi.mock("~/lib/supabase/media", () => ({
   mediaUrl: (path: string) => `https://cdn.test/media/${path}`,
 }));
@@ -32,22 +32,38 @@ const row: TeamMemberRow = {
 };
 
 beforeEach(() => {
-  vi.mocked(requireSupabase).mockReset();
+  vi.mocked(getSupabase).mockReset();
 });
 
 describe("listPublishedTeam", () => {
   it("loads only published people", async () => {
     const query = fakeQuery({ data: [row], error: null });
     const client = fakeClient({ query });
-    vi.mocked(requireSupabase).mockReturnValue(asSupabase(client));
+    vi.mocked(getSupabase).mockReturnValue(asSupabase(client));
     await expect(listPublishedTeam()).resolves.toEqual([row]);
     expect(client.from).toHaveBeenCalledWith("team_members");
-    expect(query.calls).toContainEqual(["eq", "published", true]);
+    // No order: the page sorts with sortMembers.
+    expect(query.calls).toEqual([
+      ["select", "*"],
+      ["eq", "published", true],
+    ]);
+  });
+
+  it("returns an empty list when there is no data", async () => {
+    vi.mocked(getSupabase).mockReturnValue(
+      asSupabase(fakeClient({ query: fakeQuery({ data: null, error: null }) })),
+    );
+    await expect(listPublishedTeam()).resolves.toEqual([]);
+  });
+
+  it("returns an empty list when Supabase isn't set up", async () => {
+    vi.mocked(getSupabase).mockReturnValue(null);
+    await expect(listPublishedTeam()).resolves.toEqual([]);
   });
 
   it("throws the Supabase error", async () => {
     const error = { message: "boom" };
-    vi.mocked(requireSupabase).mockReturnValue(
+    vi.mocked(getSupabase).mockReturnValue(
       asSupabase(fakeClient({ query: fakeQuery({ data: null, error }) })),
     );
     await expect(listPublishedTeam()).rejects.toBe(error);
@@ -94,13 +110,27 @@ describe("sortMembers", () => {
 
 describe("groupMembers", () => {
   it("follows the page's group order and skips empty groups", () => {
-    const groups = groupMembers([
-      { group: "Volunteers" as const, name: "v" },
-      { group: "Founders" as const, name: "f1" },
-      { group: "Founders" as const, name: "f2" },
-    ]);
+    const groups = groupMembers(
+      [
+        { group: "Volunteers" as const, name: "v" },
+        { group: "Founders" as const, name: "f1" },
+        { group: "Founders" as const, name: "f2" },
+      ],
+      (m) => m.group,
+    );
     expect(groups.map((g) => g.group)).toEqual(["Founders", "Volunteers"]);
     expect(groups[0]!.members.map((m) => m.name)).toEqual(["f1", "f2"]);
+  });
+
+  it("reads the group with the given function, e.g. a database row's team_group", () => {
+    const groups = groupMembers(
+      [
+        { team_group: "Advisors" as const, name: "a" },
+        { team_group: "Leadership" as const, name: "l" },
+      ],
+      (m) => m.team_group,
+    );
+    expect(groups.map((g) => g.group)).toEqual(["Leadership", "Advisors"]);
   });
 
   it("lists every group in the agreed order", () => {

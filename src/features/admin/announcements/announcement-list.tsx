@@ -2,12 +2,8 @@ import { Link2, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/primitives";
 import type { Announcement } from "~/lib/supabase/database.types";
-import {
-  announcementStatus,
-  formatIndiaDate,
-  STATUS_LABELS,
-  type AnnouncementStatus,
-} from "./status";
+import { formatIndiaDate } from "../time";
+import { announcementStatus, STATUS_LABELS, type AnnouncementStatus } from "./status";
 
 interface AnnouncementListProps {
   announcements: Announcement[];

@@ -1,9 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "~/components/ui/button";
 import { Field, Input, Textarea } from "~/components/ui/field";
-import { usePendingFocus } from "../use-pending-focus";
+import { FormError } from "../form-error";
+import { PublishedCheckbox } from "../published-checkbox";
 import {
   announcementFormSchema,
   type AnnouncementFormData,
@@ -29,8 +30,6 @@ export function AnnouncementForm({
   onCancel,
 }: AnnouncementFormProps) {
   const [saveError, setSaveError] = useState("");
-  const errorRef = useRef<HTMLParagraphElement>(null);
-  const focusLater = usePendingFocus();
   const {
     register,
     handleSubmit,
@@ -46,7 +45,6 @@ export function AnnouncementForm({
       await onSave(data);
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : "Could not save the announcement.");
-      focusLater(() => errorRef.current);
     }
   });
 
@@ -111,35 +109,18 @@ export function AnnouncementForm({
         >
           {(d) => <Input type="date" {...control("showUntil", d)} />}
         </Field>
-        <div className="space-y-1.5 sm:pt-7">
-          <label className="bg-muted flex min-h-12 cursor-pointer items-center gap-3 rounded-xl px-4 py-2 font-semibold">
-            <input
-              type="checkbox"
-              className="size-5 accent-[var(--color-brand)]"
-              aria-describedby="announcement-published-hint"
-              {...register("published")}
-            />
-            Show on the website
-          </label>
-          <p id="announcement-published-hint" className="text-ink-soft text-xs">
-            Leave it unticked to save a draft only staff can see.
-          </p>
-        </div>
+        <PublishedCheckbox
+          idPrefix="announcement"
+          hint="Leave it unticked to save a draft only staff can see."
+          registration={register("published")}
+          className="sm:pt-7"
+        />
       </fieldset>
 
       <p aria-live="polite" className="text-ink-soft text-sm">
         {isSubmitting && "Saving…"}
       </p>
-      {saveError && (
-        <p
-          ref={errorRef}
-          tabIndex={-1}
-          role="alert"
-          className="text-danger text-sm font-medium outline-none"
-        >
-          {saveError}
-        </p>
-      )}
+      <FormError message={saveError} />
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button type="submit" variant="brand" disabled={isSubmitting}>
           Save announcement

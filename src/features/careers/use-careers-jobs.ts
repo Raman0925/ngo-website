@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { getSupabase } from "~/lib/supabase/client";
 import { listPublishedJobs } from "./api";
 import { jobFromRow, STATIC_JOBS, type CareerJob } from "./jobs";
 
@@ -12,7 +11,6 @@ export function useCareersJobs(): CareerJob[] {
   const [dbJobs, setDbJobs] = useState<CareerJob[]>([]);
 
   useEffect(() => {
-    if (!getSupabase()) return;
     let active = true;
     listPublishedJobs()
       .then((rows) => {

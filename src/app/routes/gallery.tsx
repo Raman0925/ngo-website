@@ -7,14 +7,15 @@ import { ExternalLink, SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
 import { gallery, galleryVideos } from "~/content/misc";
 import { INSTAGRAM_PROFILE, workVideos } from "~/content/videos";
+import { GALLERY_ALBUMS } from "~/features/gallery/albums";
 import { GalleryImage } from "~/features/gallery/gallery-image";
 import { Lightbox } from "~/features/gallery/lightbox";
 import { LiteYouTube } from "~/features/gallery/lite-youtube";
+import { tileRatio } from "~/features/gallery/tile-ratio";
 import { entryKey, useUploadedPhotos, type GalleryEntry } from "~/features/gallery/uploaded-photos";
 import { VideoWall } from "~/features/videos/video-wall";
 import { cn } from "~/lib/cn";
 import { breadcrumbLd, seo } from "~/lib/seo";
-import type { GalleryItem } from "~/types";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -31,16 +32,7 @@ export const meta: Route.MetaFunction = () =>
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
-const albums: ("All" | GalleryItem["album"])[] = [
-  "All",
-  "Education",
-  "Health",
-  "Community",
-  "Events",
-  "Environment",
-];
-/** Vary aspect ratios for a natural masonry rhythm. */
-const ratios = ["4/3", "3/4", "1/1", "3/2"] as const;
+const albums = ["All", ...GALLERY_ALBUMS] as const;
 
 export default function Gallery() {
   const [album, setAlbum] = useState<(typeof albums)[number]>("All");
@@ -89,9 +81,10 @@ export default function Gallery() {
 
           <ul className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
             {items.map((item, i) => {
-              const ratio = ratios[i % ratios.length] ?? "4/3";
+              const key = entryKey(item);
+              const ratio = tileRatio(key);
               return (
-                <li key={entryKey(item)} className="mb-5 break-inside-avoid">
+                <li key={key} className="mb-5 break-inside-avoid">
                   <button
                     type="button"
                     onClick={() => setOpen(i)}

@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "~/components/ui/button";
+import { useRef, useState } from "react";
 import type { JobRow } from "~/lib/supabase/database.types";
 import { ConfirmDialog } from "../confirm-dialog";
+import { LoadFailed } from "../load-failed";
+import { upsertRow } from "../rows";
 import { usePendingFocus } from "../use-pending-focus";
+import { useRows } from "../use-rows";
 import { deleteJob, listAllJobs, saveJob } from "./api";
 import { JobForm } from "./job-form";
 import {
@@ -20,24 +22,15 @@ type View =
 
 /** The Jobs tab: openings shown on /careers. Any staff member can add, edit and delete. */
 export function JobsAdmin() {
-  const [jobs, setJobs] = useState<JobRow[] | null>(null);
-  const [loadError, setLoadError] = useState("");
+  const {
+    rows: jobs,
+    setRows: setJobs,
+    loadError,
+    reload,
+  } = useRows(listAllJobs, "Could not load jobs.");
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<JobRow | null>(null);
-
-  const load = useCallback(async () => {
-    setLoadError("");
-    try {
-      setJobs(await listAllJobs());
-    } catch (error) {
-      setLoadError(error instanceof Error ? error.message : "Could not load jobs.");
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
@@ -51,7 +44,7 @@ export function JobsAdmin() {
 
   const save = async (data: JobFormData, jobId?: string) => {
     const saved = await saveJob(formToJob(data), jobId);
-    setJobs((rows) => [saved, ...(rows ?? []).filter((j) => j.id !== saved.id)]);
+    setJobs((rows) => upsertRow(rows ?? [], saved));
     showList(
       saved.published ? `Saved “${saved.title}”.` : "Saved as draft — not on the website yet.",
     );
@@ -78,12 +71,7 @@ export function JobsAdmin() {
             onCancel={() => showList()}
           />
         ) : loadError ? (
-          <div role="alert" className="space-y-3">
-            <p className="text-danger font-medium">{loadError}</p>
-            <Button variant="secondary" size="sm" className="h-10" onClick={() => void load()}>
-              Try again
-            </Button>
-          </div>
+          <LoadFailed message={loadError} onRetry={() => void reload()} />
         ) : jobs === null ? (
           <p className="text-ink-soft">Loading jobs…</p>
         ) : (

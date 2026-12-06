@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "~/components/ui/button";
+import { useRef, useState } from "react";
 import type { TeamMemberRow } from "~/lib/supabase/database.types";
 import { deletePhoto } from "~/lib/supabase/media";
 import { ConfirmDialog } from "../confirm-dialog";
+import { LoadFailed } from "../load-failed";
+import { upsertRow } from "../rows";
 import { usePendingFocus } from "../use-pending-focus";
+import { useRows } from "../use-rows";
 import { deleteTeamMember, listTeamMembers, saveTeamMember } from "./api";
 import { TeamForm } from "./team-form";
 import {
@@ -24,29 +26,20 @@ type View =
  * save never leaves a person with a broken photo. Best effort: a leftover file is harmless.
  */
 function forgetPhoto(path: string | null) {
-  if (path) void deletePhoto(path).catch(() => undefined);
+  if (path) void deletePhoto(path);
 }
 
 /** The Team tab: people shown on /about/team. Any staff member can add, edit and remove. */
 export function TeamAdmin() {
-  const [members, setMembers] = useState<TeamMemberRow[] | null>(null);
-  const [loadError, setLoadError] = useState("");
+  const {
+    rows: members,
+    setRows: setMembers,
+    loadError,
+    reload,
+  } = useRows(listTeamMembers, "Could not load the team.");
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<TeamMemberRow | null>(null);
-
-  const load = useCallback(async () => {
-    setLoadError("");
-    try {
-      setMembers(await listTeamMembers());
-    } catch (error) {
-      setLoadError(error instanceof Error ? error.message : "Could not load the team.");
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
@@ -61,7 +54,7 @@ export function TeamAdmin() {
   const save = async (data: TeamFormData, photoPath: string | null, member?: TeamMemberRow) => {
     const saved = await saveTeamMember(formToMember(data, photoPath), member?.id);
     if (member?.photo_path && member.photo_path !== photoPath) forgetPhoto(member.photo_path);
-    setMembers((rows) => [saved, ...(rows ?? []).filter((m) => m.id !== saved.id)]);
+    setMembers((rows) => upsertRow(rows ?? [], saved));
     showList(
       saved.published
         ? `Saved ${saved.name}.`
@@ -92,12 +85,7 @@ export function TeamAdmin() {
             onCancel={() => showList()}
           />
         ) : loadError ? (
-          <div role="alert" className="space-y-3">
-            <p className="text-danger font-medium">{loadError}</p>
-            <Button variant="secondary" size="sm" className="h-10" onClick={() => void load()}>
-              Try again
-            </Button>
-          </div>
+          <LoadFailed message={loadError} onRetry={() => void reload()} />
         ) : members === null ? (
           <p className="text-ink-soft">Loading the team…</p>
         ) : (

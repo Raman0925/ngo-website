@@ -1,16 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "~/components/ui/button";
 import { Field, Input, Select } from "~/components/ui/field";
+import { GALLERY_ALBUMS } from "~/features/gallery/albums";
 import { ACCEPTED_PHOTO_TYPES, photoProblem } from "~/lib/supabase/media";
-import { usePendingFocus } from "../use-pending-focus";
-import {
-  GALLERY_ALBUMS,
-  photoFormSchema,
-  type PhotoFormData,
-  type PhotoFormInput,
-} from "./photo-form-schema";
+import { FormError } from "../form-error";
+import { PublishedCheckbox } from "../published-checkbox";
+import { useObjectUrl } from "../use-object-url";
+import { photoFormSchema, type PhotoFormData, type PhotoFormInput } from "./photo-form-schema";
 
 interface PhotoFormProps {
   /** Heading, e.g. "Upload a photo" or "Edit photo". */
@@ -40,10 +38,8 @@ export function PhotoForm({
   const isNew = existingPhotoUrl === undefined;
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState("");
-  const [preview, setPreview] = useState("");
   const [saveError, setSaveError] = useState("");
-  const errorRef = useRef<HTMLParagraphElement>(null);
-  const focusLater = usePendingFocus();
+  const preview = useObjectUrl(file);
   const {
     register,
     handleSubmit,
@@ -53,28 +49,12 @@ export function PhotoForm({
     defaultValues: initialValues,
   });
 
-  // The preview is a temporary browser URL; free it when the photo changes or the form closes.
-  const previewRef = useRef("");
-  const showPreview = (next: File | null) => {
-    if (previewRef.current) URL.revokeObjectURL(previewRef.current);
-    previewRef.current = next ? URL.createObjectURL(next) : "";
-    setPreview(previewRef.current);
-  };
-  useEffect(
-    () => () => {
-      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
-    },
-    [],
-  );
-
   const chooseFile = (event: ChangeEvent<HTMLInputElement>) => {
     const chosen = event.target.files?.[0] ?? null;
     // Catch the wrong type or size now, before anything is uploaded.
     const problem = chosen ? photoProblem(chosen) : "";
     setFileError(problem);
-    const usable = chosen && !problem ? chosen : null;
-    setFile(usable);
-    showPreview(usable);
+    setFile(chosen && !problem ? chosen : null);
   };
 
   const save = handleSubmit(async (data) => {
@@ -84,7 +64,6 @@ export function PhotoForm({
       await onSave(data, file);
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : "Could not save the photo.");
-      focusLater(() => errorRef.current);
     }
   });
 
@@ -96,6 +75,8 @@ export function PhotoForm({
 
   const captionError = errors.caption?.message;
   const albumError = errors.album?.message;
+  const busyLabel = isNew ? "Uploading…" : "Saving…";
+  const buttonLabel = isNew ? "Upload photo" : "Save photo";
 
   return (
     <form onSubmit={submit} noValidate aria-label={title} className="space-y-6">
@@ -167,41 +148,21 @@ export function PhotoForm({
             </Select>
           )}
         </Field>
-        <div className="flex flex-col justify-end gap-1.5">
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold">
-            <input
-              type="checkbox"
-              aria-describedby="photo-published-hint"
-              className="accent-brand size-5"
-              {...register("published")}
-            />
-            Show on the website
-          </label>
-          <p id="photo-published-hint" className="text-ink-soft text-xs">
-            Untick to keep it hidden for now.
-          </p>
-        </div>
+        <PublishedCheckbox
+          idPrefix="photo"
+          hint="Untick to keep it hidden for now."
+          registration={register("published")}
+          className="self-end"
+        />
       </div>
 
-      {saveError && (
-        <p
-          ref={errorRef}
-          tabIndex={-1}
-          role="alert"
-          className="text-danger text-sm font-medium outline-none"
-        >
-          {saveError}
-        </p>
-      )}
+      <p aria-live="polite" className="text-ink-soft text-sm">
+        {isSubmitting && busyLabel}
+      </p>
+      <FormError message={saveError} />
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button type="submit" variant="brand" disabled={isSubmitting}>
-          {isSubmitting
-            ? isNew
-              ? "Uploading…"
-              : "Saving…"
-            : isNew
-              ? "Upload photo"
-              : "Save photo"}
+          {isSubmitting ? busyLabel : buttonLabel}
         </Button>
         {onCancel && (
           <Button type="button" variant="ghost" onClick={onCancel}>

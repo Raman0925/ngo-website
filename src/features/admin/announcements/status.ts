@@ -19,15 +19,3 @@ export function announcementStatus(
   if (a.ends_at && new Date(a.ends_at).getTime() <= now.getTime()) return "ended";
   return a.published ? "live" : "draft";
 }
-
-const dateFmt = new Intl.DateTimeFormat("en-IN", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "Asia/Kolkata",
-});
-
-/** India date for lists, e.g. "31 Dec 2026". */
-export function formatIndiaDate(iso: string): string {
-  return dateFmt.format(new Date(iso));
-}

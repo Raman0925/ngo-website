@@ -1,9 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "~/components/ui/button";
 import { Field, Input, Select, Textarea } from "~/components/ui/field";
-import { usePendingFocus } from "../use-pending-focus";
+import { FormError } from "../form-error";
+import { PublishedCheckbox } from "../published-checkbox";
 import {
   JOB_TYPES,
   jobFormSchema,
@@ -29,8 +30,6 @@ const LINES_HINT = `One per line, up to ${MAX_LIST_ITEMS} lines of ${MAX_LINE_LE
 /** Create or edit a job opening on /careers. */
 export function JobForm({ title, initialValues, onSave, onCancel }: JobFormProps) {
   const [saveError, setSaveError] = useState("");
-  const errorRef = useRef<HTMLParagraphElement>(null);
-  const focusLater = usePendingFocus();
   const {
     register,
     handleSubmit,
@@ -46,7 +45,6 @@ export function JobForm({ title, initialValues, onSave, onCancel }: JobFormProps
       await onSave(data);
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : "Could not save the job.");
-      focusLater(() => errorRef.current);
     }
   });
 
@@ -141,35 +139,18 @@ export function JobForm({ title, initialValues, onSave, onCancel }: JobFormProps
             />
           )}
         </Field>
-        <div className="sm:col-span-2">
-          <label className="bg-muted inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-4 py-2 font-semibold">
-            <input
-              type="checkbox"
-              className="size-5 accent-[var(--color-brand)]"
-              aria-describedby="job-published-hint"
-              {...register("published")}
-            />
-            Show on the website
-          </label>
-          <p id="job-published-hint" className="text-ink-soft mt-1.5 text-xs">
-            Leave it unticked to save a draft only staff can see.
-          </p>
-        </div>
+        <PublishedCheckbox
+          idPrefix="job"
+          hint="Leave it unticked to save a draft only staff can see."
+          registration={register("published")}
+          className="sm:col-span-2"
+        />
       </fieldset>
 
       <p aria-live="polite" className="text-ink-soft text-sm">
         {isSubmitting && "Saving…"}
       </p>
-      {saveError && (
-        <p
-          ref={errorRef}
-          tabIndex={-1}
-          role="alert"
-          className="text-danger text-sm font-medium outline-none"
-        >
-          {saveError}
-        </p>
-      )}
+      <FormError message={saveError} />
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button type="submit" variant="brand" disabled={isSubmitting}>
           Save job

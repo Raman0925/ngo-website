@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { jobs as staticJobs } from "~/content/misc";
 import { listPublishedJobs } from "~/features/careers/api";
 import { jobFromRow, safeApplyUrl, STATIC_JOBS } from "~/features/careers/jobs";
-import { requireSupabase } from "~/lib/supabase/client";
+import { getSupabase } from "~/lib/supabase/client";
 import type { JobRow } from "~/lib/supabase/database.types";
 import { asSupabase, fakeClient, fakeQuery } from "./support/fake-supabase";
 
-vi.mock("~/lib/supabase/client", () => ({ requireSupabase: vi.fn() }));
+vi.mock("~/lib/supabase/client", () => ({ getSupabase: vi.fn() }));
 
 const row: JobRow = {
   id: "job-1",
@@ -24,14 +24,14 @@ const row: JobRow = {
 };
 
 beforeEach(() => {
-  vi.mocked(requireSupabase).mockReset();
+  vi.mocked(getSupabase).mockReset();
 });
 
 describe("listPublishedJobs", () => {
   it("loads only published jobs, newest first", async () => {
     const query = fakeQuery({ data: [row], error: null });
     const client = fakeClient({ query });
-    vi.mocked(requireSupabase).mockReturnValue(asSupabase(client));
+    vi.mocked(getSupabase).mockReturnValue(asSupabase(client));
     await expect(listPublishedJobs()).resolves.toEqual([row]);
     expect(client.from).toHaveBeenCalledWith("jobs");
     expect(query.calls).toEqual([
@@ -42,15 +42,20 @@ describe("listPublishedJobs", () => {
   });
 
   it("returns an empty list when there is no data", async () => {
-    vi.mocked(requireSupabase).mockReturnValue(
+    vi.mocked(getSupabase).mockReturnValue(
       asSupabase(fakeClient({ query: fakeQuery({ data: null, error: null }) })),
     );
     await expect(listPublishedJobs()).resolves.toEqual([]);
   });
 
+  it("returns an empty list when Supabase isn't set up", async () => {
+    vi.mocked(getSupabase).mockReturnValue(null);
+    await expect(listPublishedJobs()).resolves.toEqual([]);
+  });
+
   it("throws the Supabase error", async () => {
     const error = { message: "boom" };
-    vi.mocked(requireSupabase).mockReturnValue(
+    vi.mocked(getSupabase).mockReturnValue(
       asSupabase(fakeClient({ query: fakeQuery({ data: null, error }) })),
     );
     await expect(listPublishedJobs()).rejects.toBe(error);

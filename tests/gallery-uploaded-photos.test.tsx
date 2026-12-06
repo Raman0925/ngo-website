@@ -1,4 +1,4 @@
-import { render, renderHook, screen, waitFor } from "@testing-library/react";
+import { act, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GalleryImage } from "~/features/gallery/gallery-image";
 import {
@@ -82,17 +82,18 @@ describe("useUploadedPhotos", () => {
   });
 
   it("stays empty when loading fails", async () => {
-    const { query } = useFake({ error: { message: "Failed to fetch" } });
+    useFake({ error: { message: "Failed to fetch" } });
     const { result } = renderHook(() => useUploadedPhotos());
-    await query;
-    await Promise.resolve();
+    await waitFor(() => expect(getSupabase).toHaveBeenCalled());
+    await act(async () => {});
     expect(result.current).toEqual([]);
   });
 
   it("stays empty without Supabase", async () => {
     vi.mocked(getSupabase).mockReturnValue(null);
     const { result } = renderHook(() => useUploadedPhotos());
-    await Promise.resolve();
+    await waitFor(() => expect(getSupabase).toHaveBeenCalled());
+    await act(async () => {});
     expect(result.current).toEqual([]);
   });
 });

@@ -1,11 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "~/components/ui/button";
 import { Field, Input, Select, Textarea } from "~/components/ui/field";
 import { TEAM_GROUPS } from "~/features/team/members";
 import { deletePhoto, mediaUrl, uploadPhoto } from "~/lib/supabase/media";
-import { usePendingFocus } from "../use-pending-focus";
+import { FormError } from "../form-error";
+import { PublishedCheckbox } from "../published-checkbox";
 import { PhotoField, type PhotoChoice } from "./photo-field";
 import { teamFormSchema, type TeamFormData, type TeamFormInput } from "./team-form-schema";
 
@@ -36,8 +37,6 @@ export function TeamForm({
   const [photo, setPhoto] = useState<PhotoChoice>({ kind: "keep" });
   const [uploading, setUploading] = useState(false);
   const [saveError, setSaveError] = useState("");
-  const errorRef = useRef<HTMLParagraphElement>(null);
-  const focusLater = usePendingFocus();
   const {
     register,
     handleSubmit,
@@ -63,9 +62,8 @@ export function TeamForm({
     } catch (error) {
       setUploading(false);
       // The person wasn't saved, so don't leave the new photo unused in storage.
-      if (uploaded) void deletePhoto(uploaded).catch(() => undefined);
+      if (uploaded) void deletePhoto(uploaded);
       setSaveError(error instanceof Error ? error.message : "Could not save this person.");
-      focusLater(() => errorRef.current);
     }
   });
 
@@ -158,35 +156,18 @@ export function TeamForm({
           choice={photo}
           onChange={setPhoto}
         />
-        <div className="sm:col-span-2">
-          <label className="bg-muted inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-4 py-2 font-semibold">
-            <input
-              type="checkbox"
-              className="size-5 accent-[var(--color-brand)]"
-              aria-describedby="team-published-hint"
-              {...register("published")}
-            />
-            Show on the website
-          </label>
-          <p id="team-published-hint" className="text-ink-soft mt-1.5 text-xs">
-            Untick to hide this person without deleting them.
-          </p>
-        </div>
+        <PublishedCheckbox
+          idPrefix="team"
+          hint="Untick to hide this person without deleting them."
+          registration={register("published")}
+          className="sm:col-span-2"
+        />
       </fieldset>
 
       <p aria-live="polite" className="text-ink-soft text-sm">
         {uploading ? "Uploading photo…" : isSubmitting && "Saving…"}
       </p>
-      {saveError && (
-        <p
-          ref={errorRef}
-          tabIndex={-1}
-          role="alert"
-          className="text-danger text-sm font-medium outline-none"
-        >
-          {saveError}
-        </p>
-      )}
+      <FormError message={saveError} />
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button type="submit" variant="brand" disabled={isSubmitting || uploading}>
           Save person

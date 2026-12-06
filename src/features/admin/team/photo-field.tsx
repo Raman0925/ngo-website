@@ -1,9 +1,10 @@
 import { Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Field, Input } from "~/components/ui/field";
 import { MemberPhoto } from "~/features/team/member-photo";
 import { ACCEPTED_PHOTO_TYPES, photoProblem } from "~/lib/supabase/media";
+import { useObjectUrl } from "../use-object-url";
 
 /** What should happen to the photo on save. */
 export type PhotoChoice = { kind: "keep" } | { kind: "remove" } | { kind: "new"; file: File };
@@ -93,19 +94,4 @@ export function PhotoField({ name, currentUrl, choice, onChange }: PhotoFieldPro
       </div>
     </div>
   );
-}
-
-/** A temporary URL for previewing a chosen file, released when it changes or on unmount. */
-function useObjectUrl(file: File | null): string {
-  const [url, setUrl] = useState("");
-  useEffect(() => {
-    if (!file) {
-      setUrl("");
-      return;
-    }
-    const next = URL.createObjectURL(file);
-    setUrl(next);
-    return () => URL.revokeObjectURL(next);
-  }, [file]);
-  return url;
 }

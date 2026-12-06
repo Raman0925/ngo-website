@@ -1,14 +1,12 @@
 import "@testing-library/jest-dom/vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import TeamPage from "~/app/routes/team";
 import { team as staticTeam } from "~/content/team";
 import { listPublishedTeam } from "~/features/team/api";
-import { getSupabase, type Supabase } from "~/lib/supabase/client";
 import type { TeamMemberRow } from "~/lib/supabase/database.types";
 
-vi.mock("~/lib/supabase/client", () => ({ getSupabase: vi.fn() }));
 vi.mock("~/lib/supabase/media", () => ({
   mediaUrl: (path: string) => `https://cdn.test/media/${path}`,
 }));
@@ -24,7 +22,6 @@ vi.stubGlobal(
   },
 );
 
-const mockGetSupabase = vi.mocked(getSupabase);
 const mockList = vi.mocked(listPublishedTeam);
 
 function makeMember(overrides: Partial<TeamMemberRow> = {}): TeamMemberRow {
@@ -66,7 +63,6 @@ const firstStatic = staticTeam[0]!.name;
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mockGetSupabase.mockReturnValue({} as Supabase);
   mockList.mockResolvedValue([]);
 });
 
@@ -78,16 +74,10 @@ describe("/about/team: the site's own team (fallback)", () => {
     expect(names()).toEqual(staticTeam.map((m) => m.name));
   });
 
-  it("keeps the site's team when Supabase isn't configured, without calling the API", () => {
-    mockGetSupabase.mockReturnValue(null);
-    renderPage();
-    expect(screen.getByRole("heading", { name: firstStatic })).toBeInTheDocument();
-    expect(mockList).not.toHaveBeenCalled();
-  });
-
-  it("keeps the site's team when no one is published yet", async () => {
+  it("keeps the site's team when no one is published yet (or Supabase isn't set up)", async () => {
     renderPage();
     await waitFor(() => expect(mockList).toHaveBeenCalled());
+    await act(async () => {});
     expect(names()).toEqual(staticTeam.map((m) => m.name));
   });
 
@@ -95,12 +85,14 @@ describe("/about/team: the site's own team (fallback)", () => {
     mockList.mockRejectedValue(new Error("offline"));
     renderPage();
     await waitFor(() => expect(mockList).toHaveBeenCalled());
-    await Promise.resolve();
-    expect(screen.getByRole("heading", { name: firstStatic })).toBeInTheDocument();
+    await act(async () => {});
+    expect(names()).toEqual(staticTeam.map((m) => m.name));
   });
 
-  it("shows initials instead of photos", () => {
+  it("shows initials instead of photos", async () => {
     renderPage();
+    await waitFor(() => expect(mockList).toHaveBeenCalled());
+    await act(async () => {});
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(screen.getAllByText("RS")[0]).toBeInTheDocument();
   });
@@ -139,11 +131,15 @@ describe("/about/team: people published from /admin", () => {
     expect(names()).toEqual(["Meena", "Amit", "Zoya"]);
   });
 
-  it("shows the photo with the person's name as alt text", async () => {
+  it("shows the photo without alt text, since the name is right beside it", async () => {
     mockList.mockResolvedValue([makeMember({ photo_path: "team/abc.jpg" })]);
-    renderPage();
-    const photo = await screen.findByRole("img", { name: "Sunita Devi" });
+    const { container } = renderPage();
+    const card = (await screen.findByRole("heading", { name: "Sunita Devi" })).closest("li")!;
+    const photo = card.querySelector("img")!;
     expect(photo).toHaveAttribute("src", "https://cdn.test/media/team/abc.jpg");
+    expect(photo).toHaveAttribute("alt", "");
+    // Decorative, so screen readers skip it and only read the name once.
+    expect(within(container).queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("shows initials when the person has no photo", async () => {
