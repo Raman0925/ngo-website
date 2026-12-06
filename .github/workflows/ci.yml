@@ -55,7 +55,8 @@ jobs:
 
   db-tests:
     # Migrations + RLS tests against a throwaway local Postgres 16 (see supabase/README.md).
-    runs-on: ubuntu-latest
+    # Pinned: Ubuntu 24.04 ships Postgres 16; newer images don't have that package.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
