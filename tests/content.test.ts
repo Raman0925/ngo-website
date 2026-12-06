@@ -3,7 +3,7 @@ import { z } from "zod";
 import { posts } from "~/content/blog";
 import { campaigns } from "~/content/campaigns";
 import { images } from "~/content/images";
-import { events, faqs, fundUtilisation, gallery, jobs, reports } from "~/content/misc";
+import { faqs, fundUtilisation, gallery, jobs, reports } from "~/content/misc";
 import { pressClippings } from "~/content/press";
 import { programs } from "~/content/programs";
 import { flagshipProject, projects } from "~/content/projects";
@@ -65,15 +65,6 @@ const schemas = {
       deadline: isoDate,
     }),
   ),
-  events: z.array(
-    z.object({
-      slug,
-      image: imageKey,
-      start: isoDate,
-      end: isoDate,
-      registerUrl: z.string().url().optional(),
-    }),
-  ),
   posts: z.array(
     z.object({
       slug,
@@ -96,7 +87,6 @@ const collections = {
   programs,
   stories,
   campaigns,
-  events,
   posts,
   team,
   faqs,
@@ -120,7 +110,6 @@ describe("content validation", () => {
     ["programs", programs],
     ["stories", stories],
     ["campaigns", campaigns],
-    ["events", events],
     ["posts", posts],
     ["jobs", jobs],
   ] as const)("%s have unique slugs", (_, list) => {
@@ -136,10 +125,6 @@ describe("content validation", () => {
     for (const c of campaigns)
       if (c.program)
         expect(programSlugs.has(c.program), `campaign ${c.slug} → ${c.program}`).toBe(true);
-  });
-
-  it("events end after they start", () => {
-    for (const e of events) expect(Date.parse(e.end)).toBeGreaterThan(Date.parse(e.start));
   });
 
   it("fund utilisation sums to 100%", () => {
