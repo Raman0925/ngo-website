@@ -1,6 +1,4 @@
-import { LogOut } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "~/components/ui/button";
 import type { Drive } from "~/lib/supabase/database.types";
 import type { StaffSession } from "./access-gate";
 import { spotsTaken } from "~/features/drives/api";
@@ -17,7 +15,9 @@ import {
   type DriveFormInput,
 } from "./drive-form-schema";
 import { DriveList } from "./drive-list";
+import { LoadFailed } from "./load-failed";
 import { RegistrationsPanel } from "./registrations-panel";
+import { upsertRow } from "./rows";
 import { usePendingFocus } from "./use-pending-focus";
 
 /** What the dashboard is showing: the list, the drive form, or one drive's registrations. */
@@ -26,6 +26,7 @@ type View =
   | { kind: "form"; title: string; values: DriveFormInput; driveId?: string }
   | { kind: "registrations"; drive: Drive };
 
+/** The Drives tab: list, create and edit drives, and see who registered. */
 export function Dashboard({ session }: { session: StaffSession }) {
   const [drives, setDrives] = useState<Drive[] | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -75,7 +76,7 @@ export function Dashboard({ session }: { session: StaffSession }) {
 
   const save = async (data: DriveFormData, driveId?: string) => {
     const saved = await saveDrive(formToDrive(data), driveId);
-    setDrives((rows) => [saved, ...(rows ?? []).filter((d) => d.id !== saved.id)]);
+    setDrives((rows) => upsertRow(rows ?? [], saved));
     setTab(tabFor(saved));
     showList(
       saved.status === "draft"
@@ -92,17 +93,6 @@ export function Dashboard({ session }: { session: StaffSession }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-muted/70 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm">
-        <p>
-          Signed in as <strong>{session.email}</strong> (
-          {session.role === "admin" ? "Admin" : "Coordinator"})
-        </p>
-        <Button variant="ghost" size="sm" onClick={() => void session.signOut()}>
-          <LogOut aria-hidden />
-          Sign out
-        </Button>
-      </div>
-
       <p role="status" className="text-success min-h-5 text-sm font-semibold">
         {notice}
       </p>
@@ -125,12 +115,7 @@ export function Dashboard({ session }: { session: StaffSession }) {
             }}
           />
         ) : loadError ? (
-          <div role="alert" className="space-y-3">
-            <p className="text-danger font-medium">{loadError}</p>
-            <Button variant="secondary" size="sm" onClick={() => void load()}>
-              Try again
-            </Button>
-          </div>
+          <LoadFailed message={loadError} onRetry={() => void load()} />
         ) : drives === null ? (
           <p className="text-ink-soft">Loading drives…</p>
         ) : (

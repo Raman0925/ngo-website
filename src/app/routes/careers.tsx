@@ -1,4 +1,4 @@
-import { Briefcase, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Briefcase, MapPin } from "lucide-react";
 import { PageHeader } from "~/components/layout/page-header";
 import { EmptyState, SectionHeading } from "~/components/shared/misc";
 import {
@@ -7,10 +7,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "~/components/ui/accordion";
-import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/primitives";
-import { jobs } from "~/content/misc";
-import { formatMessage, mailtoUrl, whatsappUrl } from "~/lib/contact-links";
+import { ApplyButtons } from "~/features/careers/apply-buttons";
+import { useCareersJobs } from "~/features/careers/use-careers-jobs";
 import { ROUTES } from "~/lib/routes";
 import { breadcrumbLd, seo } from "~/lib/seo";
 
@@ -43,16 +42,9 @@ const culture = [
   },
 ];
 
-function applyMessage(title: string) {
-  return formatMessage(`Job application: ${title}`, {
-    Name: "____",
-    Phone: "____",
-    "Current role / education": "____",
-    "Why I'm interested": "____",
-  });
-}
-
 export default function Careers() {
+  // The site's own roles, replaced in the browser by jobs published from /admin.
+  const jobs = useCareersJobs();
   return (
     <>
       <PageHeader
@@ -94,57 +86,27 @@ export default function Careers() {
                 collapsible
                 className="border-line shadow-soft mt-6 rounded-2xl border bg-white px-6"
               >
-                {jobs.map((job) => {
-                  const msg = applyMessage(job.title);
-                  return (
-                    <AccordionItem key={job.slug} value={job.slug} className="last:border-b-0">
-                      <AccordionTrigger>
-                        <span>
-                          <span className="block text-lg">{job.title}</span>
-                          <span className="text-ink-soft mt-1 flex flex-wrap items-center gap-2 text-sm font-normal">
-                            <Badge>{job.type}</Badge>
-                            <span className="flex items-center gap-1">
-                              <MapPin aria-hidden className="size-3.5" /> {job.location}
-                            </span>
+                {jobs.map((job) => (
+                  <AccordionItem key={job.slug} value={job.slug} className="last:border-b-0">
+                    <AccordionTrigger>
+                      <span>
+                        <span className="block text-lg">{job.title}</span>
+                        <span className="text-ink-soft mt-1 flex flex-wrap items-center gap-2 text-sm font-normal">
+                          <Badge>{job.type}</Badge>
+                          <span className="flex items-center gap-1">
+                            <MapPin aria-hidden className="size-3.5" /> {job.location}
                           </span>
                         </span>
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <p className="text-ink">{job.summary}</p>
-                        <h3 className="text-ink mt-5 font-sans text-base font-bold">
-                          Responsibilities
-                        </h3>
-                        <ul className="mt-2 list-disc space-y-1 pl-5">
-                          {job.responsibilities.map((r) => (
-                            <li key={r}>{r}</li>
-                          ))}
-                        </ul>
-                        <h3 className="text-ink mt-5 font-sans text-base font-bold">
-                          Requirements
-                        </h3>
-                        <ul className="mt-2 list-disc space-y-1 pl-5">
-                          {job.requirements.map((r) => (
-                            <li key={r}>{r}</li>
-                          ))}
-                        </ul>
-                        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                          <Button asChild variant="whatsapp">
-                            <a href={whatsappUrl(msg)} target="_blank" rel="noopener noreferrer">
-                              <MessageCircle aria-hidden /> Apply on WhatsApp
-                              <span className="sr-only"> (opens in a new tab)</span>
-                            </a>
-                          </Button>
-                          <Button asChild variant="secondary">
-                            <a href={mailtoUrl(`Application: ${job.title}`, msg)}>
-                              <Mail aria-hidden /> Apply by Email
-                            </a>
-                          </Button>
-                        </div>
-                        <p className="mt-3 text-xs">Please attach your CV in the chat or email.</p>
-                      </AccordionContent>
-                    </AccordionItem>
-                  );
-                })}
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <p className="text-ink">{job.summary}</p>
+                      <BulletList title="Responsibilities" items={job.responsibilities} />
+                      <BulletList title="Requirements" items={job.requirements} />
+                      <ApplyButtons job={job} />
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
               </Accordion>
             )}
             <p className="text-ink-soft mt-6 flex items-center gap-2 text-sm">
@@ -154,6 +116,22 @@ export default function Careers() {
           </div>
         </div>
       </section>
+    </>
+  );
+}
+
+/** A titled bullet list; left out when a database job has no items for it. */
+function BulletList({ title, items }: { title: string; items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <>
+      <h3 className="text-ink mt-5 font-sans text-base font-bold">{title}</h3>
+      <ul className="mt-2 list-disc space-y-1 pl-5">
+        {items.map((item, i) => (
+          // Lines can repeat, so the index keeps keys unique.
+          <li key={`${i}-${item}`}>{item}</li>
+        ))}
+      </ul>
     </>
   );
 }

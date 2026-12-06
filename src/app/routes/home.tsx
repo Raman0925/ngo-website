@@ -13,6 +13,7 @@ import { CtaBand, StatStrip } from "~/components/sections/blocks";
 import { Img } from "~/components/shared/img";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
+import { HomeAnnouncements } from "~/features/announcements/home-announcements";
 import { FlagshipProject } from "~/features/home/flagship-project";
 import { DrivesTimeline, FieldMosaic, WorkMosaic } from "~/features/home/home-sections";
 import { UpdatesSignup } from "~/features/forms/updates-signup";
@@ -104,6 +105,9 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      {/* Staff announcements (loaded in the browser; hidden when there are none) */}
+      <HomeAnnouncements />
 
       <StatStrip stats={headlineStats} />
 
