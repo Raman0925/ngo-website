@@ -3,3 +3,6 @@
 /programs/green-rohtak/ /programs/green-drives 301
 /blog/volunteer-opportunities-hisar-haryana /blog/volunteer-opportunities-haryana 301
 /blog/volunteer-opportunities-hisar-haryana/ /blog/volunteer-opportunities-haryana 301
+
+# Template event pages were replaced by the volunteer drives list.
+/events/* /events 301

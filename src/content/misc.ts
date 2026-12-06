@@ -1,4 +1,4 @@
-import type { EventItem, Faq, GalleryItem, Job, Partner, Report, Stat, Testimonial } from "~/types";
+import type { Faq, GalleryItem, Job, Partner, Report, Stat, Testimonial } from "~/types";
 
 /* ---------------------------------- Impact --------------------------------- */
 
@@ -171,73 +171,6 @@ export const reports: Report[] = [
     kind: "Policy",
   },
 ];
-
-/* ---------------------------------- Events --------------------------------- */
-
-/** `address` feeds the ICS file, Google Calendar link and Event JSON-LD — for a real upcoming
- * event, use the full venue address so attendees can find it. */
-export const events: EventItem[] = [
-  {
-    slug: "run-for-shiksha-2026",
-    title: "Run for Shiksha 2026",
-    summary: "A 5K and 10K charity run to fund evening classes for 1,000 children.",
-    image: "friendsSunset",
-    start: "2026-12-13T06:30:00+05:30",
-    end: "2026-12-13T10:00:00+05:30",
-    venue: "Town Park",
-    address: "Town Park, Haryana",
-    registerUrl: "https://forms.google.com/",
-    body: [
-      "Lace up for a cause! Choose the 5K fun run or the 10K timed run. Every registration fee goes directly to the Shiksha program.",
-      "All finishers receive a medal, breakfast and an e-certificate. Families and children are welcome on the 5K route.",
-    ],
-  },
-  {
-    slug: "sakhi-mela-2027",
-    title: "Sakhi Mela 2027",
-    summary: "An exhibition and sale of products made by 50+ women's self-help groups.",
-    image: "tailoring",
-    start: "2027-01-24T10:00:00+05:30",
-    end: "2027-01-25T19:00:00+05:30",
-    venue: "Community Hall, Sector 15",
-    address: "Community Hall, Sector 15, Haryana",
-    body: [
-      "Shop handmade clothing, pickles, papads, jute bags and more — all made by members of Sakhi self-help groups.",
-      "Entry is free. Corporate buyers can enquire about bulk gifting orders at the help desk.",
-    ],
-  },
-  {
-    slug: "monsoon-plantation-drive-2026",
-    title: "Monsoon Plantation Drive 2026",
-    summary:
-      "1,200 volunteers planted 15,000 native saplings across 12 villages in a single weekend.",
-    image: "seedlings",
-    start: "2026-07-18T07:00:00+05:30",
-    end: "2026-07-19T13:00:00+05:30",
-    venue: "12 partner villages",
-    address: "Haryana",
-    body: [
-      "Thank you to every volunteer, school and panchayat who joined us. Each sapling has been geo-tagged and will be cared for over the next three years.",
-    ],
-  },
-  {
-    slug: "annual-day-2026",
-    title: "Sahas Annual Day 2026",
-    summary: "Celebrating 14 years with our communities, donors and volunteers.",
-    image: "childrenPeace",
-    start: "2026-04-12T17:00:00+05:30",
-    end: "2026-04-12T20:00:00+05:30",
-    venue: "Auditorium, Government College",
-    address: "Haryana",
-    body: [
-      "Children from our Shiksha Kendras performed, and we released our 2025–26 annual report.",
-    ],
-  },
-];
-
-export function getEvent(slug: string): EventItem | undefined {
-  return events.find((e) => e.slug === slug);
-}
 
 /* ----------------------------------- Jobs ---------------------------------- */
 

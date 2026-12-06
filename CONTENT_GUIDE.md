@@ -29,16 +29,16 @@ Also replace the placeholder PDFs in `public/reports/` and `public/documents/` w
 
 ## Where things live
 
-| I want to change…                                                                   | File                                             |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Name, tagline, mission, contact, bank details, menus                                | `site.ts`                                        |
-| Programs (Shiksha, Swasthya, Sakhi…)                                                | `programs.ts`                                    |
-| Beneficiary stories                                                                 | `stories.ts`                                     |
-| Campaigns and their progress bars                                                   | `campaigns.ts`                                   |
-| Team, trustees and advisors                                                         | `team.ts`                                        |
-| Events, FAQs, jobs, partners, testimonials, press, gallery, reports, impact numbers | `misc.ts`                                        |
-| Blog articles                                                                       | `blog/posts-giving.ts`, `blog/posts-programs.ts` |
-| Photos                                                                              | `images.ts`                                      |
+| I want to change…                                                           | File                                             |
+| --------------------------------------------------------------------------- | ------------------------------------------------ |
+| Name, tagline, mission, contact, bank details, menus                        | `site.ts`                                        |
+| Programs (Shiksha, Swasthya, Sakhi…)                                        | `programs.ts`                                    |
+| Beneficiary stories                                                         | `stories.ts`                                     |
+| Campaigns and their progress bars                                           | `campaigns.ts`                                   |
+| Team, trustees and advisors                                                 | `team.ts`                                        |
+| FAQs, jobs, partners, testimonials, press, gallery, reports, impact numbers | `misc.ts`                                        |
+| Blog articles                                                               | `blog/posts-giving.ts`, `blog/posts-programs.ts` |
+| Photos                                                                      | `images.ts`                                      |
 
 ---
 
@@ -48,15 +48,9 @@ Also replace the placeholder PDFs in `public/reports/` and `public/documents/` w
 
 In `campaigns.ts`, change `raised` (amount in rupees, no commas, e.g. `1250000`) and `donors`.
 
-### Add an event
+### Add a volunteer drive
 
-In `misc.ts`, find `export const events`, copy an existing event block and edit it:
-
-- `slug` — the web address, lowercase with hyphens, e.g. `"diwali-mela-2027"` → `/events/diwali-mela-2027`. Must be unique.
-- `start` / `end` — date and time like `"2027-10-25T10:00:00+05:30"` (year-month-dayThour:minute, then `+05:30` for India time).
-- `registerUrl` — a Google Form link, or delete the line to let people RSVP on WhatsApp.
-
-Events automatically move to "Past" after they end.
+Drives are no longer edited in code. Staff sign in at `/admin` and add or update drives there; they appear on `/events` straight away. Drives automatically move to "Past drives" once they are marked completed.
 
 ### Add a blog article
 

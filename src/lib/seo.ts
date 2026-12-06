@@ -139,32 +139,6 @@ export function articleLd(input: {
   };
 }
 
-export function eventLd(input: {
-  title: string;
-  description: string;
-  path: string;
-  image: string;
-  start: string;
-  end: string;
-  venue: string;
-  address: string;
-}): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: input.title,
-    description: input.description,
-    image: [resolveOgImage(input.image)],
-    startDate: input.start,
-    endDate: input.end,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: { "@type": "Place", name: input.venue, address: input.address },
-    organizer: { "@type": "NGO", name: site.name, url: site.url },
-    url: absoluteUrl(input.path),
-  };
-}
-
 export function faqLd(items: { question: string; answer: string }[]): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
