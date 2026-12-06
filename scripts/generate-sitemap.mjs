@@ -18,7 +18,7 @@ const ROOT = "build/client";
 const SITE_URL = (process.env.VITE_SITE_URL || "https://sahaswelfaresociety.in").replace(/\/$/, "");
 // Same rule as src/lib/env.ts: a build without VITE_SITE_ENV counts as production.
 const SITE_ENV = process.env.VITE_SITE_ENV || "production";
-const EXCLUDE = new Set(["/thank-you", "/donate/thank-you", "/404"]);
+const EXCLUDE = new Set(["/thank-you", "/donate/thank-you", "/404", "/account", "/admin"]);
 
 if (!existsSync(ROOT)) {
   console.error(`[sitemap] ${ROOT} not found — run the build first.`);
