@@ -1,10 +1,10 @@
-import { ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { Link } from "react-router";
 import { Img } from "~/components/shared/img";
 import { Badge, ProgressBar } from "~/components/ui/primitives";
 import { formatDate, formatINR, percent, readingTime } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
-import type { BlogPost, Campaign, EventItem, Program, Story } from "~/types";
+import type { BlogPost, Campaign, Program, Story } from "~/types";
 
 const cardBase =
   "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift";
@@ -81,41 +81,6 @@ export function PostCard({ post }: { post: BlogPost }) {
           </Link>
         </h3>
         <p className="mt-3 line-clamp-3 flex-1 text-ink-soft">{post.description}</p>
-      </div>
-    </article>
-  );
-}
-
-export function EventCard({ event }: { event: EventItem }) {
-  const d = new Date(event.start);
-  return (
-    <article className={cardBase}>
-      <div className="relative aspect-[16/9] overflow-hidden">
-        <Img id={event.image} ratio="16/9" sizes={sizes} className="transition-transform duration-500 group-hover:scale-105" />
-        <div className="absolute top-4 left-4 rounded-xl bg-white px-3 py-2 text-center shadow-soft" aria-hidden>
-          <span className="block font-display text-2xl leading-none font-semibold text-brand">
-            {d.toLocaleDateString("en-IN", { day: "2-digit", timeZone: "Asia/Kolkata" })}
-          </span>
-          <span className="block text-xs font-bold text-accent uppercase">
-            {d.toLocaleDateString("en-IN", { month: "short", timeZone: "Asia/Kolkata" })}
-          </span>
-        </div>
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="flex items-center gap-1.5 text-sm text-ink-soft">
-          <Calendar aria-hidden className="size-4 text-accent" />
-          <time dateTime={event.start}>{formatDate(event.start)}</time>
-        </p>
-        <h3 className="mt-2 text-xl font-semibold">
-          <Link to={ROUTES.event(event.slug)} className={stretched}>
-            {event.title}
-          </Link>
-        </h3>
-        <p className="mt-3 flex-1 text-ink-soft">{event.summary}</p>
-        <p className="mt-4 flex items-center gap-1.5 text-sm text-ink-soft">
-          <MapPin aria-hidden className="size-4" />
-          {event.venue}
-        </p>
       </div>
     </article>
   );

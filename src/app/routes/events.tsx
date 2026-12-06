@@ -1,75 +1,81 @@
-import { useEffect, useState } from "react";
-import type { Route } from "./+types/events";
 import { PageHeader } from "~/components/layout/page-header";
 import { CtaBand } from "~/components/sections/blocks";
-import { EventCard } from "~/components/sections/cards";
-import { EmptyState } from "~/components/shared/misc";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
-import { splitEvents } from "~/features/events/helpers";
+import { SectionHeading } from "~/components/shared/misc";
+import { useAuth } from "~/features/auth/use-auth";
+import { PastDrives, UpcomingDrives } from "~/features/drives/drive-lists";
+import { useDrives } from "~/features/drives/use-drives";
+import { WhatsAppCommunityButton } from "~/features/drives/whatsapp-community";
+import { ROUTES } from "~/lib/routes";
 import { breadcrumbLd, seo } from "~/lib/seo";
-import type { EventItem } from "~/types";
 
 const crumbs = [
-  { name: "Home", path: "/" },
-  { name: "Events", path: "/events" },
+  { name: "Home", path: ROUTES.home },
+  { name: "Volunteer drives", path: ROUTES.events },
 ];
 
-export const meta: Route.MetaFunction = () =>
-  seo({
-    title: "Events — Charity Runs, Melas and Volunteer Drives",
+export function meta() {
+  return seo({
+    title: "Volunteer Drives — Plantation, Clean-ups and Health Camps",
     description:
-      "Join Sahas Welfare Society events: Run for Shiksha, Sakhi Mela, plantation drives and more. See upcoming and past events and add them to your calendar.",
-    path: "/events",
-    image: "friendsSunset",
+      "Join a Sahas Welfare Society volunteer drive this weekend: sapling plantation, clean-ups, health camps and more. See the schedule and register in a minute.",
+    path: ROUTES.events,
+    image: "seedlings",
     jsonLd: [breadcrumbLd(crumbs)],
   });
-
-function Grid({ items, empty }: { items: EventItem[]; empty: string }) {
-  if (items.length === 0)
-    return (
-      <EmptyState title={empty}>Follow us on WhatsApp to hear about new events first.</EmptyState>
-    );
-  return (
-    <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((e) => (
-        <EventCard key={e.slug} event={e} />
-      ))}
-    </div>
-  );
 }
 
 export default function Events() {
-  // The prerendered HTML is split by the build date; re-split on the client with today's date.
-  const [split, setSplit] = useState(() => splitEvents());
-  useEffect(() => setSplit(splitEvents(new Date())), []);
+  // Drives load in the browser after the prerendered shell appears.
+  const { state, reload, addTaken } = useDrives();
+  const { user } = useAuth();
+  const past = state.status === "ready" ? state.past : [];
+  const unavailable = state.status === "unavailable";
 
   return (
     <>
       <PageHeader
-        title="Events"
-        eyebrow="Join us"
-        intro="Run, shop, plant and celebrate with us. Every event raises funds or volunteers for our programs."
+        title="Volunteer drives"
+        eyebrow="Join us every weekend"
+        intro={
+          unavailable
+            ? "Plant saplings, clean up our parks, help at health camps. Join the WhatsApp Community to hear about the next drive."
+            : "Plant saplings, clean up our parks, help at health camps. Pick a drive and register in a minute — no account needed."
+        }
+        image="seedlings"
         crumbs={crumbs}
-      />
-      <section className="section">
+      >
+        {/* Without a backend, the fallback below already shows the WhatsApp button. */}
+        {!unavailable && <WhatsAppCommunityButton />}
+      </PageHeader>
+
+      <section className="section" aria-labelledby="upcoming-drives">
         <div className="container-page">
-          <Tabs defaultValue="upcoming">
-            <TabsList aria-label="Filter events">
-              <TabsTrigger value="upcoming">Upcoming ({split.upcoming.length})</TabsTrigger>
-              <TabsTrigger value="past">Past ({split.past.length})</TabsTrigger>
-            </TabsList>
-            <TabsContent value="upcoming" className="mt-10 focus:outline-none">
-              <Grid items={split.upcoming} empty="No upcoming events right now" />
-            </TabsContent>
-            <TabsContent value="past" className="mt-10 focus:outline-none">
-              <Grid items={split.past} empty="No past events yet" />
-            </TabsContent>
-          </Tabs>
+          <SectionHeading id="upcoming-drives" eyebrow="Upcoming" title="Upcoming drives" />
+          <div className="mt-10">
+            <UpcomingDrives state={state} user={user} onRegistered={addTaken} onRetry={reload} />
+          </div>
         </div>
       </section>
+
+      {past.length > 0 && (
+        <section className="section bg-muted/60" aria-labelledby="past-drives">
+          <div className="container-page">
+            <SectionHeading
+              id="past-drives"
+              eyebrow="Results"
+              title="Past drives"
+              intro="What volunteers like you made happen."
+            />
+            <div className="mt-10">
+              <PastDrives drives={past} />
+            </div>
+          </div>
+        </section>
+      )}
+
       <CtaBand
-        title="Want to host an event for Sahas?"
-        text="Schools, companies and community groups can organise a fundraiser or volunteering day with our support."
+        title="Want to run a drive with your school or company?"
+        text="We help schools, companies and resident groups organise plantation and clean-up drives in their area."
       />
     </>
   );

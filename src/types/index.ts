@@ -89,19 +89,6 @@ export interface TeamMember {
   linkedin?: string;
 }
 
-export interface EventItem {
-  slug: string;
-  title: string;
-  summary: string;
-  image: string;
-  start: string;
-  end: string;
-  venue: string;
-  address: string;
-  body: string[];
-  registerUrl?: string;
-}
-
 export interface BlogPost {
   slug: string;
   title: string;
