@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { getPrerenderPaths } from "../src/lib/prerender-paths";
+import { fakeSupabase } from "./fake-supabase";
 
 const paths = getPrerenderPaths().filter((p) => p !== "/404");
 
@@ -14,6 +15,8 @@ test.describe("every route renders", () => {
         if (msg.type() === "error" && !isIgnorable(msg.text())) errors.push(msg.text());
       });
       page.on("pageerror", (err) => errors.push(err.message));
+      // Pages like /events load data from Supabase; answer with empty lists, never the network.
+      await fakeSupabase(page);
 
       const res = await page.goto(path);
       expect(res?.status(), `HTTP status for ${path}`).toBeLessThan(400);

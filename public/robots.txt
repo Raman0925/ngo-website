@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /thank-you
 Disallow: /donate/thank-you
+Disallow: /account
+Disallow: /admin
 
 Sitemap: https://sahaswelfaresociety.in/sitemap.xml
