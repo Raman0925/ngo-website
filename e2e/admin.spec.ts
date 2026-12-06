@@ -159,3 +159,27 @@ test("an admin can open the new-drive form and sees validation errors", async ({
   await expect(page.getByText("At least 3 characters")).toBeVisible();
   await expect(page.getByText("Pick a date")).toBeVisible();
 });
+
+test("a signed-in admin can reach the dashboard from the header", async ({ page, isMobile }) => {
+  await fakeSupabase(page, { role: "admin" });
+  await seedSession(page);
+  await page.goto("/");
+
+  // Desktop: photo menu in the header. Phones: account links at the top of the menu drawer.
+  const menu = isMobile ? page.getByRole("dialog") : page.getByRole("banner");
+  if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+  else await menu.getByRole("button", { name: /Account menu/ }).click();
+  await expect(menu.getByText("asha@example.org")).toBeVisible();
+  await expect(menu.getByRole("link", { name: "My drives" })).toHaveAttribute("href", "/account");
+  await menu.getByRole("link", { name: "Admin dashboard" }).click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Drives dashboard");
+});
+
+test("signed-out visitors can find Sign in", async ({ page, isMobile }) => {
+  await fakeSupabase(page, { role: null });
+  await page.goto("/");
+  if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = isMobile ? page.getByRole("dialog") : page.getByRole("banner");
+  await expect(menu.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
+});
