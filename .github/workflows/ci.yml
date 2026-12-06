@@ -124,10 +124,10 @@ jobs:
         run: npm run build
         env:
           VITE_SITE_ENV: production
-          # No Supabase settings yet: /events shows "schedule coming soon" with the WhatsApp link.
-          # Add VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY from the "production"
-          # environment's vars when the production Supabase project is created.
           VITE_SITE_URL: https://sahaswelfaresociety.in
+          # Public values (RLS protects the data), set in the "production" GitHub environment.
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - name: Check the build is safe for the live site
         run: |
           if grep -q '^Disallow: /$' build/client/robots.txt; then
