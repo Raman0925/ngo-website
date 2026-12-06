@@ -77,7 +77,7 @@ describe("/careers: the site's own roles (fallback)", () => {
     renderPage();
     await waitFor(() => expect(mockList).toHaveBeenCalled());
     await act(async () => {});
-    await user.click(screen.getByRole("button", { name: new RegExp(staticTitle) }));
+    await user.click(screen.getByRole("button", { name: (name) => name.includes(staticTitle) }));
     expect(screen.getByRole("link", { name: /Apply on WhatsApp/ })).toHaveAttribute(
       "href",
       expect.stringContaining("wa.me"),

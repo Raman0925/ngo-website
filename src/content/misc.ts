@@ -176,48 +176,25 @@ export const reports: Report[] = [
 
 export const jobs: Job[] = [
   {
-    slug: "program-coordinator-education",
-    title: "Program Coordinator – Education",
-    location: "Haryana",
-    type: "Full-time",
-    summary:
-      "Lead 15 Shiksha Kendras: train facilitators, track learning outcomes and work with schools and parents.",
-    responsibilities: [
-      "Plan and monitor the day-to-day running of 15 learning centres.",
-      "Train and mentor community facilitators every month.",
-      "Run quarterly learning assessments and report results.",
-    ],
-    requirements: [
-      "Graduate (B.Ed./MSW preferred) with 3+ years in education programs.",
-      "Fluent in Hindi; comfortable with field travel.",
-      "Working knowledge of Excel or Google Sheets.",
-    ],
-  },
-  {
-    slug: "community-health-mobiliser",
-    title: "Community Health Mobiliser",
-    location: "Haryana",
-    type: "Full-time",
-    summary:
-      "Mobilise communities for health camps and support Swasthya Sakhis in follow-up visits.",
-    responsibilities: [
-      "Plan health camps with village leaders and ASHA workers.",
-      "Support Swasthya Sakhis with home visits and record keeping.",
-    ],
-    requirements: ["Class 12 pass; ANM/GNM a plus.", "From or familiar with the local area."],
-  },
-  {
-    slug: "communications-intern",
-    title: "Communications Intern",
-    location: "Haryana / Remote",
+    slug: "social-media-marketing-intern",
+    title: "Social Media Marketing Intern (Unpaid)",
+    location: "Remote / Haryana",
     type: "Internship",
     summary:
-      "A 3-month internship writing stories, managing social media and helping with our newsletter.",
+      "An unpaid internship (about 30 hours a week) growing Sahas on Instagram, Facebook and LinkedIn. You get an internship certificate and a letter of recommendation on completion.",
     responsibilities: [
-      "Write two field stories per month.",
-      "Create posts for Instagram and LinkedIn.",
+      "Plan a weekly content calendar for Instagram, Facebook and LinkedIn.",
+      "Design posts and edit short reels from drive photos and videos.",
+      "Write captions in Hindi and English and reply to comments and messages.",
+      "Promote upcoming volunteer drives and fundraising campaigns.",
+      "Track reach and followers and share a short monthly report.",
     ],
-    requirements: ["Strong written English and Hindi.", "Basic Canva skills."],
+    requirements: [
+      "Comfortable with Instagram and reels; Canva or CapCut skills.",
+      "Good written Hindi and English.",
+      "Can give around 30 hours a week.",
+      "Students and freshers welcome. This role is unpaid.",
+    ],
   },
 ];
 
