@@ -6,7 +6,6 @@ import { programs } from "../content/programs";
 import { stories } from "../content/stories";
 import { campaigns } from "../content/campaigns";
 import { projects } from "../content/projects";
-import { events } from "../content/misc";
 import { posts } from "../content/blog";
 
 export const staticPaths = [
@@ -51,7 +50,6 @@ export function getPrerenderPaths(): string[] {
     ...stories.map((s) => `/stories/${s.slug}`),
     ...campaigns.map((c) => `/campaigns/${c.slug}`),
     ...projects.map((p) => `/projects/${p.slug}`),
-    ...events.map((e) => `/events/${e.slug}`),
     ...posts.map((p) => `/blog/${p.slug}`),
   ];
 }
