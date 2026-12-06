@@ -28,6 +28,8 @@ export const site = {
     landlineHref: "tel:+911262315710",
     /** WhatsApp number in international format, digits only. All forms send here. */
     whatsapp: "917404112023",
+    /** Invite link to the "Sahas Volunteers" WhatsApp Community. Empty until the team shares it. */
+    whatsappCommunityUrl: "",
     address: {
       street: "IMT",
       city: "Rohtak",
@@ -141,7 +143,7 @@ export const mainNav: NavGroup[] = [
     href: "/blog",
     children: [
       { label: "Blog & News", href: "/blog", description: "Insights and updates" },
-      { label: "Events", href: "/events", description: "Upcoming and past events" },
+      { label: "Volunteer drives", href: "/events", description: "Join a weekend drive" },
       { label: "Media & Press", href: "/media", description: "Press coverage and brand kit" },
     ],
   },
