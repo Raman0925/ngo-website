@@ -1,11 +1,10 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Img } from "~/components/shared/img";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "~/components/ui/dialog";
-import { getImage } from "~/content/images";
-import type { GalleryItem } from "~/types";
+import { GalleryImage } from "./gallery-image";
+import type { GalleryEntry } from "./uploaded-photos";
 
 interface LightboxProps {
-  items: GalleryItem[];
+  items: GalleryEntry[];
   index: number | null;
   onIndexChange: (index: number | null) => void;
 }
@@ -35,13 +34,18 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
             Image {index + 1} of {count}. Use the left and right arrow keys to browse.
           </DialogDescription>
           <figure>
-            <div className="max-h-[78vh] bg-ink">
-              <Img id={item.image} ratio="3/2" sizes="94vw" className="max-h-[78vh] object-contain" alt={getImage(item.image).alt} />
+            <div className="bg-ink max-h-[78vh]">
+              <GalleryImage
+                item={item}
+                ratio="3/2"
+                sizes="94vw"
+                className="max-h-[78vh] object-contain"
+              />
             </div>
             <figcaption className="flex items-center justify-between gap-4 bg-white px-5 py-4">
               <span>
                 <span className="font-semibold">{item.caption}</span>
-                <span className="ml-2 text-sm text-ink-soft">
+                <span className="text-ink-soft ml-2 text-sm">
                   {index + 1} / {count}
                 </span>
               </span>
@@ -50,7 +54,7 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
                   type="button"
                   onClick={() => go(-1)}
                   aria-label="Previous image"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line hover:bg-brand hover:text-white"
+                  className="border-line hover:bg-brand inline-flex size-10 items-center justify-center rounded-full border hover:text-white"
                 >
                   <ChevronLeft aria-hidden className="size-5" />
                 </button>
@@ -58,7 +62,7 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Next image"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line hover:bg-brand hover:text-white"
+                  className="border-line hover:bg-brand inline-flex size-10 items-center justify-center rounded-full border hover:text-white"
                 >
                   <ChevronRight aria-hidden className="size-5" />
                 </button>
