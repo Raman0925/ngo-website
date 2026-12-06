@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { site } from "~/content/site";
 import { registerForDrive } from "~/features/drives/api";
 import { PastDrives, UpcomingDrives } from "~/features/drives/drive-lists";
 import type { DrivesState } from "~/features/drives/use-drives";
@@ -46,7 +47,7 @@ describe("UpcomingDrives states", () => {
     expect(screen.getByText("Drive schedule coming soon")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /join the sahas whatsapp community/i }),
-    ).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa\.me\//));
+    ).toHaveAttribute("href", site.contact.whatsappCommunityUrl);
   });
 
   it("offers to try again after an error", async () => {
