@@ -165,6 +165,7 @@ export const footerLinks: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Donate", href: "/donate" },
       { label: "Volunteer", href: "/volunteer" },
+      { label: "My drives", href: "/account" },
       { label: "Partner / CSR", href: "/partner" },
       { label: "Fundraise", href: "/fundraise" },
       { label: "FAQ", href: "/faq" },
