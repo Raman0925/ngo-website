@@ -50,8 +50,13 @@ export function useRegisterForDrive() {
             }
           : drives,
       );
+      // Count already updated above: mark the list stale without refetching it right away.
+      void queryClient.invalidateQueries({
+        queryKey: publicDrivesQuery.queryKey,
+        refetchType: "none",
+      });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.drives.allSpotsTaken() });
       void queryClient.invalidateQueries({ queryKey: queryKeys.registrations.all });
-      void queryClient.invalidateQueries({ queryKey: queryKeys.drives.all });
     },
   });
 }

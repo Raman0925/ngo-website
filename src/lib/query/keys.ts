@@ -4,7 +4,8 @@ export const queryKeys = {
     all: ["drives"] as const,
     public: () => [...queryKeys.drives.all, "public"] as const,
     admin: () => [...queryKeys.drives.all, "admin"] as const,
-    spotsTaken: (driveIds: string[]) => [...queryKeys.drives.all, "spots-taken", driveIds] as const,
+    allSpotsTaken: () => [...queryKeys.drives.all, "spots-taken"] as const,
+    spotsTaken: (driveIds: string[]) => [...queryKeys.drives.allSpotsTaken(), driveIds] as const,
   },
   registrations: {
     all: ["registrations"] as const,

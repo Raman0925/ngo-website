@@ -38,22 +38,15 @@ export function useDeleteDrive() {
   });
 }
 
-/** Tick or untick "attended". The tick shows straight away and is undone if saving fails. */
+/** Save "attended" for one registration, then update the cached list. */
 export function useSetAttended(driveId: string) {
   const queryClient = useQueryClient();
-  const { queryKey } = registrationsQuery(driveId);
-  const setLocally = (id: string, attended: Registration["attended"]) =>
-    queryClient.setQueryData(queryKey, (rows) =>
-      rows?.map((r) => (r.id === id ? { ...r, attended } : r)),
-    );
-
   return useMutation({
     mutationFn: ({ registration, attended }: { registration: Registration; attended: boolean }) =>
       setAttended(registration.id, attended),
-    onMutate: async ({ registration, attended }) => {
-      await queryClient.cancelQueries({ queryKey });
-      setLocally(registration.id, attended);
-    },
-    onError: (_, { registration }) => setLocally(registration.id, registration.attended),
+    onSuccess: (_, { registration, attended }) =>
+      queryClient.setQueryData(registrationsQuery(driveId).queryKey, (rows) =>
+        rows?.map((r) => (r.id === registration.id ? { ...r, attended } : r)),
+      ),
   });
 }

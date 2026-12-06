@@ -29,17 +29,18 @@ const messageOf = (error: unknown, fallback: string) =>
 export function RegistrationsPanel({ drive, onBack }: RegistrationsPanelProps) {
   const query = useQuery(registrationsQuery(drive.id));
   const attendance = useSetAttended(drive.id);
-  const registrations = query.data ?? null;
   const loadError = query.isError ? messageOf(query.error, "Could not load registrations.") : "";
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
-  /** Registrations whose attendance is being saved; their checkbox waits until it's done. */
-  const [savingIds, setSavingIds] = useState<string[]>([]);
+  // Ticks still saving, shown straight away; a failed save just drops its entry.
+  const [saving, setSaving] = useState<Record<string, boolean>>({});
+  const registrations =
+    query.data?.map((r) => (r.id in saving ? { ...r, attended: saving[r.id]! } : r)) ?? null;
 
   const totals = registrationTotals(registrations ?? []);
 
   const toggleAttended = async (registration: Registration, attended: boolean) => {
-    setSavingIds((ids) => [...ids, registration.id]);
+    setSaving((s) => ({ ...s, [registration.id]: attended }));
     setMessage("");
     try {
       await attendance.mutateAsync({ registration, attended });
@@ -47,7 +48,9 @@ export function RegistrationsPanel({ drive, onBack }: RegistrationsPanelProps) {
     } catch (error) {
       setMessage(messageOf(error, "Could not update attendance."));
     } finally {
-      setSavingIds((ids) => ids.filter((id) => id !== registration.id));
+      setSaving((s) =>
+        Object.fromEntries(Object.entries(s).filter(([id]) => id !== registration.id)),
+      );
     }
   };
 
@@ -116,7 +119,7 @@ export function RegistrationsPanel({ drive, onBack }: RegistrationsPanelProps) {
                 <RegistrationCard
                   key={r.id}
                   registration={r}
-                  saving={savingIds.includes(r.id)}
+                  saving={r.id in saving}
                   onToggle={toggleAttended}
                 />
               ))}
