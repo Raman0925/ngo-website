@@ -1,11 +1,9 @@
 import type { User } from "@supabase/supabase-js";
+import { nameFromMetadata } from "~/features/drives/helpers";
 
 /** Name from the Google profile, else the part of the email before "@". */
 export function displayName(user: Pick<User, "email" | "user_metadata">): string {
-  const metadata: Record<string, unknown> = user.user_metadata ?? {};
-  const name = metadata.full_name ?? metadata.name;
-  if (typeof name === "string" && name.trim()) return name.trim();
-  return user.email?.split("@")[0] ?? "";
+  return nameFromMetadata(user.user_metadata) || user.email?.split("@")[0] || "";
 }
 
 /** Google profile photo URL, or null if there isn't a safe (https) one. */
