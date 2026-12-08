@@ -144,7 +144,7 @@ Groups pool resources to start businesses — tailoring units, food processing, 
 
 ## The Sakhi program
 
-Sahas has helped form over 300 SHGs. We train members in tailoring, food processing and digital finance, and connect their products to fairs like our annual Sakhi Mela. Kamla Devi's story shows what is possible.`,
+Sahas has helped form over 300 SHGs. We train members in tailoring, food processing and digital finance, and connect their products to fairs like our annual Sakhi Mela.`,
   },
   {
     slug: "reviving-village-ponds-groundwater-haryana",
@@ -177,7 +177,7 @@ At schools, simple rooftop systems guide rain into a recharge pit filled with la
 
 ## Results we have seen
 
-After revival, the pond in Sarsana village held water through the summer for the first time in years, and farmers reported borewell levels rising. Read the full story on our Stories page.
+After revival, the pond in Sarsana village held water through the summer for the first time in years, and farmers reported borewell levels rising.
 
 ## How you can help
 

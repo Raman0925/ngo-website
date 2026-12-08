@@ -66,7 +66,7 @@ export interface Story {
   image: string;
   date: string;
   body: string[];
-  quote: string;
+  quote?: string;
 }
 
 export interface Campaign {

@@ -2,11 +2,11 @@ import {
   Award,
   Compass,
   Eye,
-  HeartHandshake,
-  Scale,
+  Handshake,
+  MapPin,
+  Newspaper,
+  Repeat,
   ShieldCheck,
-  Sprout,
-  Target,
   Users,
 } from "lucide-react";
 import { Link } from "react-router";
@@ -16,6 +16,8 @@ import { CtaBand, Timeline } from "~/components/sections/blocks";
 import { Img } from "~/components/shared/img";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
+import { headlineStats } from "~/content/misc";
+import { pressClippings, pressOutlets } from "~/content/press";
 import { site } from "~/content/site";
 import { ROUTES } from "~/lib/routes";
 import { breadcrumbLd, seo } from "~/lib/seo";
@@ -27,11 +29,11 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "About Us – Our Story, Mission & Vision",
+    title: "About Us – Our Story & Mission",
     description:
-      "Sahas Welfare Society is a volunteer-led NGO started in 2019. Read our story, mission and values — plantation drives, free health camps, road safety and clean-ups.",
+      "Sahas Welfare Society is a volunteer-led NGO started in 2019. Read our story, mission and values: plantation drives, free health camps and clean-ups.",
     path: "/about",
-    image: "handsCircle",
+    image: "fieldTeam",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
@@ -65,59 +67,61 @@ const timeline = [
   {
     year: "Today",
     title: "In the news",
-    text: "Our work has been reported 11 times by Dainik Bhaskar, Punjab Kesari, Amar Ujala and Haribhoomi.",
+    text: `Our work has been reported ${pressClippings.length} times by ${pressOutlets.slice(0, -1).join(", ")} and ${pressOutlets[pressOutlets.length - 1]}.`,
   },
 ];
 
+const drives = headlineStats.find((s) => s.label === "community drives");
+
 const values = [
   {
-    Icon: HeartHandshake,
-    title: "Dignity first",
-    text: "We work with communities, not for them. Every person we serve is a partner.",
+    Icon: Repeat,
+    title: "We come back",
+    text: "We return to the saplings we plant and the spots we clean, to weed, water and protect them.",
   },
   {
-    Icon: Scale,
-    title: "Radical transparency",
-    text: "We publish our audited accounts, reports and policies for anyone to read.",
+    Icon: MapPin,
+    title: "We go where people are",
+    text: "Health camps at the labour chowk and in villages, so people don't have to lose a day's wages to see a doctor.",
   },
   {
-    Icon: Target,
-    title: "Outcomes over activities",
-    text: "We measure what changes in people's lives, not just what we do.",
+    Icon: Users,
+    title: "Anyone can help",
+    text: "Students, families and doctors join our drives. No experience needed.",
+  },
+  {
+    Icon: Handshake,
+    title: "Together with the community",
+    text: "We plant with schools and sports clubs, and raise road problems with the authorities.",
+  },
+  {
+    Icon: Newspaper,
+    title: "Work you can see",
+    text: "We share our drives on Instagram, and local newspapers have reported our work again and again.",
   },
   {
     Icon: ShieldCheck,
     title: "Safety always",
-    text: "Children and vulnerable adults are protected by a strict safeguarding policy.",
-  },
-  {
-    Icon: Users,
-    title: "Local leadership",
-    text: "Most of our field staff come from the villages they serve.",
-  },
-  {
-    Icon: Sprout,
-    title: "Long-term commitment",
-    text: "We stay in a village for years, not weeks, until change sustains itself.",
+    text: "Children join our drives only with adults, and our safeguarding policy protects them.",
   },
 ];
 
-const theory = [
+const howWeWork = [
   {
-    step: "Inputs",
-    text: "Trained local facilitators, health workers, learning kits, nutrition supplies and donor funds.",
+    step: "Spot a need",
+    text: "A dangerous pothole, saplings nobody is watering, workers who never get a check-up.",
   },
   {
-    step: "Activities",
-    text: "Evening classes, health camps, self-help groups, skills training and tree plantation.",
+    step: "Plan a drive",
+    text: "We line up volunteers, doctors or a partner school, and use donations to buy saplings, medicines and material.",
   },
   {
-    step: "Outcomes",
-    text: "Children read at grade level, anaemia falls, women save and earn, groundwater recovers.",
+    step: "Show up",
+    text: "Volunteers do the work on the ground, usually at weekends, and anyone can join in.",
   },
   {
-    step: "Impact",
-    text: "Families break the cycle of poverty and communities lead their own development.",
+    step: "Come back",
+    text: "We return to look after what we started, and raise bigger problems with the authorities.",
   },
 ];
 
@@ -159,10 +163,14 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               eyebrow="Our journey"
-              title="From a courtyard class to 180 communities"
+              title={
+                drives
+                  ? `From a group of volunteers in ${site.founded} to ${drives.value}+ community drives`
+                  : `Volunteers at work since ${site.founded}`
+              }
             />
             <div className="shadow-lift mt-8 overflow-hidden rounded-3xl">
-              <Img id="childrenGroup" ratio="4/3" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <Img id="kargilPlantation" ratio="4/3" sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
           </div>
           <Timeline items={timeline} />
@@ -187,13 +195,13 @@ export default function AboutPage() {
       <section className="section bg-brand-soft/60">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Theory of change"
-            title="How our work creates lasting change"
-            intro="Our programs are designed to reinforce each other: a healthy, well-fed child learns better; a mother who earns keeps her daughter in school."
+            eyebrow="How we work"
+            title="From a problem we spot to a place we keep looking after"
+            intro="Every drive follows the same simple steps, whether it is a plantation, a health camp, a clean-up or a pothole."
             align="center"
           />
           <ol className="mt-12 grid gap-4 md:grid-cols-4">
-            {theory.map((t, i) => (
+            {howWeWork.map((t, i) => (
               <li key={t.step} className="shadow-soft relative rounded-2xl bg-white p-6">
                 <span className="font-display text-accent/80 text-4xl font-semibold">
                   {String(i + 1).padStart(2, "0")}
@@ -222,8 +230,7 @@ export default function AboutPage() {
           <div className="shadow-soft rounded-3xl bg-white p-8 sm:p-10">
             <h2 className="text-(length:--text-h3) font-semibold">Meet the people behind Sahas</h2>
             <p className="text-ink-soft mt-3">
-              Our founders, leadership team, board of trustees and advisors bring decades of
-              experience in education, public health, finance and law.
+              Meet the founders and team who plan our drives, and see our reports and certificates.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="brand">

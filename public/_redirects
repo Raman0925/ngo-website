@@ -6,3 +6,13 @@
 
 # Template event pages were replaced by the volunteer drives list.
 /events/* /events 301
+
+# Template stories were replaced by stories from real drives.
+/stories/pooja-first-in-her-family-to-finish-school /stories 301
+/stories/pooja-first-in-her-family-to-finish-school/ /stories 301
+/stories/kamla-devi-tailoring-business /stories 301
+/stories/kamla-devi-tailoring-business/ /stories 301
+/stories/a-village-that-saved-its-pond /stories 301
+/stories/a-village-that-saved-its-pond/ /stories 301
+/stories/baby-aarav-healthy-again /stories/morkheri-health-camp-127-villagers 301
+/stories/baby-aarav-healthy-again/ /stories/morkheri-health-camp-127-villagers 301

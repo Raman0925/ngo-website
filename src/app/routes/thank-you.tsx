@@ -20,36 +20,44 @@ export default function ThankYou() {
   const via = params.get("via") === "email" ? "email" : "whatsapp";
   return (
     <section className="container-page section text-center">
-      <CheckCircle2 aria-hidden className="mx-auto size-16 text-success" />
+      <CheckCircle2 aria-hidden className="text-success mx-auto size-16" />
       <h1 className="mt-6 text-(length:--text-h1) font-semibold">Thank you for reaching out!</h1>
-      <p className="mx-auto mt-4 max-w-xl text-(length:--text-lead) text-ink-soft">
+      <p className="text-ink-soft mx-auto mt-4 max-w-xl text-(length:--text-lead)">
         {via === "whatsapp"
           ? "Your message has opened in WhatsApp, already filled in. Just press send there and it will reach our team."
           : "Your message has opened in your email app, already filled in. Just press send there and it will reach our team."}
       </p>
-      <div className="mx-auto mt-8 max-w-xl rounded-2xl border border-line bg-white p-6 text-left shadow-soft">
+      <div className="border-line shadow-soft mx-auto mt-8 max-w-xl rounded-2xl border bg-white p-6 text-left">
         <p className="font-semibold">Didn't see it open?</p>
-        <ul className="mt-3 space-y-3 text-ink-soft">
+        <ul className="text-ink-soft mt-3 space-y-3">
           <li className="flex gap-3">
-            <MessageCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+            <MessageCircle aria-hidden className="text-brand mt-0.5 size-5 shrink-0" />
             <span>
               WhatsApp us directly at{" "}
-              <a className="font-semibold text-brand underline" href={whatsappUrl(`Hello ${site.name}!`)} target="_blank" rel="noopener noreferrer">
+              <a
+                className="text-brand font-semibold underline"
+                href={whatsappUrl(`Hello ${site.name}!`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {site.contact.phone}
               </a>
             </span>
           </li>
           <li className="flex gap-3">
-            <Mail aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+            <Mail aria-hidden className="text-brand mt-0.5 size-5 shrink-0" />
             <span>
               Email{" "}
-              <a className="font-semibold text-brand underline" href={`mailto:${site.contact.email}`}>
+              <a
+                className="text-brand font-semibold underline"
+                href={`mailto:${site.contact.email}`}
+              >
                 {site.contact.email}
               </a>
             </span>
           </li>
         </ul>
-        <p className="mt-4 text-sm text-ink-soft">We usually reply within 2 working days.</p>
+        <p className="text-ink-soft mt-4 text-sm">We usually reply within 2 working days.</p>
       </div>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button asChild variant="secondary">
@@ -58,7 +66,7 @@ export default function ThankYou() {
           </Link>
         </Button>
         <Button asChild>
-          <Link to={ROUTES.stories}>Read stories of change</Link>
+          <Link to={ROUTES.stories}>Read stories from our drives</Link>
         </Button>
       </div>
     </section>

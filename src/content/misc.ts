@@ -42,8 +42,8 @@ export const sdgs: Record<number, string> = {
 /** "How your money helps" — shown on Donate and under the amount buttons. */
 export const impactLadder: { amount: number; label: string }[] = [
   { amount: 500, label: "helps put up bird feeders and water bowls through the summer" },
-  { amount: 1000, label: "helps buy saplings, manure and tree guards for a plantation drive" },
-  { amount: 2000, label: "helps buy gloves, bags and tools for a clean-up drive" },
+  { amount: 1000, label: "helps buy saplings, manure and water for a plantation drive" },
+  { amount: 2000, label: "helps buy clean-up kits for a clean-up drive" },
   { amount: 5000, label: "helps buy material to fill dangerous potholes on a busy road" },
   {
     amount: 10000,

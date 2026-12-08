@@ -22,7 +22,7 @@ export function meta() {
   return seo({
     title: "Donate to an NGO in India — 80G Tax Benefit",
     description:
-      "Donate to Sahas Welfare Society by UPI or bank transfer and save tax under Section 80G. Give once or monthly to fund plantation drives, free health camps, clean-ups, road safety and animal care.",
+      "Donate to Sahas Welfare Society by UPI or bank transfer and save tax under 80G. Fund plantation drives, free health camps, clean-ups and road safety.",
     path: ROUTES.donate,
     image: "donateHands",
     jsonLd: [

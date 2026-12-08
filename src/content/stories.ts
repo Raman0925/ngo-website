@@ -1,75 +1,90 @@
 import type { Story } from "~/types";
 
 /**
- * Beneficiary stories. Names are changed and placeholder photos are used.
- * Only publish real stories with written, informed consent (from a parent/guardian for minors).
+ * Stories from our drives, newest first. Every fact here comes from the newspaper reports in
+ * press.ts and from the Sahas team. Only add a quote that a real person said and agreed to share,
+ * and get written consent before naming anyone (from a parent or guardian for children).
  */
 export const stories: Story[] = [
   {
-    slug: "pooja-first-in-her-family-to-finish-school",
-    title: "Pooja, the first in her family to finish school",
-    name: "Pooja (name changed)",
-    location: "Haryana",
-    excerpt:
-      "At 13, Pooja was about to drop out to look after her siblings. Today she is in Class 12 and wants to become a teacher.",
-    image: "boyWriting",
-    date: "2026-09-18",
-    quote: "Didi at the Kendra never let me give up. Now I want to be that didi for someone else.",
-    body: [
-      "Pooja's mother works on other people's fields from sunrise to sunset. When her youngest brother was born, the family decided that Pooja, then in Class 7, would stay home to look after him.",
-      "Our Shiksha Kendra facilitator, Sunita, noticed she had stopped coming. She visited the family three times, and on the third visit brought along two mothers whose daughters had gone on to college.",
-      "The family agreed to let Pooja attend evening classes at the Kendra while her grandmother looked after the baby. Within a year she had caught up on maths and was topping her class.",
-      "When she moved to secondary school, a Sahas bicycle made the 6 km journey possible. Pooja is now in Class 12, tutors younger children at the same Kendra, and wants to study for a B.Ed.",
-    ],
-  },
-  {
-    slug: "kamla-devi-tailoring-business",
-    title: "Kamla Devi's tailoring unit now employs six women",
-    name: "Kamla Devi",
-    location: "Haryana",
-    excerpt:
-      "A ₹15,000 loan from her self-help group turned Kamla Devi's single sewing machine into a small business.",
-    image: "tailoring",
-    date: "2026-07-02",
-    quote: "For the first time, I decide how the money in my house is spent.",
-    body: [
-      "Kamla Devi joined the Durga Sakhi self-help group in 2021, saving ₹100 a month. She had always stitched clothes for her family but had never thought of it as work.",
-      "After the Sakhi three-month tailoring course, she took a ₹15,000 loan from her SHG to buy a second machine. Her first big order was 200 school uniforms for the village school.",
-      "Today her unit employs six women from her village, and she has repaid her loan in full. She now trains new members of her SHG every Saturday.",
-    ],
-  },
-  {
-    slug: "a-village-that-saved-its-pond",
-    title: "How Sarsana village brought its pond back to life",
-    name: "Sarsana Gram Panchayat",
-    location: "Haryana",
+    slug: "sahas-chowk-green-and-clean",
+    title: "Keeping Sahas Chowk green and clean",
+    name: "Sahas Chowk, IMT",
+    location: "IMT, Rohtak",
     program: "green-drives",
     excerpt:
-      "A silted-up, garbage-filled pond is once again holding rainwater — and the borewells around it are rising.",
-    image: "seedlings",
-    date: "2026-05-21",
-    quote: "Our grandparents drank from this pond. Now our grandchildren will see it full again.",
+      "We look after Sahas Chowk in IMT, and keep coming back to clear the waste and care for the plants there.",
+    image: "maintainedSign",
+    date: "2026-10-26",
     body: [
-      "For a decade the village pond in Sarsana had been a dumping ground. Groundwater in nearby borewells had dropped to over 120 feet.",
-      "Our Harit team worked with the panchayat and 300 volunteers to desilt the pond, build an inlet channel and plant 1,200 native trees around it.",
-      "After one monsoon, the pond held water through the summer for the first time in years, and farmers report borewell levels rising by several feet.",
+      "Planting a sapling takes an afternoon. Keeping it alive through a Haryana summer takes months of coming back. That is why we look after green spots like Sahas Chowk in IMT, marked with 'Maintained by Sahas' boards.",
+      "In September our volunteers went back to saplings we had planted earlier in the IMT area. They cleaned around them, weeded them, added manure and water, and planted flowering plants nearby. Punjab Kesari and Dainik Bhaskar both reported the drive.",
+      "In October we were at Sahas Chowk. Volunteers cleared the waste around the chowk, trimmed and watered the plants, and arranged water and food for the stray animals that live around the junction. Both newspapers covered this drive too.",
+      "We will keep going back, because a green spot only stays green if someone looks after it.",
     ],
   },
   {
-    slug: "baby-aarav-healthy-again",
-    title: "Baby Aarav is healthy again",
-    name: "Aarav (name changed)",
-    location: "Haryana",
+    slug: "morkheri-health-camp-127-villagers",
+    title: "127 free check-ups in Morkheri",
+    name: "Morkheri village",
+    location: "Morkheri, Haryana",
     program: "free-health-camps",
     excerpt:
-      "Identified as severely malnourished at a Swasthya camp, Aarav reached a healthy weight in five months.",
-    image: "toddlerPlay",
-    date: "2026-03-10",
-    quote: "The Sakhi came to our home every week. She treated my son like her own.",
+      "At our free health camp in Morkheri village, 127 people saw a doctor, had their health checked and took home free medicines.",
+    image: "healthCampCrowd",
+    date: "2026-10-12",
     body: [
-      "At 14 months, Aarav weighed just 6.2 kg. His mother, Rekha, brought him to a Swasthya health camp because he had a fever that would not go away.",
-      "Our doctor found he was severely underweight and referred him to the district Nutrition Rehabilitation Centre. After discharge, our Swasthya Sakhi visited every week with a take-home nutrition kit and helped Rekha plan meals with local foods.",
-      "Five months later, Aarav was at a healthy weight. Rekha now speaks at village meetings about child nutrition.",
+      "For many families in villages around IMT, seeing a doctor means a trip to the city and often a lost day's wages. So small problems like high blood pressure or high blood sugar go unchecked until they become serious.",
+      "In October we took a free health camp to Morkheri village. Doctors examined 127 villagers, gave consultations and health advice, and handed out medicines free of cost to those who needed them.",
+      "Amar Ujala, Punjab Kesari and Haribhoomi all reported the camp. It was one of more than 25 free health camps Sahas has run so far.",
+    ],
+  },
+  {
+    slug: "imt-road-potholes-filled",
+    title: "Filling potholes on the IMT road",
+    name: "IMT road",
+    location: "IMT, Rohtak",
+    program: "safer-roads",
+    excerpt:
+      "Dangerous potholes on the main IMT road near the stadium put two-wheelers at risk. Our volunteers filled them.",
+    image: "potholeTeam",
+    date: "2026-10-05",
+    body: [
+      "The main IMT road near the stadium is a busy road, and its potholes were hard to see at night. For people on two-wheelers, one bad pothole can mean a serious fall.",
+      "Rather than wait, our volunteers got the material and filled the dangerous potholes themselves, so commuters could travel more safely. Punjab Kesari reported the drive.",
+      "Filling a pothole is a quick fix. We also raise road problems with the authorities, so that they are repaired for good.",
+    ],
+  },
+  {
+    slug: "labour-chowk-health-camp",
+    title: "Free health camp at the labour chowk",
+    name: "Labour chowk, Suncity Road",
+    location: "Suncity Road, Rohtak",
+    program: "free-health-camps",
+    excerpt:
+      "Daily-wage workers rarely take a day off to see a doctor. So we took doctors to the labour chowk, and about 170 workers got free check-ups.",
+    image: "healthCampDoctors",
+    date: "2026-09-07",
+    body: [
+      "Every morning, daily-wage workers gather at the labour chowk on Suncity Road hoping to be hired for the day. For them, a visit to a doctor can mean losing a day's wages, so many put it off.",
+      "In September we brought doctors to the chowk. They checked the blood pressure, blood sugar and weight of about 170 workers, and gave free medicines to those who needed them.",
+      "Dainik Bhaskar reported the camp. Since then we have kept taking health camps to the places where people already are.",
+    ],
+  },
+  {
+    slug: "kharak-jatan-school-101-saplings",
+    title: "101 saplings at Kharak Jatan school",
+    name: "Government school, Kharak Jatan",
+    location: "Kharak Jatan, Haryana",
+    program: "green-drives",
+    excerpt:
+      "Students, teachers and our volunteers cleaned the school campus together and planted 101 saplings, which the school has promised to look after.",
+    image: "childrenPlanting",
+    date: "2026-07-19",
+    body: [
+      "In July we joined students and staff at the government school in Kharak Jatan village for a cleanliness and plantation drive.",
+      "Together we cleaned the campus and planted 101 saplings in a single day. The school has pledged to look after them, so the children who planted them will see them grow.",
+      "Punjab Kesari reported the drive. Getting children involved is one of the best ways to make sure the trees survive.",
     ],
   },
 ];

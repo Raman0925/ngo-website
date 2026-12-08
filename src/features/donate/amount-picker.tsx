@@ -61,7 +61,7 @@ export function AmountPicker({ frequency, amount, custom, onPreset, onCustom }: 
   const presets = PRESETS[frequency];
   const customNum = Number(custom);
   const customInvalid = custom !== "" && (!Number.isFinite(customNum) || customNum < MIN_AMOUNT);
-  const label = impactFor(amount);
+  const label = frequency === "one-time" ? impactFor(amount) : undefined;
 
   return (
     <div className="space-y-4">

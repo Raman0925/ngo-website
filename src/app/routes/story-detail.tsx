@@ -8,6 +8,7 @@ import { Img } from "~/components/shared/img";
 import { ShareButtons } from "~/components/shared/share-buttons";
 import { Button } from "~/components/ui/button";
 import { getProgram } from "~/content/programs";
+import { site } from "~/content/site";
 import { getStory, stories } from "~/content/stories";
 import { formatDate } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
@@ -36,7 +37,7 @@ export const meta: Route.MetaFunction = ({ params }) => {
         path,
         image: s.image,
         date: s.date,
-        author: "Sahas Welfare Society",
+        author: site.name,
       }),
       breadcrumbLd([
         { name: "Home", path: "/" },
@@ -94,28 +95,33 @@ export default function StoryDetailPage() {
           {s.body.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
-          <blockquote className="bg-brand-soft my-10 rounded-2xl p-8 not-italic">
-            <Quote aria-hidden className="text-accent size-8" />
-            <p className="font-display text-brand-dark mt-3 text-2xl leading-snug">“{s.quote}”</p>
-            <footer className="text-ink-soft mt-3 text-sm font-semibold">— {s.name}</footer>
-          </blockquote>
+          {s.quote && (
+            <blockquote className="bg-brand-soft my-10 rounded-2xl p-8 not-italic">
+              <Quote aria-hidden className="text-accent size-8" />
+              <p className="font-display text-brand-dark mt-3 text-2xl leading-snug">“{s.quote}”</p>
+              <footer className="text-ink-soft mt-3 text-sm font-semibold">— {s.name}</footer>
+            </blockquote>
+          )}
           <p className="text-ink-soft text-sm">
-            Shared with informed consent. Names of minors are changed and photographs are
-            representative.
+            Based on our volunteers' accounts and local newspaper reports. Photos are from Sahas
+            drives.
           </p>
           <div className="border-line mt-8 border-t pt-6">
             <ShareButtons path={path} title={s.title} />
           </div>
         </div>
         <div className="bg-accent-soft mx-auto mt-12 max-w-3xl rounded-3xl p-8 text-center">
-          <h2 className="text-(length:--text-h3) font-semibold">
-            Help write the next story like this
-          </h2>
-          <Button asChild size="lg" className="mt-6">
-            <Link to={program ? `${ROUTES.donate}?program=${program.slug}` : ROUTES.donate}>
-              <Heart aria-hidden className="fill-current" /> Donate now
-            </Link>
-          </Button>
+          <h2 className="text-(length:--text-h3) font-semibold">Help fund the next drive</h2>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button asChild size="lg">
+              <Link to={ROUTES.donate}>
+                <Heart aria-hidden className="fill-current" /> Donate now
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="secondary">
+              <Link to={ROUTES.volunteer}>Join a drive</Link>
+            </Button>
+          </div>
         </div>
       </div>
 

@@ -12,11 +12,11 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Stories of Change – Real Lives from Our Programs",
+    title: "Stories from Our Drives, IMT Rohtak",
     description:
-      "Read real stories of girls who stayed in school, women who started businesses and villages that revived their ponds with Sahas Welfare Society.",
+      "Stories from Sahas drives in and around IMT Rohtak: free health camps, plantation drives, clean-ups and filling potholes on the IMT road.",
     path: "/stories",
-    image: "boyPeeking",
+    image: "fieldPlantingRow",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
@@ -24,11 +24,11 @@ export default function StoriesPage() {
   return (
     <>
       <PageHeader
-        title="Stories of change"
-        eyebrow="Real lives"
-        intro="Behind every number is a person. These are some of their stories."
+        title="Stories from our drives"
+        eyebrow="From the field"
+        intro="What happened when our volunteers showed up: at the labour chowk, in the village, on the IMT road and at a village school."
         crumbs={crumbs}
-        image="boyPeeking"
+        image="fieldPlantingRow"
       />
       <section className="section">
         <div className="container-page">
@@ -40,9 +40,9 @@ export default function StoriesPage() {
             ))}
           </ul>
           <p className="text-ink-soft mt-10 text-sm">
-            Names of children have been changed to protect their privacy. All stories are shared
-            with the informed, written consent of the people featured (and of a parent or guardian
-            for minors), in line with our safeguarding policy.
+            These stories are based on our volunteers' accounts and on local newspaper reports of
+            our drives. We only name people or show children with written consent, in line with our
+            safeguarding policy.
           </p>
         </div>
       </section>

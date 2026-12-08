@@ -132,7 +132,10 @@ export function articleLd(input: {
     image: [resolveOgImage(input.image)],
     datePublished: input.date,
     dateModified: input.date,
-    author: { "@type": "Person", name: input.author },
+    author:
+      input.author === site.name
+        ? { "@type": "Organization", name: site.name, url: site.url }
+        : { "@type": "Person", name: input.author },
     publisher: { "@id": `${site.url}/#organization` },
     mainEntityOfPage: absoluteUrl(input.path),
     inLanguage: "en-IN",

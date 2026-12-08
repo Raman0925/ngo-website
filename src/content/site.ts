@@ -111,9 +111,9 @@ export const mainNav: NavGroup[] = [
       {
         label: "All Programs",
         href: "/programs",
-        description: "Education, health, women, environment",
+        description: "Plantations, health camps, clean-ups, road safety",
       },
-      { label: "Stories of Change", href: "/stories", description: "Real lives, real change" },
+      { label: "Stories", href: "/stories", description: "What happened at our drives" },
       { label: "Campaigns", href: "/campaigns", description: "Urgent appeals you can back today" },
       // Project pages, from projects.ts (staging-only projects aren't on the live site).
       ...projects.flatMap((p) =>
