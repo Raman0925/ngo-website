@@ -17,13 +17,15 @@ export function FrequencyToggle({ value, onChange }: FrequencyToggleProps) {
   return (
     <fieldset>
       <legend className="sr-only">Donation frequency</legend>
-      <div className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+      <div className="bg-muted grid grid-cols-2 gap-1 rounded-full p-1">
         {options.map((o) => (
           <label
             key={o.value}
             className={cn(
-              "cursor-pointer rounded-full py-2.5 text-center text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent",
-              value === o.value ? "bg-white text-brand shadow-soft" : "text-ink-soft hover:text-ink",
+              "has-[:focus-visible]:ring-accent cursor-pointer rounded-full py-2.5 text-center text-sm font-semibold transition-colors has-[:focus-visible]:ring-2",
+              value === o.value
+                ? "text-brand shadow-soft bg-white"
+                : "text-ink-soft hover:text-ink",
             )}
           >
             <input
@@ -72,8 +74,10 @@ export function AmountPicker({ frequency, amount, custom, onPreset, onCustom }: 
               <label
                 key={p}
                 className={cn(
-                  "cursor-pointer rounded-xl border-2 py-3 text-center font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent",
-                  selected ? "border-accent bg-accent-soft text-accent-dark" : "border-line bg-white hover:border-brand",
+                  "has-[:focus-visible]:ring-accent cursor-pointer rounded-xl border-2 py-3 text-center font-semibold transition-colors has-[:focus-visible]:ring-2",
+                  selected
+                    ? "border-accent bg-accent-soft text-accent-dark"
+                    : "border-line hover:border-brand bg-white",
                 )}
               >
                 <input
@@ -95,7 +99,10 @@ export function AmountPicker({ frequency, amount, custom, onPreset, onCustom }: 
           Or enter another amount (₹)
         </label>
         <div className="relative mt-1.5">
-          <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 font-semibold text-ink-soft" aria-hidden>
+          <span
+            className="text-ink-soft pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 font-semibold"
+            aria-hidden
+          >
             ₹
           </span>
           <input
@@ -109,19 +116,22 @@ export function AmountPicker({ frequency, amount, custom, onPreset, onCustom }: 
             placeholder="Other amount"
             aria-invalid={customInvalid}
             aria-describedby={customInvalid ? "custom-amount-error" : undefined}
-            className="w-full rounded-xl border border-line bg-white py-3 pr-4 pl-9 text-base focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none aria-[invalid=true]:border-danger"
+            className="border-line focus:border-brand focus:ring-brand/20 aria-[invalid=true]:border-danger w-full rounded-xl border bg-white py-3 pr-4 pl-9 text-base focus:ring-2 focus:outline-none"
           />
         </div>
         {customInvalid && (
-          <p id="custom-amount-error" role="alert" className="mt-1 text-sm font-medium text-danger">
+          <p id="custom-amount-error" role="alert" className="text-danger mt-1 text-sm font-medium">
             Minimum donation is {formatINR(MIN_AMOUNT)}.
           </p>
         )}
       </div>
-      <p aria-live="polite" className="min-h-12 rounded-xl bg-brand-soft/70 px-4 py-3 text-sm text-brand-dark">
+      <p
+        aria-live="polite"
+        className="bg-brand-soft/70 text-brand-dark min-h-12 rounded-xl px-4 py-3 text-sm"
+      >
         {label
           ? `${formatINR(amount)}${frequency === "monthly" ? " a month" : ""} ${label}.`
-          : `${formatINR(amount)}${frequency === "monthly" ? " a month" : ""} helps us reach more children, women and families.`}
+          : `${formatINR(amount)}${frequency === "monthly" ? " a month" : ""} helps fund our next plantation, health camp or clean-up drive.`}
       </p>
     </div>
   );

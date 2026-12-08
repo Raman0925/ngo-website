@@ -1,4 +1,4 @@
-import { BadgeCheck, FileCheck2, Lock, PieChart, ShieldCheck } from "lucide-react";
+import { BadgeCheck, FileCheck2, Lock, Newspaper, PieChart } from "lucide-react";
 import { Link } from "react-router";
 import { PageHeader } from "~/components/layout/page-header";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
@@ -10,6 +10,7 @@ import {
   AccordionTrigger,
 } from "~/components/ui/accordion";
 import { faqs, fundUtilisation } from "~/content/misc";
+import { pressClippings } from "~/content/press";
 import { site } from "~/content/site";
 import { DonateWidget } from "~/features/donate/donate-widget";
 import { ROUTES } from "~/lib/routes";
@@ -21,7 +22,7 @@ export function meta() {
   return seo({
     title: "Donate to an NGO in India — 80G Tax Benefit",
     description:
-      "Donate to Sahas Welfare Society by UPI or bank transfer and save tax under Section 80G. Give once or monthly to support education, health and women's livelihoods.",
+      "Donate to Sahas Welfare Society by UPI or bank transfer and save tax under Section 80G. Give once or monthly to fund plantation drives, free health camps, clean-ups, road safety and animal care.",
     path: ROUTES.donate,
     image: "donateHands",
     jsonLd: [
@@ -47,9 +48,9 @@ const trust = [
   },
   { Icon: Lock, title: "Pay securely", text: "Directly from your own UPI or banking app" },
   {
-    Icon: ShieldCheck,
-    title: "Safeguarding first",
-    text: "Child protection policy in all our work",
+    Icon: Newspaper,
+    title: "Work you can check",
+    text: `Our drives have been reported in local newspapers ${pressClippings.length} times`,
   },
 ];
 
@@ -59,8 +60,8 @@ export default function Donate() {
     <>
       <PageHeader
         eyebrow="Donate"
-        title="Your gift gives a child a classroom, a mother a check-up, a woman a livelihood"
-        intro="Give once or every month. Every rupee is accounted for — and you save tax under Section 80G."
+        title="Your gift plants trees, runs free health camps and makes our roads safer"
+        intro="Our volunteers give their time. Your donation pays for the saplings, medicines, clean-up kits and pothole material they need. Give once or every month, and save tax under Section 80G."
         image="donateHands"
         crumbs={[
           { name: "Home", path: "/" },

@@ -39,13 +39,16 @@ export const sdgs: Record<number, string> = {
   15: "Life on Land",
 };
 
-/** "How your money helps" — shown on Home and Donate. */
+/** "How your money helps" — shown on Donate and under the amount buttons. */
 export const impactLadder: { amount: number; label: string }[] = [
-  { amount: 500, label: "buys a year's notebooks and stationery for one child" },
-  { amount: 1000, label: "funds a month of evening classes for 4 children" },
-  { amount: 2000, label: "provides anaemia screening and iron supplements for 10 women" },
-  { amount: 5000, label: "trains one woman in tailoring for three months" },
-  { amount: 10000, label: "runs a full-day mobile health camp for a village" },
+  { amount: 500, label: "helps put up bird feeders and water bowls through the summer" },
+  { amount: 1000, label: "helps buy saplings, manure and tree guards for a plantation drive" },
+  { amount: 2000, label: "helps buy gloves, bags and tools for a clean-up drive" },
+  { amount: 5000, label: "helps buy material to fill dangerous potholes on a busy road" },
+  {
+    amount: 10000,
+    label: "helps buy free medicines and blood-sugar test strips for a health camp",
+  },
 ];
 
 export const evaluations: { title: string; org: string; year: string; summary: string }[] = [

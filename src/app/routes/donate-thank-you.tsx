@@ -37,22 +37,24 @@ export default function DonateThankYou() {
   return (
     <section className="container-page section">
       <div className="mx-auto max-w-3xl text-center">
-        <Heart aria-hidden className="mx-auto size-16 fill-accent text-accent" />
-        <h1 className="mt-6 text-(length:--text-h1) font-semibold">Thank you for your generosity</h1>
-        <p className="mt-4 text-(length:--text-lead) text-ink-soft">
-          Your gift helps a child learn, a mother stay healthy and a woman build her own income. On behalf of every
-          family we work with — dhanyavaad.
+        <Heart aria-hidden className="fill-accent text-accent mx-auto size-16" />
+        <h1 className="mt-6 text-(length:--text-h1) font-semibold">
+          Thank you for your generosity
+        </h1>
+        <p className="text-ink-soft mt-4 text-(length:--text-lead)">
+          Your gift helps us plant and care for trees, run free health camps, clean up our city and
+          make our roads safer. On behalf of every volunteer at Sahas — dhanyavaad.
         </p>
       </div>
       <ol className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
         {steps.map(({ Icon, title, text }, i) => (
-          <li key={title} className="rounded-2xl border border-line bg-white p-6 shadow-soft">
-            <span className="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand">
+          <li key={title} className="border-line shadow-soft rounded-2xl border bg-white p-6">
+            <span className="bg-brand-soft text-brand flex size-12 items-center justify-center rounded-full">
               <Icon aria-hidden className="size-6" />
             </span>
-            <p className="mt-4 text-sm font-bold text-accent">Step {i + 1}</p>
+            <p className="text-accent mt-4 text-sm font-bold">Step {i + 1}</p>
             <h2 className="mt-1 font-sans text-lg font-bold">{title}</h2>
-            <p className="mt-2 text-ink-soft">{text}</p>
+            <p className="text-ink-soft mt-2">{text}</p>
           </li>
         ))}
       </ol>
@@ -61,7 +63,7 @@ export default function DonateThankYou() {
         <ShareButtons path={ROUTES.donate} title={`I just donated to ${site.name}. Join me!`} />
         <div className="flex flex-wrap justify-center gap-3">
           <Button asChild variant="secondary">
-            <Link to={ROUTES.stories}>See the change you fund</Link>
+            <Link to={ROUTES.programs}>See the work you fund</Link>
           </Button>
           <Button asChild variant="brand">
             <Link to={ROUTES.fundraise}>Start a fundraiser</Link>
