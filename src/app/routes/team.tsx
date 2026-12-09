@@ -55,7 +55,7 @@ export default function TeamPage() {
                         <p className="text-accent text-sm font-semibold">{m.role}</p>
                       </div>
                     </div>
-                    <p className="text-ink-soft mt-4 flex-1">{m.bio}</p>
+                    {m.bio && <p className="text-ink-soft mt-4 flex-1">{m.bio}</p>}
                     {m.linkedin && (
                       <a
                         href={m.linkedin}

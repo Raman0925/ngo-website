@@ -76,7 +76,7 @@ const schemas = {
       tags: z.array(z.string()).min(1),
     }),
   ),
-  team: z.array(z.object({ name: z.string().min(2), role: z.string(), bio: z.string().min(10) })),
+  team: z.array(z.object({ name: z.string().min(2), role: z.string(), bio: z.string() })),
   faqs: z.array(z.object({ question: z.string().min(5), answer: z.string().min(10) })),
   jobs: z.array(z.object({ slug, title: z.string() })),
   gallery: z.array(z.object({ image: imageKey, caption: z.string().min(2) })),
@@ -131,8 +131,8 @@ describe("content validation", () => {
     expect(fundUtilisation.reduce((sum, f) => sum + f.value, 0)).toBe(100);
   });
 
-  it("blog authors are team members", () => {
-    const names = new Set(team.map((m) => m.name));
+  it("blog authors are team members or the organisation", () => {
+    const names = new Set([...team.map((m) => m.name), site.name]);
     for (const p of posts) expect(names.has(p.author), `${p.slug} author ${p.author}`).toBe(true);
   });
 

@@ -7,7 +7,7 @@ import { CtaBand } from "~/components/sections/blocks";
 import { PostCard } from "~/components/sections/cards";
 import { EmptyState } from "~/components/shared/misc";
 import { Pagination } from "~/components/shared/pagination";
-import { blogCategories } from "~/content/blog";
+import { blogCategories, posts } from "~/content/blog";
 import { allTags, filterPosts, searchPosts } from "~/features/blog/search";
 import { cn } from "~/lib/cn";
 import { breadcrumbLd, seo } from "~/lib/seo";
@@ -20,9 +20,8 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Blog & News — NGO Insights, 80G Tax Tips, CSR and Field Updates",
-    description:
-      "Articles from Sahas Welfare Society on giving and 80G tax benefits, CSR in India, girls' education, women's health, self-help groups, water conservation and volunteering.",
+    title: "Blog & News",
+    description: "Stories, updates and lessons from Sahas Welfare Society's drives in Haryana.",
     path: "/blog",
     image: "library",
     jsonLd: [breadcrumbLd(crumbs)],
@@ -65,124 +64,136 @@ export default function Blog() {
       <PageHeader
         title="Blog & News"
         eyebrow="Insights from the field"
-        intro="Practical guides on giving and tax benefits, plus stories and lessons from our work in education, health, women's livelihoods and the environment."
+        intro="Stories, updates and lessons from our drives."
         crumbs={crumbs}
       />
       <section className="section">
-        <div className="container-page">
-          <div className="flex flex-col gap-6">
-            <form role="search" onSubmit={(e) => e.preventDefault()} className="relative max-w-xl">
-              <label htmlFor="blog-search" className="sr-only">
-                Search articles
-              </label>
-              <Search
-                aria-hidden
-                className="text-ink-soft pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2"
-              />
-              <input
-                id="blog-search"
-                type="search"
-                value={query}
-                onChange={(e) => updateQuery(e.target.value)}
-                placeholder="Search articles, e.g. 80G, CSR, anaemia…"
-                className="border-line focus:ring-brand/30 h-12 w-full rounded-full border bg-white pr-12 pl-12 focus:ring-2 focus:outline-none"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => updateQuery("")}
-                  aria-label="Clear search"
-                  className="hover:bg-muted absolute top-1/2 right-3 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full"
-                >
-                  <X aria-hidden className="size-4" />
-                </button>
-              )}
-            </form>
-
-            <div>
-              <p className="text-ink-soft mb-2 text-sm font-semibold" id="cat-label">
-                Category
-              </p>
-              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="cat-label">
-                <button
-                  type="button"
-                  className={chip(category === "")}
-                  aria-pressed={category === ""}
-                  onClick={() => {
-                    setCategory("");
-                    setPage(1);
-                  }}
-                >
-                  All
-                </button>
-                {blogCategories.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    className={chip(category === c)}
-                    aria-pressed={category === c}
-                    onClick={() => {
-                      setCategory(category === c ? "" : c);
-                      setPage(1);
-                    }}
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-ink-soft mb-2 text-sm font-semibold" id="tag-label">
-                Tags
-              </p>
-              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="tag-label">
-                {allTags.map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    className={cn(chip(tag === t), "px-3 py-1 text-xs")}
-                    aria-pressed={tag === t}
-                    onClick={() => {
-                      setTag(tag === t ? "" : t);
-                      setPage(1);
-                    }}
-                  >
-                    #{t}
-                  </button>
-                ))}
-              </div>
-            </div>
+        {posts.length === 0 ? (
+          <div className="container-page">
+            <EmptyState title="Articles coming soon">
+              We're writing up stories and lessons from our drives. Check back soon.
+            </EmptyState>
           </div>
+        ) : (
+          <div className="container-page">
+            <div className="flex flex-col gap-6">
+              <form
+                role="search"
+                onSubmit={(e) => e.preventDefault()}
+                className="relative max-w-xl"
+              >
+                <label htmlFor="blog-search" className="sr-only">
+                  Search articles
+                </label>
+                <Search
+                  aria-hidden
+                  className="text-ink-soft pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2"
+                />
+                <input
+                  id="blog-search"
+                  type="search"
+                  value={query}
+                  onChange={(e) => updateQuery(e.target.value)}
+                  placeholder="Search articles, e.g. 80G, CSR, anaemia…"
+                  className="border-line focus:ring-brand/30 h-12 w-full rounded-full border bg-white pr-12 pl-12 focus:ring-2 focus:outline-none"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => updateQuery("")}
+                    aria-label="Clear search"
+                    className="hover:bg-muted absolute top-1/2 right-3 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full"
+                  >
+                    <X aria-hidden className="size-4" />
+                  </button>
+                )}
+              </form>
 
-          <p className="text-ink-soft mt-8 text-sm" aria-live="polite">
-            {results.length} {results.length === 1 ? "article" : "articles"}
-            {query && <> matching “{query}”</>}
-          </p>
+              <div>
+                <p className="text-ink-soft mb-2 text-sm font-semibold" id="cat-label">
+                  Category
+                </p>
+                <div className="flex flex-wrap gap-2" role="group" aria-labelledby="cat-label">
+                  <button
+                    type="button"
+                    className={chip(category === "")}
+                    aria-pressed={category === ""}
+                    onClick={() => {
+                      setCategory("");
+                      setPage(1);
+                    }}
+                  >
+                    All
+                  </button>
+                  {blogCategories.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      className={chip(category === c)}
+                      aria-pressed={category === c}
+                      onClick={() => {
+                        setCategory(category === c ? "" : c);
+                        setPage(1);
+                      }}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-          {visible.length > 0 ? (
-            <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {visible.map((p) => (
-                <PostCard key={p.slug} post={p} />
-              ))}
+              <div>
+                <p className="text-ink-soft mb-2 text-sm font-semibold" id="tag-label">
+                  Tags
+                </p>
+                <div className="flex flex-wrap gap-2" role="group" aria-labelledby="tag-label">
+                  {allTags.map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      className={cn(chip(tag === t), "px-3 py-1 text-xs")}
+                      aria-pressed={tag === t}
+                      onClick={() => {
+                        setTag(tag === t ? "" : t);
+                        setPage(1);
+                      }}
+                    >
+                      #{t}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-          ) : (
-            <div className="mt-6">
-              <EmptyState title="No articles found">
-                Try a different search term or clear the filters.
-              </EmptyState>
-            </div>
-          )}
 
-          <Pagination
-            page={current}
-            totalPages={totalPages}
-            onChange={(p) => {
-              setPage(p);
-              document.getElementById("main")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          />
-        </div>
+            <p className="text-ink-soft mt-8 text-sm" aria-live="polite">
+              {results.length} {results.length === 1 ? "article" : "articles"}
+              {query && <> matching “{query}”</>}
+            </p>
+
+            {visible.length > 0 ? (
+              <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                {visible.map((p) => (
+                  <PostCard key={p.slug} post={p} />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-6">
+                <EmptyState title="No articles found">
+                  Try a different search term or clear the filters.
+                </EmptyState>
+              </div>
+            )}
+
+            <Pagination
+              page={current}
+              totalPages={totalPages}
+              onChange={(p) => {
+                setPage(p);
+                document.getElementById("main")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            />
+          </div>
+        )}
       </section>
       <CtaBand />
     </>

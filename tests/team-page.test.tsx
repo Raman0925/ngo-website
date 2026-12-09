@@ -94,7 +94,7 @@ describe("/about/team: the site's own team (fallback)", () => {
     await waitFor(() => expect(mockList).toHaveBeenCalled());
     await act(async () => {});
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
-    expect(screen.getAllByText("RS")[0]).toBeInTheDocument();
+    expect(screen.getAllByText("RH")[0]).toBeInTheDocument();
   });
 });
 

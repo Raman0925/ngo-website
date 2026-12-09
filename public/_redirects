@@ -1,8 +1,6 @@
 # Renamed pages. Static rules match exact paths only, so each trailing-slash variant needs its own line.
 /programs/green-rohtak /programs/green-drives 301
 /programs/green-rohtak/ /programs/green-drives 301
-/blog/volunteer-opportunities-hisar-haryana /blog/volunteer-opportunities-haryana 301
-/blog/volunteer-opportunities-hisar-haryana/ /blog/volunteer-opportunities-haryana 301
 
 # Template event pages were replaced by the volunteer drives list.
 /events/* /events 301
@@ -16,3 +14,23 @@
 /stories/a-village-that-saved-its-pond/ /stories 301
 /stories/baby-aarav-healthy-again /stories/morkheri-health-camp-127-villagers 301
 /stories/baby-aarav-healthy-again/ /stories/morkheri-health-camp-127-villagers 301
+
+# Template blog posts were removed.
+/blog/volunteer-opportunities-hisar-haryana /blog 301
+/blog/volunteer-opportunities-hisar-haryana/ /blog 301
+/blog/80g-tax-benefit-donation-guide /blog 301
+/blog/80g-tax-benefit-donation-guide/ /blog 301
+/blog/how-to-choose-a-trustworthy-ngo-in-india /blog 301
+/blog/how-to-choose-a-trustworthy-ngo-in-india/ /blog 301
+/blog/csr-in-india-section-135-schedule-vii-guide /blog 301
+/blog/csr-in-india-section-135-schedule-vii-guide/ /blog 301
+/blog/why-girls-drop-out-of-school-in-rural-india /blog 301
+/blog/why-girls-drop-out-of-school-in-rural-india/ /blog 301
+/blog/anaemia-in-women-india-causes-prevention /blog 301
+/blog/anaemia-in-women-india-causes-prevention/ /blog 301
+/blog/how-self-help-groups-empower-rural-women /blog 301
+/blog/how-self-help-groups-empower-rural-women/ /blog 301
+/blog/reviving-village-ponds-groundwater-haryana /blog 301
+/blog/reviving-village-ponds-groundwater-haryana/ /blog 301
+/blog/volunteer-opportunities-haryana /blog 301
+/blog/volunteer-opportunities-haryana/ /blog 301
