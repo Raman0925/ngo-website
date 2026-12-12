@@ -12,7 +12,7 @@ export function meta() {
   return seo({
     title: "CSR Partnerships — Partner with Our NGO",
     description:
-      "Partner with Sahas Welfare Society for CSR under Section 135 & Schedule VII. CSR-1 registered, 12A/80G, audited accounts and quarterly impact reports. Education, health, women and environment projects.",
+      "Partner with Sahas Welfare Society for CSR under Section 135 & Schedule VII. CSR-1 registered, 12A/80G, audited accounts and quarterly impact reports. Health camps, plantation, clean-city, road-safety and animal-care projects.",
     path: ROUTES.partner,
     image: "volunteerTeam",
     jsonLd: [
@@ -38,12 +38,12 @@ const models = [
   {
     Icon: Building2,
     title: "CSR project",
-    text: "Fund a full program in a defined geography — e.g. 10 Shiksha Kendras or a health camp series — with a clear budget and outcomes.",
+    text: "Fund a full program in a defined geography — e.g. a series of free health camps or a plantation drive — with a clear budget and outcomes.",
   },
   {
     Icon: Users,
     title: "Employee volunteering",
-    text: "Plantation drives, school makeovers and learning-kit assembly days for your teams.",
+    text: "Plantation, clean-up and bird-feeder drives for your teams.",
   },
   {
     Icon: Gift,
@@ -53,7 +53,7 @@ const models = [
   {
     Icon: Handshake,
     title: "In-kind support",
-    text: "Laptops for digital labs, medicines for health camps, or pro-bono expertise.",
+    text: "Medicines and test strips for health camps, saplings and tools for drives, or pro-bono expertise.",
   },
 ];
 

@@ -10,14 +10,6 @@ export const headlineStats: Stat[] = [
   { value: 2_700, suffix: "+", compact: true, label: "saplings planted" },
 ];
 
-export const yearlyImpact: { year: string; children: number; women: number; patients: number }[] = [
-  { year: "2022", children: 6800, women: 1900, patients: 14200 },
-  { year: "2023", children: 8400, women: 2600, patients: 19500 },
-  { year: "2024", children: 9900, women: 3100, patients: 26800 },
-  { year: "2025", children: 11300, women: 3800, patients: 33100 },
-  { year: "2026", children: 12400, women: 4200, patients: 38000 },
-];
-
 /** Fund utilisation in % for the latest financial year. Must sum to 100. */
 export const fundUtilisation: { label: string; value: number }[] = [
   { label: "Programs", value: 86 },
@@ -48,23 +40,6 @@ export const impactLadder: { amount: number; label: string }[] = [
   {
     amount: 10000,
     label: "helps buy free medicines and blood-sugar test strips for a health camp",
-  },
-];
-
-export const evaluations: { title: string; org: string; year: string; summary: string }[] = [
-  {
-    title: "Learning outcomes study of Shiksha Kendras",
-    org: "Independent evaluator (placeholder)",
-    year: "2025",
-    summary:
-      "Found a 37-point improvement in reading levels among children attending Kendras for 12+ months.",
-  },
-  {
-    title: "Social return on investment of the Sakhi program",
-    org: "Independent evaluator (placeholder)",
-    year: "2024",
-    summary:
-      "Estimated every ₹1 invested generated ₹4.2 in social and economic value for participating households.",
   },
 ];
 

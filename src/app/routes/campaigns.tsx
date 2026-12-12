@@ -1,6 +1,7 @@
 import type { Route } from "./+types/campaigns";
 import { PageHeader } from "~/components/layout/page-header";
 import { CampaignCard } from "~/components/sections/cards";
+import { EmptyState } from "~/components/shared/misc";
 import { campaigns } from "~/content/campaigns";
 import { breadcrumbLd, seo } from "~/lib/seo";
 
@@ -13,7 +14,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Campaigns & Appeals – Donate to an Urgent Cause",
     description:
-      "Back an urgent appeal from Sahas Welfare Society: winter relief kits, bicycles for girls to reach secondary school, and one lakh native trees. 80G tax benefit available.",
+      "Time-bound appeals from Sahas Welfare Society for health camps, plantation and community drives. 80G tax benefit available.",
     path: "/campaigns",
     image: "volunteersPacking",
     jsonLd: [breadcrumbLd(crumbs)],
@@ -30,16 +31,24 @@ export default function CampaignsPage() {
       />
       <section className="section">
         <div className="container-page">
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {campaigns.map((c) => (
-              <li key={c.slug}>
-                <CampaignCard campaign={c} />
-              </li>
-            ))}
-          </ul>
-          <p className="text-ink-soft mt-8 text-sm">
-            Progress figures are updated weekly by our finance team.
-          </p>
+          {campaigns.length === 0 ? (
+            <EmptyState title="No open appeals right now">
+              You can still give to our ongoing work from the donate page.
+            </EmptyState>
+          ) : (
+            <>
+              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {campaigns.map((c) => (
+                  <li key={c.slug}>
+                    <CampaignCard campaign={c} />
+                  </li>
+                ))}
+              </ul>
+              <p className="text-ink-soft mt-8 text-sm">
+                Progress figures are updated weekly by our finance team.
+              </p>
+            </>
+          )}
         </div>
       </section>
     </>

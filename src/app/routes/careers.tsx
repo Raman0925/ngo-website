@@ -17,7 +17,7 @@ export function meta() {
   return seo({
     title: "Careers — NGO Jobs",
     description:
-      "Work with Sahas Welfare Society. Open roles in education, community health and communications, plus internships.",
+      "Work with Sahas Welfare Society. Roles in community drives, health camps and communications, plus internships.",
     path: ROUTES.careers,
     image: "digitalSkills",
     jsonLd: [

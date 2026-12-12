@@ -101,7 +101,7 @@ export const mainNav: NavGroup[] = [
         href: "/transparency",
         description: "Reports, financials, certificates",
       },
-      { label: "Impact", href: "/impact", description: "Numbers, SDGs and evaluations" },
+      { label: "Impact", href: "/impact", description: "Numbers, SDGs and where we work" },
     ],
   },
   {
@@ -114,7 +114,11 @@ export const mainNav: NavGroup[] = [
         description: "Plantations, health camps, clean-ups, road safety",
       },
       { label: "Stories", href: "/stories", description: "What happened at our drives" },
-      { label: "Campaigns", href: "/campaigns", description: "Urgent appeals you can back today" },
+      {
+        label: "Campaigns",
+        href: "/campaigns",
+        description: "Time-bound appeals, when we run them",
+      },
       // Project pages, from projects.ts (staging-only projects aren't on the live site).
       ...projects.flatMap((p) =>
         p.nav

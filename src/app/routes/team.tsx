@@ -20,7 +20,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Our Team – Founders, Leadership & Board of Trustees",
     description:
-      "Meet the founders, leadership team, board of trustees and advisors who guide Sahas Welfare Society's work in education, health and women's empowerment.",
+      "Meet the founders, leadership team, board of trustees and advisors who guide Sahas Welfare Society's health camps, plantation, clean-up, road-safety and animal-care drives.",
     path: "/about/team",
     jsonLd: [breadcrumbLd(crumbs)],
   });

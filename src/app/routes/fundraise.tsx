@@ -12,7 +12,7 @@ export function meta() {
   return seo({
     title: "Fundraise for Sahas — Birthday, Run & Office Fundraisers",
     description:
-      "Start a fundraiser for Sahas Welfare Society. Dedicate your birthday, a run or a workplace event to children's education, health and women's livelihoods.",
+      "Start a fundraiser for Sahas Welfare Society. Dedicate your birthday, a run or a workplace event to free health camps, plantation drives and cleaner, safer streets.",
     path: ROUTES.fundraise,
     image: "heartHands",
     jsonLd: [
@@ -29,7 +29,7 @@ const ideas = [
   {
     Icon: Cake,
     title: "Birthday & celebrations",
-    text: "Ask friends to give to Sahas instead of gifts. A ₹15,000 birthday fundraiser can pay for a month of classes for 60 children.",
+    text: "Ask friends to give to Sahas instead of gifts. A ₹10,000 birthday fundraiser can buy free medicines and test strips for a health camp.",
   },
   {
     Icon: Footprints,
@@ -44,10 +44,22 @@ const ideas = [
 ];
 
 const steps = [
-  { title: "Tell us your idea", text: "Message us on WhatsApp with your idea and target. We'll help you pick a cause." },
-  { title: "Get your fundraising kit", text: "We send you a personal story, photos, a poster and the donation details to share." },
-  { title: "Share and collect", text: "Share on WhatsApp, Instagram and email. Supporters give directly to Sahas by UPI or bank." },
-  { title: "Celebrate your impact", text: "Every donor gets an 80G receipt, and you get an impact report showing what you made possible." },
+  {
+    title: "Tell us your idea",
+    text: "Message us on WhatsApp with your idea and target. We'll help you pick a cause.",
+  },
+  {
+    title: "Get your fundraising kit",
+    text: "We send you a personal story, photos, a poster and the donation details to share.",
+  },
+  {
+    title: "Share and collect",
+    text: "Share on WhatsApp, Instagram and email. Supporters give directly to Sahas by UPI or bank.",
+  },
+  {
+    title: "Celebrate your impact",
+    text: "Every donor gets an 80G receipt, and you get an impact report showing what you made possible.",
+  },
 ];
 
 export default function Fundraise() {
@@ -61,7 +73,7 @@ export default function Fundraise() {
       <PageHeader
         eyebrow="Fundraise"
         title="Turn your moment into someone's milestone"
-        intro="Your birthday, your run, your office event — dedicate it to a child's education or a mother's health."
+        intro="Your birthday, your run, your office event — dedicate it to a health camp, a plantation drive or a safer road."
         image="heartHands"
         crumbs={[
           { name: "Home", path: "/" },
@@ -82,10 +94,10 @@ export default function Fundraise() {
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {ideas.map(({ Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 0.05}>
-                <li className="h-full rounded-2xl border border-line bg-white p-6 shadow-soft">
-                  <Icon aria-hidden className="size-9 text-accent" />
+                <li className="border-line shadow-soft h-full rounded-2xl border bg-white p-6">
+                  <Icon aria-hidden className="text-accent size-9" />
                   <h3 className="mt-4 text-xl font-semibold">{title}</h3>
-                  <p className="mt-2 text-ink-soft">{text}</p>
+                  <p className="text-ink-soft mt-2">{text}</p>
                 </li>
               </Reveal>
             ))}
@@ -99,11 +111,11 @@ export default function Fundraise() {
           <ol className="mt-12 grid gap-6 md:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.title} className="text-center">
-                <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-brand font-display text-2xl font-semibold text-white">
+                <span className="bg-brand font-display mx-auto flex size-14 items-center justify-center rounded-full text-2xl font-semibold text-white">
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-                <p className="mt-2 text-ink-soft">{s.text}</p>
+                <p className="text-ink-soft mt-2">{s.text}</p>
               </li>
             ))}
           </ol>
@@ -118,7 +130,7 @@ export default function Fundraise() {
               <Link to={ROUTES.campaigns}>See current campaigns</Link>
             </Button>
           </div>
-          <p className="mt-6 text-center text-sm text-ink-soft">
+          <p className="text-ink-soft mt-6 text-center text-sm">
             Prefer to call? {site.contact.phone} · {site.contact.hours}
           </p>
         </div>
