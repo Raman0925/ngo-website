@@ -31,13 +31,14 @@ export const site = {
     /** Invite link to the "Sahas Volunteers" WhatsApp Community. */
     whatsappCommunityUrl: "https://chat.whatsapp.com/DJ5fNg5QKxi0TcvqU1E8VS",
     address: {
-      street: "IMT",
+      street: "F-21, Inderprastha Society, Sonipat Road",
       city: "Rohtak",
       state: "Haryana",
       postalCode: "124001",
       country: "India",
     },
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=IMT+Rohtak+Haryana",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Inderprastha+Society+Sonipat+Road+Rohtak+Haryana+124001",
     hours: "Monday – Saturday, 10:00 am – 6:00 pm IST",
   },
   social: {
