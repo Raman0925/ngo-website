@@ -37,12 +37,22 @@ export const meta: Route.MetaFunction = () =>
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
-/** Our founding in 2019, then real milestones from 2026, verified from our Instagram and newspaper coverage. */
+/** 2019–2021 from the team; 2026 milestones verified from our Instagram and newspaper coverage. */
 const timeline = [
   {
     year: "2019",
     title: "The first step",
     text: "A group of young volunteers comes together as SAHAS — Spreading Around Happiness And Smiles.",
+  },
+  {
+    year: "2020",
+    title: "1,000+ saplings",
+    text: "Our first big plantation drives put more than 1,000 saplings in the ground.",
+  },
+  {
+    year: "2021",
+    title: "Health, clean-ups and more trees",
+    text: "Health check-ups for the community, cleanliness drives and more plantation drives.",
   },
   {
     year: "Jul 2026",

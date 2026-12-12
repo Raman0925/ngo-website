@@ -77,7 +77,7 @@ export default function HomePage() {
             NGO · Since {site.founded}
           </p>
           <h1 className="mt-4 max-w-3xl text-(length:--text-display) font-semibold text-white">
-            Spreading happiness and smiles in our community.
+            Spreading happiness and smiles.
           </h1>
           <p className="mt-6 max-w-xl text-(length:--text-lead) text-white/90">
             Young volunteers planting trees, running free health camps, making roads safer and

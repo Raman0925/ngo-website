@@ -42,7 +42,7 @@ export const programs: Program[] = [
     ],
     locations: ["IMT", "Kharak Jatan", "Oxygen Stadium"],
     outcomes: [
-      { value: 2_700, suffix: "+", compact: true, label: "saplings planted" },
+      { value: 12_700, suffix: "+", compact: true, label: "saplings planted" },
       { value: 101, label: "saplings planted at one school in a single drive" },
       ...coverage("Environment"),
     ],

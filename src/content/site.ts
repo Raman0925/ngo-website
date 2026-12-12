@@ -56,8 +56,8 @@ export const site = {
    */
   registration: {
     /** e.g. "Society registered under the Haryana Registration and Regulation of Societies Act, 2012" */
-    type: "",
-    regNo: "",
+    type: "Society registered under the Haryana Registration and Regulation of Societies Act, 2012 (District Registrar, Rohtak, 31 May 2019)",
+    regNo: "HR-014-2019-02710",
     darpan: "",
     pan: "",
     twelveA: "",

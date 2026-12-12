@@ -84,7 +84,7 @@ export const reports: Report[] = [
     kind: "Audited Financials",
   },
   {
-    year: "—",
+    year: "2019",
     title: "Society Registration Certificate",
     file: "/documents/registration-certificate.pdf",
     kind: "Certificate",
