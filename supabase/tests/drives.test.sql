@@ -1,6 +1,3 @@
--- public.drives: who can see and change drives. See fixtures.sql for the data.
-
--- Signed-out visitor -----------------------------------------------------------
 begin;
 set local role anon;
 
@@ -32,7 +29,6 @@ select tests.throws(
   'anon cannot delete drives');
 rollback;
 
--- Signed-in volunteer (not staff) ------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"11111111-0000-0000-0000-000000000001"}';
@@ -53,7 +49,6 @@ select tests.check(
   'volunteer cannot delete drives');
 rollback;
 
--- Coordinator ------------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000001"}';
@@ -112,7 +107,6 @@ select tests.throws(
   'a drive must end after it starts');
 rollback;
 
--- Admin ------------------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000001"}';

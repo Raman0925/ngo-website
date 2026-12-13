@@ -138,7 +138,7 @@ describe("downloadCsv", () => {
     const link = click.mock.contexts[0] as HTMLAnchorElement;
     expect(link.download).toBe("drive.csv");
     expect(link.href).toBe("blob:csv");
-    expect(link.isConnected).toBe(false); // cleaned up afterwards
+    expect(link.isConnected).toBe(false);
     const blob = createObjectURL.mock.calls[0]?.[0];
     expect(blob?.type).toBe("text/csv;charset=utf-8");
   });

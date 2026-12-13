@@ -1,23 +1,10 @@
 import { SHOW_STAGING_CONTENT } from "../lib/env";
 import type { LocalImage, PressClipping } from "~/types";
 
-/**
- * Newspaper coverage of Sahas Welfare Society's work, newest first.
- * Clipping images are optimised WebP files in /public/media/press — see CONTENT_GUIDE.md
- * ("Adding newspaper clippings") for how to add a new one.
- */
-
 const INSTAGRAM = "https://www.instagram.com/sahas_welfare_society";
 const post = (shortcode: string) => `${INSTAGRAM}/p/${shortcode}/`;
 
-/**
- * Build a LocalImage for a clipping. `sizes` = [width, height] of each variant, smallest first.
- * Marked side-effect free so production builds can drop calls for staging-only clippings.
- */
-const clip = /* @__NO_SIDE_EFFECTS__ */ (
-  slug: string,
-  sizes: readonly (readonly [number, number])[],
-): LocalImage => {
+const clip = (slug: string, sizes: readonly (readonly [number, number])[]): LocalImage => {
   const largest = sizes[sizes.length - 1];
   if (!largest) throw new Error(`Clipping "${slug}" needs at least one image size`);
   return {
@@ -28,11 +15,9 @@ const clip = /* @__NO_SIDE_EFFECTS__ */ (
   };
 };
 
-/** Staging only: shown on the staging site, left out of the live site (see src/lib/env.ts). */
 const stagingClippings: PressClipping[] = [
   {
     slug: "haribhoomi-2026-11-30-oxygen-hub-biodiversity",
-    // Goes live together with the Oxygen Hub project (see projects.ts).
     stagingOnly: true,
     outlet: "Haribhoomi",
     date: "2026-11-30",
@@ -218,5 +203,4 @@ export const pressClippings: PressClipping[] = [
   ...liveClippings,
 ].sort((a, b) => b.date.localeCompare(a.date));
 
-/** Unique outlets that have covered us, in order of first appearance. */
 export const pressOutlets = [...new Set(pressClippings.map((c) => c.outlet))];

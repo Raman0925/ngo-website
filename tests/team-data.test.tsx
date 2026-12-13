@@ -42,7 +42,6 @@ describe("listPublishedTeam", () => {
     vi.mocked(getSupabase).mockReturnValue(asSupabase(client));
     await expect(listPublishedTeam()).resolves.toEqual([row]);
     expect(client.from).toHaveBeenCalledWith("team_members");
-    // No order: the page sorts with sortMembers.
     expect(query.calls).toEqual([
       ["select", "*"],
       ["eq", "published", true],

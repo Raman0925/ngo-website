@@ -5,7 +5,6 @@ import { cn } from "~/lib/cn";
 import { updatesSchema, type UpdatesValues } from "./schemas";
 import { channelOf, Honeypot, useSendMessage } from "./send";
 
-/** "Newsletter" signup — sends a subscribe request to our WhatsApp or email. */
 export function UpdatesSignup({ tone = "light" }: { tone?: "light" | "dark" }) {
   const send = useSendMessage();
   const {
@@ -33,8 +32,10 @@ export function UpdatesSignup({ tone = "light" }: { tone?: "light" | "dark" }) {
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? `${id}-error` : undefined}
           className={cn(
-            "h-12 min-w-0 rounded-full px-5 sm:flex-1 text-base focus:ring-2 focus:outline-none",
-            dark ? "bg-white/10 text-white placeholder:text-white/70 focus:ring-gold" : "border border-line bg-white text-ink focus:ring-brand/30",
+            "h-12 min-w-0 rounded-full px-5 text-base focus:ring-2 focus:outline-none sm:flex-1",
+            dark
+              ? "focus:ring-gold bg-white/10 text-white placeholder:text-white/70"
+              : "border-line text-ink focus:ring-brand/30 border bg-white",
           )}
           {...register("name")}
         />
@@ -52,7 +53,9 @@ export function UpdatesSignup({ tone = "light" }: { tone?: "light" | "dark" }) {
             value="email"
             className={cn(
               "inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 font-semibold",
-              dark ? "bg-white text-brand hover:bg-brand-soft" : "bg-brand text-white hover:bg-brand-dark",
+              dark
+                ? "text-brand hover:bg-brand-soft bg-white"
+                : "bg-brand hover:bg-brand-dark text-white",
             )}
           >
             <Mail aria-hidden className="size-4" />
@@ -61,7 +64,11 @@ export function UpdatesSignup({ tone = "light" }: { tone?: "light" | "dark" }) {
         </div>
       </div>
       {errors.name && (
-        <p id={`${id}-error`} role="alert" className={cn("mt-2 text-sm font-medium", dark ? "text-gold" : "text-danger")}>
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className={cn("mt-2 text-sm font-medium", dark ? "text-gold" : "text-danger")}
+        >
           {errors.name.message}
         </p>
       )}

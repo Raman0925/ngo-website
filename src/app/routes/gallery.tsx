@@ -36,13 +36,11 @@ const albums = ["All", ...GALLERY_ALBUMS] as const;
 
 export default function Gallery() {
   const [album, setAlbum] = useState<(typeof albums)[number]>("All");
-  // Photos uploaded from /admin come first; the built-in photos follow.
   const uploaded = useUploadedPhotos();
   const items = useMemo(() => {
     const all: GalleryEntry[] = [...uploaded, ...gallery];
     return album === "All" ? all : all.filter((g) => g.album === album);
   }, [album, uploaded]);
-  // Remember the open photo by key, not position: uploads arriving late shift the positions.
   const [openKey, setOpenKey] = useState<string | null>(null);
   const openIndex = items.findIndex((item) => entryKey(item) === openKey);
   const setOpen = (index: number | null) => {

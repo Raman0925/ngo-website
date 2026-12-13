@@ -18,12 +18,9 @@ export const site = {
     email: "welfaresocietysahas@gmail.com",
     phone: "+91 74041 12023",
     phoneHref: "tel:+917404112023",
-    /** Office landline (from the Sahas banner). */
     landline: "+91 1262 315710",
     landlineHref: "tel:+911262315710",
-    /** WhatsApp number in international format, digits only. All forms send here. */
     whatsapp: "917404112023",
-    /** Invite link to the "Sahas Volunteers" WhatsApp Community. */
     whatsappCommunityUrl: "https://chat.whatsapp.com/DJ5fNg5QKxi0TcvqU1E8VS",
     address: {
       street: "F-21, Inderprastha Society, Sonipat Road",
@@ -40,17 +37,11 @@ export const site = {
     instagram: "https://www.instagram.com/sahas_welfare_society/",
     facebook: "https://www.facebook.com/1251806838008903",
     threads: "https://www.threads.com/@sahas_welfare_society",
-    /** Leave empty until the account exists — empty links are hidden everywhere. */
     linkedin: "",
     x: "",
     youtube: "",
   },
-  /**
-   * Registration details. Fill in the real values — anything left empty is hidden
-   * on the site (footer, Donate, Transparency and Partner pages).
-   */
   registration: {
-    /** e.g. "Society registered under the Haryana Registration and Regulation of Societies Act, 2012" */
     type: "Society registered under the Haryana Registration and Regulation of Societies Act, 2012 (District Registrar, Rohtak, 31 May 2019)",
     regNo: "HR-014-2019-02710",
     certificateImage: "/documents/registration-certificate.webp",
@@ -70,22 +61,9 @@ export const site = {
     ifsc: "SBIN0000000",
     bank: "State Bank of India",
     branch: "Main branch (dummy)",
-    /**
-     * Live UPI ID. If you change it, regenerate the QR code in
-     * src/features/donate/upi-qr.svg so both point to the same account.
-     */
     upiId: "amitkadian29794-1@okhdfcbank",
-    /**
-     * Name registered on the UPI ID (the bank shows "Amit kadian"). UPI apps display the
-     * bank-verified name before payment, so keep this the same person. Used as the payee name
-     * (pn) in UPI payment links.
-     */
     upiPayeeName: "Amit Kadian",
   },
-  /**
-   * Hosted donation page (Razorpay / Stripe / Donorbox). Leave empty until a
-   * provider is activated — the Donate page then uses bank/UPI + WhatsApp.
-   */
   donationUrl: "",
 };
 
@@ -119,7 +97,6 @@ export const mainNav: NavGroup[] = [
         href: "/campaigns",
         description: "Time-bound appeals, when we run them",
       },
-      // Project pages, from projects.ts (staging-only projects aren't on the live site).
       ...projects.flatMap((p) =>
         p.nav
           ? [{ label: p.nav.label, href: `/projects/${p.slug}`, description: p.nav.description }]

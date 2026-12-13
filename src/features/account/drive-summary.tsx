@@ -2,7 +2,6 @@ import { MapPin } from "lucide-react";
 import { formatDriveWhen } from "~/features/drives/shared";
 import type { MyRegistration } from "./api";
 
-/** Title, time and place of a registration's drive. */
 export function DriveSummary({ registration }: { registration: MyRegistration }) {
   const { drive, party_size } = registration;
   if (!drive) return <p className="font-semibold">A drive that is no longer listed</p>;

@@ -12,11 +12,6 @@ function isHttpsUrl(value: string): boolean {
   }
 }
 
-/**
- * The team member form (the photo is handled separately, as a file). Inputs are what the
- * browser gives; the parsed output is ready for the database. Limits mirror the checks on
- * public.team_members.
- */
 export const teamFormSchema = z.object({
   name: z.string().trim().min(2, "At least 2 characters").max(80, "Up to 80 characters"),
   role: z
@@ -45,12 +40,9 @@ export const teamFormSchema = z.object({
   published: z.boolean(),
 });
 
-/** What the form fields hold. */
 export type TeamFormInput = z.input<typeof teamFormSchema>;
-/** What the form produces after validation. */
 export type TeamFormData = z.output<typeof teamFormSchema>;
 
-/** A blank form for a new person. Shown on the website by default, like the database. */
 export function emptyTeamForm(): TeamFormInput {
   return {
     name: "",
@@ -63,7 +55,6 @@ export function emptyTeamForm(): TeamFormInput {
   };
 }
 
-/** An existing person → form fields. */
 export function memberToForm(member: TeamMemberRow): TeamFormInput {
   return {
     name: member.name,
@@ -76,7 +67,6 @@ export function memberToForm(member: TeamMemberRow): TeamFormInput {
   };
 }
 
-/** Validated form data plus the photo's storage path → the row to insert or update. */
 export function formToMember(data: TeamFormData, photoPath: string | null): TeamMemberInsert {
   return {
     name: data.name,

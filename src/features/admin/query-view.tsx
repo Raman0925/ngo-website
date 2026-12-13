@@ -8,7 +8,6 @@ interface QueryViewProps<T> {
   children: (data: T) => ReactNode;
 }
 
-/** Shows a staff list once loaded, "Loading…" before, or the error with "Try again". */
 export function QueryView<T>({ query, loadingText, children }: QueryViewProps<T>) {
   if (query.data !== undefined) return children(query.data);
   if (query.isError && !query.isFetching) {

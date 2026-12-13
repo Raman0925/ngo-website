@@ -10,7 +10,6 @@ import {
 } from "~/features/admin/drive-form-schema";
 import { makeDrive } from "./support/admin-fixtures";
 
-/** Renders the form. With no initial values it's a new drive; with values it's an edit. */
 function renderForm(
   onSave = vi.fn<(data: DriveFormData) => Promise<void>>(async () => {}),
   initialValues?: DriveFormInput,
@@ -127,7 +126,6 @@ describe("DriveForm", () => {
     });
     const { user } = renderForm(onSave, driveToForm(makeDrive()));
     await user.click(save());
-    // Focus moves to the error so screen-reader and keyboard users notice it.
     expect(await screen.findByText("Could not save the drive: network down")).toHaveFocus();
     expect(save()).toBeEnabled();
   });

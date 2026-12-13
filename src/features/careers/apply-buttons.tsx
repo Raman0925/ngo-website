@@ -12,7 +12,6 @@ function applyMessage(title: string) {
   });
 }
 
-/** How to apply: the job's own link when it has one, otherwise WhatsApp or email. */
 export function ApplyButtons({ job }: { job: CareerJob }) {
   if (job.applyUrl) return <ApplyLink title={job.title} url={job.applyUrl} />;
 

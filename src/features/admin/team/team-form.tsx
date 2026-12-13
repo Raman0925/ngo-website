@@ -11,22 +11,15 @@ import { PhotoField, type PhotoChoice } from "./photo-field";
 import { teamFormSchema, type TeamFormData, type TeamFormInput } from "./team-form-schema";
 
 interface TeamFormProps {
-  /** Heading, e.g. "Add a person" or "Edit person". */
   title: string;
   initialValues: TeamFormInput;
-  /** Storage path of the saved photo, or null. */
   currentPhotoPath: string | null;
-  /**
-   * Save the person with this photo path (new, unchanged or null). Throw to show an error;
-   * the form stays open.
-   */
   onSave: (data: TeamFormData, photoPath: string | null) => Promise<void>;
   onCancel: () => void;
 }
 
 type FieldName = Exclude<keyof TeamFormInput, "published">;
 
-/** Add or edit a person on /about/team, with an optional photo. */
 export function TeamForm({
   title,
   initialValues,
@@ -61,13 +54,11 @@ export function TeamForm({
       await onSave(data, photoPath);
     } catch (error) {
       setUploading(false);
-      // The person wasn't saved, so don't leave the new photo unused in storage.
       if (uploaded) void deletePhoto(uploaded);
       setSaveError(error instanceof Error ? error.message : "Could not save this person.");
     }
   });
 
-  /** Shared props for a text-like control. */
   const control = (name: FieldName, describedBy: string | undefined) => ({
     id: `team-${name}`,
     "aria-invalid": Boolean(errors[name]),

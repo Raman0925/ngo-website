@@ -10,7 +10,6 @@ interface JobListProps {
   onDelete: (job: JobRow) => void;
 }
 
-/** Every job, published and draft, with Edit and Delete. */
 export function JobList({ jobs, onNew, onEdit, onDelete }: JobListProps) {
   return (
     <div className="space-y-5">

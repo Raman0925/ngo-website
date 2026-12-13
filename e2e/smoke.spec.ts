@@ -4,7 +4,6 @@ import { fakeSupabase } from "./fake-supabase";
 
 const paths = getPrerenderPaths().filter((p) => p !== "/404");
 
-/** Ignore network failures for third-party resources (e.g. images offline in CI). */
 const isIgnorable = (text: string) => /Failed to load resource|net::ERR_/i.test(text);
 
 test.describe("every route renders", () => {
@@ -15,7 +14,6 @@ test.describe("every route renders", () => {
         if (msg.type() === "error" && !isIgnorable(msg.text())) errors.push(msg.text());
       });
       page.on("pageerror", (err) => errors.push(err.message));
-      // Pages like /events load data from Supabase; answer with empty lists, never the network.
       await fakeSupabase(page);
 
       const res = await page.goto(path);
@@ -35,7 +33,6 @@ test("unknown URL shows the 404 page", async ({ page }) => {
 test("contact form validates, then sends via WhatsApp and lands on /thank-you", async ({
   page,
 }) => {
-  // Capture the WhatsApp URL instead of opening a real popup.
   await page.addInitScript(() => {
     (window as unknown as { __opened: string[] }).__opened = [];
     window.open = ((url?: string | URL) => {
@@ -44,7 +41,6 @@ test("contact form validates, then sends via WhatsApp and lands on /thank-you", 
     }) as typeof window.open;
   });
   await page.goto("/contact");
-  // Dismiss the cookie banner first, as a visitor would (on small screens it overlaps the form).
   await page
     .getByRole("region", { name: "Cookie consent" })
     .getByRole("button", { name: "Accept" })
@@ -73,7 +69,6 @@ test("newspaper clippings open in the full-size reader", async ({ page }) => {
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading")).toBeVisible();
-  // The newest clipping has no Instagram post, so no link; the next one has.
   await expect(dialog.getByRole("link", { name: /view on instagram/i })).toHaveCount(0);
   await page.keyboard.press("ArrowRight");
   await expect(dialog.getByRole("link", { name: /view on instagram/i })).toBeVisible();
@@ -98,10 +93,8 @@ test("home page features the flagship project with its press report", async ({ p
 });
 
 test("donate links pre-select their cause", async ({ page }) => {
-  // Direct visit (prerendered page + query string)
   await page.goto("/donate?campaign=oxygen-hub-biodiversity");
   await expect(page.getByLabel("Direct my gift to")).toHaveValue("oxygen-hub-biodiversity");
-  // In-app navigation from the home page
   await page.goto("/");
   await page.getByRole("link", { name: /support the project/i }).click();
   await expect(page).toHaveURL(/\/donate\?campaign=oxygen-hub-biodiversity$/);
@@ -113,10 +106,8 @@ test("gallery videos: embeddable reels play in place, others link to Instagram",
 }) => {
   await page.goto("/gallery#videos");
   const videos = page.locator("#videos");
-  // Embeddable reels mount a cropped Instagram player inside the card (no popup).
   await expect(videos.locator('iframe[src*="instagram.com/p/"]').first()).toBeAttached();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  // Licensed-music reels open on Instagram in a new tab.
   const external = videos.getByRole("link", { name: /^watch on instagram/i }).first();
   await expect(external).toHaveAttribute("href", /instagram\.com\/reel\//);
   await expect(external).toHaveAttribute("target", "_blank");

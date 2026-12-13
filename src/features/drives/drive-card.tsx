@@ -40,17 +40,14 @@ const closedMessages = {
 
 interface DriveCardProps {
   drive: Drive;
-  /** People already registered. */
   taken: number;
   user: User | null;
   onRegistered?: (driveId: string, people: number) => void;
 }
 
-/** An upcoming drive with its details and a Register button. */
 export function DriveCard({ drive, taken, user, onRegistered }: DriveCardProps) {
   const left = spotsLeft(drive.capacity, taken);
   const state = registrationState(drive, left);
-  // Keep the dialog (and its success view) even if this registration took the last spot.
   const [registeredHere, setRegisteredHere] = useState(false);
   const handleRegistered = (driveId: string, people: number) => {
     setRegisteredHere(true);

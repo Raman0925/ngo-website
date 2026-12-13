@@ -1,11 +1,6 @@
 import type { Drive, Registration } from "~/lib/supabase/database.types";
 import { formatIndiaForCsv, isoToIndia } from "./time";
 
-/**
- * One CSV cell, escaped per RFC 4180: wrap in quotes when it holds a comma, quote or line
- * break, and double any quotes. Text starting with = + - @ (or a tab / carriage return) gets a
- * leading apostrophe so spreadsheet apps don't run it as a formula ("CSV injection").
- */
 export function csvCell(value: string | number | null | undefined): string {
   if (value === null || value === undefined) return "";
   let text = String(value);
@@ -13,7 +8,6 @@ export function csvCell(value: string | number | null | undefined): string {
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
-/** Rows of cells → CSV text with Windows line endings (what Excel expects). */
 export function toCsv(rows: (string | number | null | undefined)[][]): string {
   return rows.map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
@@ -21,7 +15,6 @@ export function toCsv(rows: (string | number | null | undefined)[][]): string {
 const attendedText = (attended: boolean | null) =>
   attended === true ? "Yes" : attended === false ? "No" : "";
 
-/** The registrations for one drive as a CSV sheet (times in India time). */
 export function registrationsCsv(registrations: Registration[]): string {
   return toCsv([
     ["Name", "Phone", "Area", "People", "Registered at (IST)", "Attended"],
@@ -36,7 +29,6 @@ export function registrationsCsv(registrations: Registration[]): string {
   ]);
 }
 
-/** "2026-12-14-tree-plantation-at-sector-10-registrations.csv" */
 export function registrationsFileName(drive: Pick<Drive, "title" | "starts_at">): string {
   const slug = drive.title
     .toLowerCase()
@@ -48,7 +40,6 @@ export function registrationsFileName(drive: Pick<Drive, "title" | "starts_at">)
   return `${[date, slug, "registrations"].filter(Boolean).join("-")}.csv`;
 }
 
-/** Save CSV text as a file. The BOM lets Excel read Hindi names correctly. */
 export function downloadCsv(fileName: string, csv: string): void {
   const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);

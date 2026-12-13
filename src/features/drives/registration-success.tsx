@@ -15,7 +15,6 @@ interface RegistrationSuccessProps {
   signedIn: boolean;
 }
 
-/** Shown after a successful registration. Takes focus so screen readers announce it. */
 export function RegistrationSuccess({ drive, partySize, signedIn }: RegistrationSuccessProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
@@ -26,7 +25,6 @@ export function RegistrationSuccess({ drive, partySize, signedIn }: Registration
       <h3 ref={headingRef} tabIndex={-1} className="mt-4 text-2xl font-semibold focus:outline-none">
         You&apos;re registered!
       </h3>
-      {/* The dialog title and description above already say which drive, when and where. */}
       <p className="text-ink-soft mt-2">
         {partySize === 1 ? "We've saved your spot." : `We've saved ${partySize} spots.`}
       </p>

@@ -5,10 +5,8 @@ import { addDays, indiaToIso, isoToIndia, isValidDate, isValidTime } from "./tim
 
 const activities = Object.keys(ACTIVITY_LABELS) as [DriveActivity, ...DriveActivity[]];
 const statuses = Object.keys(STATUS_LABELS) as [DriveStatus, ...DriveStatus[]];
-/** The database only needs results >= 0; the cap just catches typos. */
 const MAX_RESULT = 1_000_000;
 
-/** Optional text: trimmed, capped at `max` characters, empty → null. */
 const optionalText = (max: number) =>
   z
     .string()
@@ -16,7 +14,6 @@ const optionalText = (max: number) =>
     .max(max, `Keep it under ${max} characters`)
     .transform((v) => v || null);
 
-/** Optional whole number typed into a text/number box: empty → null. */
 const optionalWholeNumber = (min: number, max: number, rangeMessage: string) =>
   z
     .string()
@@ -39,10 +36,6 @@ function isHttpsUrl(value: string): boolean {
   }
 }
 
-/**
- * The drive form. Every input is a string (as the browser gives it); the parsed output has
- * nulls and numbers ready for the database. Limits mirror the checks on public.drives.
- */
 export const driveFormSchema = z
   .object({
     title: z.string().trim().min(3, "At least 3 characters").max(120, "Up to 120 characters"),
@@ -67,12 +60,9 @@ export const driveFormSchema = z
     message: "End time must be after the start time",
   });
 
-/** What the form fields hold (all strings). */
 export type DriveFormInput = z.input<typeof driveFormSchema>;
-/** What the form produces after validation. */
 export type DriveFormData = z.output<typeof driveFormSchema>;
 
-/** A blank form for a new drive. */
 export function emptyDriveForm(): DriveFormInput {
   return {
     title: "",
@@ -97,7 +87,6 @@ export function emptyDriveForm(): DriveFormInput {
 const text = (v: string | null) => v ?? "";
 const num = (v: number | null) => (v === null ? "" : String(v));
 
-/** An existing drive → form fields (India date and times). */
 export function driveToForm(drive: Drive): DriveFormInput {
   const start = isoToIndia(drive.starts_at);
   const end = isoToIndia(drive.ends_at);
@@ -121,7 +110,6 @@ export function driveToForm(drive: Drive): DriveFormInput {
   };
 }
 
-/** Same details one week later, as a draft with no results yet. */
 export function duplicateDriveForm(drive: Drive): DriveFormInput {
   const form = driveToForm(drive);
   return {
@@ -134,7 +122,6 @@ export function duplicateDriveForm(drive: Drive): DriveFormInput {
   };
 }
 
-/** Validated form data → the row to insert or update. */
 export function formToDrive(data: DriveFormData): DriveInsert {
   return {
     title: data.title,

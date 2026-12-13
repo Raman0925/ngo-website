@@ -1,10 +1,5 @@
 import type { Story } from "~/types";
 
-/**
- * Stories from our drives, newest first. Every fact here comes from the newspaper reports in
- * press.ts and from the Sahas team. Only add a quote that a real person said and agreed to share,
- * and get written consent before naming anyone (from a parent or guardian for children).
- */
 export const stories: Story[] = [
   {
     slug: "sahas-chowk-green-and-clean",

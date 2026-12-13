@@ -9,7 +9,6 @@ interface LightboxProps {
   onIndexChange: (index: number | null) => void;
 }
 
-/** Accessible lightbox: focus-trapped dialog, Esc to close, ←/→ or buttons to navigate. */
 export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
   const item = index === null ? undefined : items[index];
   const count = items.length;

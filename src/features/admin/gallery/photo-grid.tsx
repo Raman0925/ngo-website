@@ -5,13 +5,11 @@ import type { GalleryPhoto } from "~/lib/supabase/database.types";
 import { mediaUrl } from "~/lib/supabase/media";
 
 interface PhotoGridProps {
-  /** Newest first. */
   photos: GalleryPhoto[];
   onEdit: (photo: GalleryPhoto) => void;
   onDelete: (photo: GalleryPhoto) => void;
 }
 
-/** Uploaded gallery photos as cards: thumbnail, caption, album, and Edit / Delete. */
 export function PhotoGrid({ photos, onEdit, onDelete }: PhotoGridProps) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -27,11 +25,9 @@ function PhotoCard({
   onEdit,
   onDelete,
 }: { photo: GalleryPhoto } & Omit<PhotoGridProps, "photos">) {
-  // Screen readers hear "Edit <caption>" rather than a row of identical "Edit" buttons.
   const which = <span className="sr-only"> {photo.caption}</span>;
   return (
     <li className="border-line bg-surface shadow-soft overflow-hidden rounded-2xl border">
-      {/* The caption is right below, so the thumbnail itself needs no alt text here. */}
       <img
         src={mediaUrl(photo.photo_path)}
         alt=""

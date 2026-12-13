@@ -12,17 +12,14 @@ import {
 } from "./announcement-form-schema";
 
 interface AnnouncementFormProps {
-  /** Heading, e.g. "New announcement" or "Edit announcement". */
   title: string;
   initialValues: AnnouncementFormInput;
-  /** Save it. Throw to show an error; the form stays open. */
   onSave: (data: AnnouncementFormData) => Promise<void>;
   onCancel: () => void;
 }
 
 type TextField = Exclude<keyof AnnouncementFormInput, "published">;
 
-/** Create or edit an announcement for the home page. */
 export function AnnouncementForm({
   title,
   initialValues,
@@ -48,7 +45,6 @@ export function AnnouncementForm({
     }
   });
 
-  /** Shared props for a text-like control. */
   const control = (name: TextField, describedBy: string | undefined) => ({
     id: `announcement-${name}`,
     "aria-invalid": Boolean(errors[name]),

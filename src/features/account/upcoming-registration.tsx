@@ -11,13 +11,10 @@ interface UpcomingItemProps {
   onError: (message: string) => void;
 }
 
-/** An upcoming registration with a two-step "Cancel" (asks to confirm first). */
 export function UpcomingItem({ registration, onCancelled, onError }: UpcomingItemProps) {
   const [confirming, setConfirming] = useState(false);
   const cancel = useCancelRegistration();
   const itemRef = useRef<HTMLLIElement>(null);
-  // Set by the handlers below; after the next render, focus goes to the item's first button
-  // ("Yes, cancel" when asking, "Cancel" otherwise) so keyboard users don't lose their place.
   const pendingFocus = useRef(false);
 
   useEffect(() => {

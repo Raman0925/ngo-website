@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from "motion/react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cn } from "~/lib/cn";
 
-/** External link that always opens safely in a new tab. */
 export function ExternalLink({
   children,
   className,
@@ -16,7 +15,6 @@ export function ExternalLink({
   );
 }
 
-/** Fade/slide-up on scroll. Disabled when the user prefers reduced motion. */
 export function Reveal({
   children,
   className,
@@ -48,7 +46,6 @@ interface SectionHeadingProps {
   align?: "left" | "center";
   className?: string;
   as?: "h1" | "h2";
-  /** id for the heading, so a section can point at it with aria-labelledby. */
   id?: string;
 }
 
@@ -74,7 +71,6 @@ export function SectionHeading({
   );
 }
 
-/** Initials avatar on a brand-colour background — used until real, consented portraits are added. */
 export function Avatar({ name, className }: { name: string; className?: string }) {
   const initials = name
     .replace(/^(Dr\.|Mr\.|Ms\.|Mrs\.)\s*/i, "")

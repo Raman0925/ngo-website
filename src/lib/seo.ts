@@ -6,7 +6,6 @@ interface SeoInput {
   title: string;
   description: string;
   path: string;
-  /** Image registry key or absolute URL. */
   image?: string;
   type?: "website" | "article";
   noindex?: boolean;
@@ -23,7 +22,6 @@ function resolveOgImage(image?: string): string {
   return url.startsWith("/") ? absoluteUrl(url) : url;
 }
 
-/** Build the full meta array for a route: title, description, canonical, OG, Twitter and JSON-LD. */
 export function seo({
   title,
   description,
@@ -59,8 +57,6 @@ export function seo({
   for (const ld of jsonLd) tags.push({ "script:ld+json": ld });
   return tags;
 }
-
-/* ------------------------------ JSON-LD builders ----------------------------- */
 
 export function organizationLd(): Record<string, unknown> {
   const a = site.contact.address;

@@ -10,7 +10,6 @@ import { ROUTES } from "~/lib/routes";
 import { MyDrives } from "./my-drives";
 import { SignInPanel } from "./sign-in-panel";
 
-/** /account: optional Google sign-in for volunteers, then their drives. */
 export function AccountView() {
   const { status, user, role, signOut } = useAuth();
 

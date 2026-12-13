@@ -1,22 +1,11 @@
 import { requireSupabase } from "~/lib/supabase/client";
 import type { Drive, DriveInsert, Registration } from "~/lib/supabase/database.types";
 
-/**
- * Data access for the staff dashboard. Each function throws an Error with a plain-words
- * message when something goes wrong, so components only need one try/catch.
- * Row-level security on the database is what actually decides who may do what.
- * (People registered per drive come from spotsTaken() in ~/features/drives/api.)
- */
-
 interface DbError {
   message?: string;
   code?: string;
 }
 
-/**
- * Turn a Supabase error into a message staff can act on. The raw error is kept as `cause`
- * for the browser console, but never shown on screen.
- */
 export function friendlyError(action: string, error: DbError): Error {
   const raw = `${error.code ?? ""} ${error.message ?? ""}`.toLowerCase();
   let reason = "Please try again.";
@@ -30,7 +19,6 @@ export function friendlyError(action: string, error: DbError): Error {
   return new Error(`Could not ${action}. ${reason}`, { cause: error });
 }
 
-/** Every drive, any status, newest first. */
 export async function listAllDrives(): Promise<Drive[]> {
   const { data, error } = await requireSupabase()
     .from("drives")
@@ -40,7 +28,6 @@ export async function listAllDrives(): Promise<Drive[]> {
   return data ?? [];
 }
 
-/** Create a drive (no id) or update an existing one. Returns the saved row. */
 export async function saveDrive(values: DriveInsert, id?: string): Promise<Drive> {
   const drives = requireSupabase().from("drives");
   const { data, error } = id
@@ -50,18 +37,15 @@ export async function saveDrive(values: DriveInsert, id?: string): Promise<Drive
   return data;
 }
 
-/** Delete a drive and its registrations (admins only). */
 export async function deleteDrive(id: string): Promise<void> {
   const { error, count } = await requireSupabase()
     .from("drives")
     .delete({ count: "exact" })
     .eq("id", id);
   if (error) throw friendlyError("delete the drive", error);
-  // Row-level security silently skips rows you may not delete.
   if (count === 0) throw new Error("Could not delete the drive. Only admins can delete drives.");
 }
 
-/** Registrations for one drive, in sign-up order. */
 export async function listRegistrations(driveId: string): Promise<Registration[]> {
   const { data, error } = await requireSupabase()
     .from("registrations")
@@ -72,7 +56,6 @@ export async function listRegistrations(driveId: string): Promise<Registration[]
   return data ?? [];
 }
 
-/** Mark whether a registration turned up. Only the `attended` column is writable. */
 export async function setAttended(registrationId: string, attended: boolean): Promise<void> {
   const { error, count } = await requireSupabase()
     .from("registrations")

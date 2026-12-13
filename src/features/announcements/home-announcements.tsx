@@ -7,18 +7,12 @@ import { cn } from "~/lib/cn";
 import { isInternalLink, isSafeLink } from "./api";
 import { liveAnnouncementsQuery } from "./queries";
 
-/** Wider screens fit the cards side by side; how many columns depends on how many there are. */
 const GRID_COLUMNS: Record<number, string> = {
   1: "max-w-3xl",
   2: "md:grid-cols-2",
   3: "md:grid-cols-2 lg:grid-cols-3",
 };
 
-/**
- * Staff announcements near the top of the home page. Loaded in the browser after the page
- * shows (the page is prerendered), so it renders nothing while loading, when there are none,
- * when Supabase isn't set up, or when the request fails: the home page looks fine without it.
- */
 export function HomeAnnouncements() {
   const { data: announcements = [] } = useQuery(liveAnnouncementsQuery);
 
@@ -58,7 +52,6 @@ export function HomeAnnouncements() {
   );
 }
 
-/** Pages on this site open in place; other sites open in a new tab. */
 function AnnouncementButton({ url, label }: { url: string; label: string }) {
   const content = (
     <>
@@ -67,7 +60,6 @@ function AnnouncementButton({ url, label }: { url: string; label: string }) {
     </>
   );
   return (
-    // Labels can be up to 40 characters, so let them wrap on narrow phones.
     <Button
       asChild
       variant="primary"

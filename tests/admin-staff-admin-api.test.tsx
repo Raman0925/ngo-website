@@ -6,7 +6,6 @@ import { asSupabase, fakeClient } from "./support/fake-supabase";
 
 vi.mock("~/lib/supabase/client", () => ({ requireSupabase: vi.fn() }));
 
-/** Point requireSupabase() at a fake client whose rpc() resolves to `result`. */
 function useFakeRpc(result: { data?: unknown; error?: unknown }) {
   const client = fakeClient({ rpcResult: { data: null, error: null, ...result } });
   vi.mocked(requireSupabase).mockReturnValue(asSupabase(client));

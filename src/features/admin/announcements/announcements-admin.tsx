@@ -19,7 +19,6 @@ import { announcementStatus } from "./status";
 type View =
   { kind: "list" } | { kind: "form"; title: string; values: AnnouncementFormInput; id?: string };
 
-/** What to tell staff after a save, depending on whether visitors can see it. */
 function savedMessage(saved: Announcement): string {
   const status = announcementStatus(saved);
   if (status === "live") return `Saved “${saved.title}”. It's on the home page now.`;
@@ -27,10 +26,6 @@ function savedMessage(saved: Announcement): string {
   return `Saved “${saved.title}”. Its end date has passed, so it isn't on the website.`;
 }
 
-/**
- * The Announcements tab (admins and coordinators): short notices for the home page.
- * It ignores the `session` prop the tabs pass: every staff member may do everything here.
- */
 export function AnnouncementsAdmin() {
   const announcements = useQuery(adminAnnouncementsQuery);
   const saveAnnouncement = useSaveAnnouncement();
@@ -39,7 +34,6 @@ export function AnnouncementsAdmin() {
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<Announcement | null>(null);
 
-  // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
   const focusLater = usePendingFocus();
   const show = (next: View, message = "") => {

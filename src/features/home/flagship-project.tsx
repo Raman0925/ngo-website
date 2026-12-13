@@ -20,10 +20,6 @@ const factsFor = (project: Project) => [
   },
 ];
 
-/**
- * Home-page feature for the flagship project: the key facts, how to help, and the newspaper
- * report as proof. The clipping opens in the same reader as the rest of our press coverage.
- */
 export function FlagshipProject({ project }: { project: Project }) {
   const facts = factsFor(project);
   const clippingIndex = pressClippings.findIndex((c) => c.slug === project.clipping);
@@ -53,7 +49,6 @@ export function FlagshipProject({ project }: { project: Project }) {
 
               <dl className="mt-8 grid grid-cols-2 gap-2.5 sm:gap-3">
                 {facts.map((f) => (
-                  /* dt before dd for valid markup; flex-col-reverse shows the number first. */
                   <div
                     key={f.label}
                     className="bg-brand-soft/60 flex flex-col-reverse justify-end gap-1 rounded-2xl p-3.5 sm:p-5"
@@ -83,7 +78,6 @@ export function FlagshipProject({ project }: { project: Project }) {
             </div>
 
             {clipping && (
-              // One real button; its ::after covers the panel so the clipping image is clickable too.
               <div className="group bg-brand-dark relative flex flex-col justify-center gap-5 p-5 sm:p-10">
                 <p className="text-gold flex items-center gap-2 text-sm font-semibold">
                   <Newspaper aria-hidden className="size-4" /> In the news

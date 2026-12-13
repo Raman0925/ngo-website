@@ -13,7 +13,6 @@ vi.mock("~/features/admin/team/api", () => ({
   saveTeamMember: vi.fn(),
   deleteTeamMember: vi.fn(),
 }));
-// Keep the real photo checks (type and size); fake the storage calls.
 vi.mock("~/lib/supabase/media", async (importOriginal) => ({
   ...(await importOriginal<typeof Media>()),
   mediaUrl: (path: string) => `https://cdn.test/media/${path}`,
@@ -57,7 +56,6 @@ const meena = makeMember({
   sort_order: 1,
 });
 
-/** Saving returns the row as the database would. */
 function saveEchoes() {
   vi.mocked(saveTeamMember).mockImplementation(async (values: TeamMemberInsert, id?: string) => ({
     ...sunita,
@@ -77,10 +75,8 @@ function renderTeam() {
 const photoFile = () => new File(["jpeg bytes"], "portrait.jpg", { type: "image/jpeg" });
 const photoInput = () => screen.getByLabelText("Photo") as HTMLInputElement;
 
-/** The list item for a person, found by name. */
 const row = (name: string) => screen.getByRole("heading", { name }).closest("li") as HTMLElement;
 
-/** Fill in the required fields of a new person. */
 async function fillNewPerson(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText(/^Name/), "Kiran Bala");
   await user.type(screen.getByLabelText(/^Role or title/), "Volunteer lead");
@@ -91,7 +87,6 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(listTeamMembers).mockResolvedValue([sunita, ravi, amit, meena]);
   vi.mocked(deletePhoto).mockResolvedValue();
-  // jsdom has no object URLs (used for the photo preview).
   URL.createObjectURL = vi.fn(() => "blob:preview");
   URL.revokeObjectURL = vi.fn();
 });
@@ -348,7 +343,6 @@ describe("TeamAdmin: editing", () => {
     );
     expect(deletePhoto).toHaveBeenCalledWith("team/sunita.jpg");
     expect(deletePhoto).toHaveBeenCalledTimes(1);
-    // The old photo is only deleted once the database points at the new one.
     expect(vi.mocked(saveTeamMember).mock.invocationCallOrder[0]!).toBeLessThan(
       vi.mocked(deletePhoto).mock.invocationCallOrder[0]!,
     );

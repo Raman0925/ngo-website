@@ -1,9 +1,5 @@
 name: CI
 
-# Two sites:
-#   develop → staging    (sahas-welfare-society-staging.ramankumarkannaujiya.workers.dev)
-#   main    → production (sahaswelfaresociety.in)
-# New work goes to develop first; release it by merging develop into main.
 on:
   push:
     branches: [main, develop]
@@ -13,7 +9,6 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# Least privilege for the GITHUB_TOKEN: jobs only need to read the repo.
 permissions:
   contents: read
 
@@ -34,12 +29,10 @@ jobs:
         run: npm run lint
       - name: Unit tests
         run: npm test
-      # Test the full site, including staging-only content.
       - name: Build (prerender all routes + sitemap)
         run: npm run build
         env:
           VITE_SITE_ENV: staging
-          # Fake Supabase project: the e2e tests intercept every call to it.
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_test
       - name: Install Playwright browser
@@ -54,8 +47,6 @@ jobs:
           retention-days: 7
 
   db-tests:
-    # Migrations + RLS tests against a throwaway local Postgres 16 (see supabase/README.md).
-    # Pinned: Ubuntu 24.04 ships Postgres 16; newer images don't have that package.
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -69,7 +60,6 @@ jobs:
         run: bash supabase/tests/run.sh
 
   deploy-staging:
-    # Every push to develop updates the staging site, after every check passes.
     needs: [verify, db-tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
@@ -91,7 +81,6 @@ jobs:
         run: npm run build
         env:
           VITE_SITE_ENV: staging
-          # Public values (RLS protects the data), set in the "staging" GitHub environment.
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - name: Deploy to Cloudflare Workers (staging)
@@ -102,7 +91,6 @@ jobs:
           command: deploy --env staging
 
   deploy:
-    # Every push to main updates the live site, after every check passes.
     needs: [verify, db-tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -125,7 +113,6 @@ jobs:
         env:
           VITE_SITE_ENV: production
           VITE_SITE_URL: https://sahaswelfaresociety.in
-          # Public values (RLS protects the data), set in the "production" GitHub environment.
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       - name: Check the build is safe for the live site

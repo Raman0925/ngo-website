@@ -5,17 +5,13 @@ import { usePendingFocus } from "./use-pending-focus";
 
 interface ConfirmDialogProps {
   open: boolean;
-  /** e.g. "Delete this job?" */
   title: string;
-  /** What will happen, in plain words. */
   description: ReactNode;
-  /** e.g. "Delete job". */
   confirmLabel: string;
   onConfirm: () => Promise<void>;
   onClose: () => void;
 }
 
-/** "Are you sure?" before something that can't be undone. Shows the error if it fails. */
 export function ConfirmDialog({
   open,
   title,

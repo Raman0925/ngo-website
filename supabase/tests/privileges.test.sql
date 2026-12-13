@@ -1,5 +1,3 @@
--- Grants and RLS settings, checked directly. Complements the behaviour tests.
-
 begin;
 
 select tests.check(
@@ -33,7 +31,6 @@ select tests.check(
   'nobody but the owner can call the updated_at trigger function');
 rollback;
 
--- Calling a helper directly as anon fails at the schema.
 begin;
 set local role anon;
 select tests.throws(
@@ -42,7 +39,6 @@ select tests.throws(
   'anon cannot reach the private schema');
 rollback;
 
--- The helpers answer for the signed-in user.
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000001"}';

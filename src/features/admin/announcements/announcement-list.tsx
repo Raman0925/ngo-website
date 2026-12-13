@@ -18,7 +18,6 @@ const STATUS_TONE: Record<AnnouncementStatus, "brand" | "accent" | "neutral"> = 
   ended: "accent",
 };
 
-/** All announcements, newest first, each with its status. */
 export function AnnouncementList({ announcements, onNew, ...actions }: AnnouncementListProps) {
   return (
     <div className="space-y-5">

@@ -6,12 +6,10 @@ import { ClippingReader } from "./clipping-reader";
 
 interface PressWallProps {
   clippings: PressClipping[];
-  /** Show topic filter chips (hide on short teaser lists). */
   filterable?: boolean;
   className?: string;
 }
 
-/** Grid of newspaper clippings with optional topic filter and a full-size reader. */
 export function PressWall({ clippings, filterable = true, className }: PressWallProps) {
   const [topic, setTopic] = useState<WorkTopic | "All">("All");
   const [open, setOpen] = useState<number | null>(null);

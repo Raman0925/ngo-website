@@ -7,7 +7,6 @@ const phone = z
   .regex(/^(\+?91[-\s]?)?[6-9]\d{4}[-\s]?\d{5}$/, "Enter a valid 10-digit Indian mobile number");
 const email = z.string().trim().email("Enter a valid email address");
 const optionalEmail = z.union([z.literal(""), email]);
-/** Honeypot: real users never see or fill this field. */
 const honeypot = z.string().max(0).optional();
 
 export const contactSchema = z.object({

@@ -1,7 +1,3 @@
--- public.staff: read-only through the API.
--- Staff rows: admin, coordinator.
-
--- Signed-out visitor -----------------------------------------------------------
 begin;
 set local role anon;
 
@@ -11,7 +7,6 @@ select tests.throws(
   'anon cannot read staff');
 rollback;
 
--- Signed-in volunteer --------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"11111111-0000-0000-0000-000000000001"}';
@@ -26,7 +21,6 @@ select tests.throws(
   'a non-staff user cannot make themselves admin');
 rollback;
 
--- Coordinator ------------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000001"}';
@@ -40,7 +34,6 @@ select tests.throws(
   'coordinator cannot promote themselves');
 rollback;
 
--- Admin ------------------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000001"}';

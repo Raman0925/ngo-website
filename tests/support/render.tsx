@@ -9,7 +9,6 @@ import type { ReactElement, ReactNode } from "react";
 
 export * from "@testing-library/react";
 
-/** A fresh cache per test: no retries, so failures show straight away. */
 export function createTestQueryClient() {
   return new QueryClient({
     defaultOptions: {
@@ -24,7 +23,6 @@ const withQueryClient = (queryClient: QueryClient) =>
     return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
   };
 
-/** Testing Library's render, inside a QueryClientProvider. */
 export function render(
   ui: ReactElement,
   {
@@ -35,7 +33,6 @@ export function render(
   return { queryClient, ...rtlRender(ui, { wrapper: withQueryClient(queryClient), ...options }) };
 }
 
-/** Testing Library's renderHook, inside a QueryClientProvider. */
 export function renderHook<Result, Props>(
   hook: (props: Props) => Result,
   {

@@ -16,13 +16,11 @@ import { formatDriveWhen, type RegistrationValues } from "./shared";
 
 interface RegisterDialogProps {
   drive: Drive;
-  /** Spots still free, or null when the drive has no limit. */
   spotsLeft: number | null;
   user: User | null;
   onRegistered: (driveId: string, people: number) => void;
 }
 
-/** "Register" button that opens the form in a dialog, then shows the success view. */
 export function RegisterDialog({ drive, spotsLeft, user, onRegistered }: RegisterDialogProps) {
   const [registered, setRegistered] = useState<RegistrationValues | null>(null);
 

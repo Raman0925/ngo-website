@@ -1,7 +1,3 @@
-/**
- * Every URL that gets prerendered to static HTML at build time, and listed in sitemap.xml.
- * Static pages + one entry per content slug. Uses relative imports so it can run in the build config.
- */
 import { programs } from "../content/programs";
 import { stories } from "../content/stories";
 import { campaigns } from "../content/campaigns";
@@ -42,7 +38,6 @@ export const staticPaths = [
   "/404",
 ];
 
-/** Paths that should not appear in the sitemap. */
 export const noindexPaths = ["/donate/thank-you", "/thank-you", "/404"];
 
 export function getPrerenderPaths(): string[] {

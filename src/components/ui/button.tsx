@@ -8,11 +8,14 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-accent text-white shadow-soft hover:-translate-y-0.5 hover:bg-accent-dark hover:shadow-lift",
+        primary:
+          "bg-accent text-white shadow-soft hover:-translate-y-0.5 hover:bg-accent-dark hover:shadow-lift",
         brand: "bg-brand text-white shadow-soft hover:-translate-y-0.5 hover:bg-brand-dark",
-        secondary: "border-2 border-brand bg-transparent text-brand hover:bg-brand hover:text-white",
+        secondary:
+          "border-2 border-brand bg-transparent text-brand hover:bg-brand hover:text-white",
         light: "bg-white text-brand shadow-soft hover:bg-brand-soft",
-        outlineLight: "border-2 border-white/80 bg-transparent text-white hover:bg-white hover:text-brand",
+        outlineLight:
+          "border-2 border-white/80 bg-transparent text-white hover:bg-white hover:text-brand",
         ghost: "text-ink hover:bg-muted",
         whatsapp: "bg-[#0e6e3a] text-white shadow-soft hover:-translate-y-0.5 hover:bg-[#0a5a2f]",
         link: "rounded-none text-brand underline-offset-4 hover:underline",
@@ -30,9 +33,7 @@ export const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  /** Render as the child element (e.g. a Link) while keeping button styles. */
+  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 

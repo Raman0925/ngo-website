@@ -23,7 +23,6 @@ import { ROUTES } from "~/lib/routes";
 import { breadcrumbLd, faqLd, seo } from "~/lib/seo";
 import type { Project } from "~/types";
 
-/** Home › Programs › <program, if any> › <project> */
 function projectCrumbs(p: Project) {
   const program = p.program ? getProgram(p.program) : undefined;
   return [
@@ -36,8 +35,6 @@ function projectCrumbs(p: Project) {
   ];
 }
 
-// Plain MetaFunction (not the generated Route type): this route is left out of builds without
-// projects, so its generated types may not exist.
 export const meta: MetaFunction = ({ params }) => {
   const slug = params.slug ?? "";
   const p = getProject(slug);
@@ -59,7 +56,6 @@ export const meta: MetaFunction = ({ params }) => {
 export default function ProjectDetailPage() {
   const { slug = "" } = useParams();
   const p = getProject(slug);
-  // One clipping reader for the whole page.
   const [clipping, setClipping] = useState<number | null>(null);
   if (!p) return <NotFoundView />;
 

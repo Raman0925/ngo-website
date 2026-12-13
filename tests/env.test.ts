@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-/** Load the content modules fresh, as a build for the given site would see them. */
 async function contentFor(env: "production" | "staging") {
   vi.stubEnv("VITE_SITE_ENV", env);
   vi.resetModules();
@@ -40,7 +39,6 @@ describe("staging-only content", () => {
     if (prod.flagshipProject) expect(hiddenProjects).not.toContain(prod.flagshipProject.slug);
     for (const slug of hiddenProjects)
       expect(prod.navHrefs, `nav links to /projects/${slug}`).not.toContain(`/projects/${slug}`);
-    // Live projects mustn't point at a clipping that only exists on staging.
     for (const p of prod.projects) {
       expect(hiddenClippings).not.toContain(p.clipping);
       for (const u of p.updates) if (u.clipping) expect(hiddenClippings).not.toContain(u.clipping);

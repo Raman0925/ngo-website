@@ -15,11 +15,9 @@ import {
 import { JobList } from "./job-list";
 import { adminJobsQuery, useDeleteJob, useSaveJob } from "./queries";
 
-/** What the tab is showing: the list or the job form. */
 type View =
   { kind: "list" } | { kind: "form"; title: string; values: JobFormInput; jobId?: string };
 
-/** The Jobs tab: openings shown on /careers. Any staff member can add, edit and delete. */
 export function JobsAdmin() {
   const jobs = useQuery(adminJobsQuery);
   const saveJob = useSaveJob();
@@ -28,7 +26,6 @@ export function JobsAdmin() {
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<JobRow | null>(null);
 
-  // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
   const focusLater = usePendingFocus();
   const show = (next: View, message = "") => {

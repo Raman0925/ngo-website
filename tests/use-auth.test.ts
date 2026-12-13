@@ -11,7 +11,6 @@ const mockGetSupabase = vi.mocked(getSupabase);
 type Result = { data: unknown; error: unknown };
 type AuthCallback = (event: string, session: Session | null) => void;
 
-/** A fake client that captures the onAuthStateChange callback so tests can fire events. */
 function fakeAuthClient() {
   let callback: AuthCallback = () => {};
   const unsubscribe = vi.fn();
@@ -27,10 +26,8 @@ function fakeAuthClient() {
     },
   };
   mockGetSupabase.mockReturnValue(client as unknown as Supabase);
-  /** Fire an auth event inside act(). */
   const emit = (event: string, user: User | null) =>
     act(() => callback(event, user ? ({ user } as Session) : null));
-  /** The next role lookup answers with `result`. */
   const nextRole = (result: Result | Promise<Result>) =>
     client.from.mockReturnValueOnce(fakeQuery(result));
   return { client, emit, nextRole, unsubscribe };
@@ -99,7 +96,7 @@ describe("useAuth", () => {
     const { result } = renderHook(() => useAuth());
 
     await emit("INITIAL_SESSION", userA);
-    await waitFor(() => expect(client.from).toHaveBeenCalledTimes(1)); // A's lookup is in flight
+    await waitFor(() => expect(client.from).toHaveBeenCalledTimes(1));
     await emit("SIGNED_IN", userB);
     await waitFor(() => expect(result.current.user).toBe(userB));
 

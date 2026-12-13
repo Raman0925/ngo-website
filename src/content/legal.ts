@@ -1,8 +1,4 @@
 import { site } from "./site";
-/**
- * Legal & compliance pages. Body uses markdown-lite ("## " headings, "- " bullets, **bold**).
- * These are templates — have them reviewed by a lawyer before launch.
- */
 export interface LegalPage {
   slug: string;
   title: string;

@@ -1,6 +1,5 @@
 import type { Page } from "@playwright/test";
 
-/** The e2e build points at https://example.supabase.co; these tests answer its REST calls. */
 const cors = {
   "access-control-allow-origin": "*",
   "access-control-allow-headers": "*",
@@ -11,7 +10,6 @@ export interface FakeBackend {
   upcoming?: unknown[];
   past?: unknown[];
   taken?: { drive_id: string; taken: number }[];
-  /** Response to register_for_drive. Defaults to a new registration id. */
   register?: { status: number; json: unknown };
 }
 
@@ -20,10 +18,6 @@ export interface RestCall {
   body: unknown;
 }
 
-/**
- * Intercept Supabase REST requests with canned data, so tests never reach a real project.
- * Returns the list of calls made, to check what the page sent.
- */
 export async function fakeSupabase(page: Page, backend: FakeBackend = {}): Promise<RestCall[]> {
   const calls: RestCall[] = [];
   await page.route("**/rest/v1/**", async (route) => {

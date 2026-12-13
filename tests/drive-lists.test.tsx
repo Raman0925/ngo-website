@@ -164,7 +164,6 @@ describe("registering from a card", () => {
 });
 
 describe("taking the last spot", () => {
-  /** Like the events page: registering updates the spot count. */
   function PageWithOneSpotLeft() {
     const [taken, setTaken] = useState(9);
     return (

@@ -37,7 +37,6 @@ export const meta: Route.MetaFunction = () =>
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
-/** 2019–2025 from the team; 2026 milestones verified from our Instagram and newspaper coverage. */
 const timeline = [
   {
     year: "2019",

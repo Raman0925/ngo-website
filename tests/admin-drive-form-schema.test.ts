@@ -9,7 +9,6 @@ import {
 } from "~/features/admin/drive-form-schema";
 import { makeDrive } from "./support/admin-fixtures";
 
-/** A filled-in, valid form. */
 const valid = (overrides: Partial<DriveFormInput> = {}): DriveFormInput => ({
   ...emptyDriveForm(),
   title: "Tree plantation",
@@ -20,7 +19,6 @@ const valid = (overrides: Partial<DriveFormInput> = {}): DriveFormInput => ({
   ...overrides,
 });
 
-/** The first error message for a field, or undefined when the field is fine. */
 function errorFor(values: DriveFormInput, field: keyof DriveFormInput) {
   const result = driveFormSchema.safeParse(values);
   return result.success ? undefined : result.error.flatten().fieldErrors[field]?.[0];
@@ -292,7 +290,7 @@ describe("duplicateDriveForm", () => {
 
   it("moves across a month and year end", () => {
     const lateDrive = makeDrive({
-      starts_at: "2026-12-28T18:30:00Z", // 29 Dec, midnight India time
+      starts_at: "2026-12-28T18:30:00Z",
       ends_at: "2026-12-28T20:30:00Z",
     });
     expect(duplicateDriveForm(lateDrive)).toMatchObject({ date: "2027-01-05", startTime: "00:00" });

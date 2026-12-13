@@ -7,14 +7,9 @@ import { avatarUrl, displayName, initial } from "~/features/auth/user-display";
 import { cn } from "~/lib/cn";
 import { ROUTES } from "~/lib/routes";
 
-/**
- * Sign-in state in the header: a "Sign in" link, or the person's Google photo with a small menu
- * (My drives, the staff dashboard for staff, Sign out). Hidden when this build has no Supabase.
- */
 export function AccountMenu() {
   const { status, user, role, signOut } = useAuth();
 
-  // Keep the space while we check, so the header doesn't jump.
   if (status === "loading") return <span aria-hidden className="block size-10" />;
   if (status === "unavailable") return null;
 
@@ -57,7 +52,6 @@ function SignedInMenu({
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
-      // Put keyboard users back where they were.
       if (wrapperRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
     };
     const onClick = (e: MouseEvent) => {
@@ -71,7 +65,6 @@ function SignedInMenu({
     };
   }, [open]);
 
-  // Close when keyboard focus moves out of the menu.
   const onBlur = (e: FocusEvent<HTMLDivElement>) => {
     if (!wrapperRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
   };
@@ -137,7 +130,6 @@ function SignedInMenu({
   );
 }
 
-/** Google photo, or the first letter of the name if there's no photo or it fails to load. */
 export function Avatar({ user, className }: { user: User; className?: string }) {
   const url = avatarUrl(user);
   const [failed, setFailed] = useState(false);
@@ -157,7 +149,6 @@ export function Avatar({ user, className }: { user: User; className?: string }) 
     <img
       src={url}
       alt=""
-      // Google photos can refuse requests that carry a referrer.
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={cn(base, "object-cover")}
@@ -165,7 +156,6 @@ export function Avatar({ user, className }: { user: User; className?: string }) 
   );
 }
 
-/** Account links at the top of the phone menu drawer. */
 export function MobileAccountLinks() {
   const { status, user, role, signOut } = useAuth();
   if (status === "loading" || status === "unavailable") return null;

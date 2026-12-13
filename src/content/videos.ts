@@ -1,17 +1,8 @@
 import type { WorkVideo } from "~/types";
 
-/**
- * Instagram reels showing Sahas Welfare Society's work, newest first.
- * Each `id` is the reel's shortcode from its URL (instagram.com/reel/<id>/).
- * The cover image must exist at /public/media/reels/<id>.webp (480px wide, 9:16).
- *
- * Playback: `youtubeId` → plays inline from YouTube; `embeddable` → plays inline from
- * Instagram; otherwise the card opens the reel on Instagram (licensed-music reels).
- */
 export const INSTAGRAM_PROFILE = "https://www.instagram.com/sahas_welfare_society/";
 
 export const reelUrl = (id: string) => `https://www.instagram.com/reel/${id}/`;
-/** Instagram's official embed page for a reel (used only for `embeddable` reels). */
 export const reelEmbedUrl = (id: string) => `https://www.instagram.com/p/${id}/embed/`;
 export const reelCover = (id: string) => `/media/reels/${id}.webp`;
 

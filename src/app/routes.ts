@@ -1,7 +1,6 @@
 import { type RouteConfig, index, route } from "@react-router/dev/routes";
 import { projects } from "../content/projects";
 
-/** Central route config. Each page lives in src/app/routes/<name>.tsx */
 export default [
   index("routes/home.tsx"),
   route("about", "routes/about.tsx"),
@@ -14,7 +13,6 @@ export default [
   route("stories/:slug", "routes/story-detail.tsx"),
   route("campaigns", "routes/campaigns.tsx"),
   route("campaigns/:slug", "routes/campaign-detail.tsx"),
-  // Only when this site has projects (staging-only ones are left out of the live site).
   ...(projects.length > 0 ? [route("projects/:slug", "routes/project-detail.tsx")] : []),
   route("get-involved", "routes/get-involved.tsx"),
   route("donate", "routes/donate.tsx"),

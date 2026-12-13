@@ -15,10 +15,8 @@ import {
 } from "./job-form-schema";
 
 interface JobFormProps {
-  /** Heading, e.g. "New job" or "Edit job". */
   title: string;
   initialValues: JobFormInput;
-  /** Save the job. Throw to show an error; the form stays open. */
   onSave: (data: JobFormData) => Promise<void>;
   onCancel: () => void;
 }
@@ -27,7 +25,6 @@ type FieldName = Exclude<keyof JobFormInput, "published">;
 
 const LINES_HINT = `One per line, up to ${MAX_LIST_ITEMS} lines of ${MAX_LINE_LENGTH} characters.`;
 
-/** Create or edit a job opening on /careers. */
 export function JobForm({ title, initialValues, onSave, onCancel }: JobFormProps) {
   const [saveError, setSaveError] = useState("");
   const {
@@ -48,7 +45,6 @@ export function JobForm({ title, initialValues, onSave, onCancel }: JobFormProps
     }
   });
 
-  /** Shared props for a text-like control. */
   const control = (name: FieldName, describedBy: string | undefined) => ({
     id: `job-${name}`,
     "aria-invalid": Boolean(errors[name]),

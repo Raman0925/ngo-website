@@ -78,7 +78,6 @@ describe("RegistrationForm", () => {
     expect(mockRegister).toHaveBeenCalledWith("d1", expected);
   });
 
-  // The full list of codes is covered in drives-shared.test.ts.
   it.each([
     ["drive_full", "Sorry, this drive is full. Please pick another one."],
     ["network down", "Something went wrong. Please try again, or message us on WhatsApp."],

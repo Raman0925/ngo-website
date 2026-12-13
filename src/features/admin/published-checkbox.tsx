@@ -2,16 +2,12 @@ import type { UseFormRegisterReturn } from "react-hook-form";
 import { cn } from "~/lib/cn";
 
 interface PublishedCheckboxProps {
-  /** Used for the hint's id, e.g. "job" → "job-published-hint". */
   idPrefix: string;
-  /** One line under the checkbox, e.g. what unticking it does. */
   hint: string;
-  /** The form's `register("published")`. */
   registration: UseFormRegisterReturn;
   className?: string;
 }
 
-/** The "Show on the website" checkbox shared by the admin forms. */
 export function PublishedCheckbox({
   idPrefix,
   hint,

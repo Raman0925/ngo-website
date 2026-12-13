@@ -1,10 +1,5 @@
 import type { ImageAsset } from "~/types";
 
-/**
- * Single registry of every image on the site. To swap an image, change `src`
- * (and alt/credit) here — every page using that key updates automatically.
- * Unsplash photos are placeholders; `field(...)` entries are Sahas' own photos.
- */
 const unsplash = (photoId: string, alt: string): Omit<ImageAsset, "id"> => ({
   src: `https://images.unsplash.com/${photoId}`,
   alt,
@@ -15,7 +10,6 @@ const unsplash = (photoId: string, alt: string): Omit<ImageAsset, "id"> => ({
   height: 1600,
 });
 
-/** Real field photo from Sahas' own work, stored in /public/media/field at 640 and 1280px. */
 const field = (name: string, alt: string): Omit<ImageAsset, "id"> => ({
   src: `/media/field/${name}`,
   alt,
@@ -27,7 +21,6 @@ const field = (name: string, alt: string): Omit<ImageAsset, "id"> => ({
   widths: [640, 1280],
 });
 
-/** Still from one of Sahas' Instagram reels (/public/media/reels, 480px wide, portrait 9:16). */
 const reel = (shortcode: string, alt: string): Omit<ImageAsset, "id"> => ({
   src: `/media/reels/${shortcode}.webp`,
   alt,
@@ -39,7 +32,6 @@ const reel = (shortcode: string, alt: string): Omit<ImageAsset, "id"> => ({
 });
 
 const registry = {
-  /* Own photography — stills from Sahas' Instagram reels (2026) */
   healthCampDoctors: reel(
     "Dc8Wyy3OjPD",
     "Volunteer doctors in white coats standing behind a Sahas banner at a free health camp",
@@ -94,7 +86,6 @@ const registry = {
   ),
   schoolTalk: reel("DbADwnOu8-_", "Students in a school hall listening to a Sahas awareness talk"),
 
-  /* Own photography — plantation drive, IMT area (July 2026) */
   fieldTeam: field(
     "plantation-drive-01",
     "Sahas volunteers and villagers gathered behind a Sahas banner before a plantation drive",
@@ -254,11 +245,6 @@ export function getImage(id: string): ImageAsset {
   return img;
 }
 
-/**
- * URL of an image at (at least) the given width.
- * Local images pick the smallest pre-generated WebP variant ≥ width;
- * Unsplash images are resized on the fly (auto AVIF/WebP via `auto=format`).
- */
 export function imageUrl(img: ImageAsset, width: number, height?: number): string {
   if (img.widths && img.widths.length > 0) {
     const w = img.widths.find((x) => x >= width) ?? img.widths[img.widths.length - 1];

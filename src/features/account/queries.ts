@@ -9,7 +9,6 @@ export const myRegistrationsQuery = (userId: string) =>
     queryFn: () => listMyRegistrations(userId),
   });
 
-/** Cancel one of your registrations; frees the spot on /events and the staff counts. */
 export function useCancelRegistration() {
   const queryClient = useQueryClient();
   return useMutation({

@@ -1,19 +1,7 @@
 import { SHOW_STAGING_CONTENT } from "../lib/env";
 import type { Project } from "~/types";
 
-/**
- * Projects with their own page at /projects/<slug>.
- *
- * Facts come from the Haribhoomi report of 30 Nov 2026 (see press.ts) and from the Sahas team.
- * Only state what we know; say "expected" for anything that hasn't happened yet.
- *
- * To post a status update:
- * 1. Add an entry to the TOP of `updates` (date as "YYYY-MM-DD", or "YYYY-MM" if only the month is known).
- * 2. Update `planted` (count and the date it was counted).
- * 3. If a milestone is finished, set its status to "done" and the next one to "current".
- */
 const oxygenHub: Project = {
-  // Staging only until the team approves it for the live site.
   stagingOnly: true,
   slug: "oxygen-hub-biodiversity",
   name: "Oxygen Hub Biodiversity",
@@ -158,12 +146,10 @@ const oxygenHub: Project = {
   ],
 };
 
-/** Projects on this site (staging-only ones are left out of the live site). */
 export const projects: Project[] = [...(SHOW_STAGING_CONTENT ? [oxygenHub] : [])];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-/** The project featured on the home page: the first one on this site, if any. */
 export const flagshipProject: Project | undefined = projects[0];

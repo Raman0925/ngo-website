@@ -1,8 +1,3 @@
--- public.registrations: direct table access (registering goes through the RPC).
--- Registrations: 1 Vera/drive 1 (future), 2 Victor/drive 1 (future), 3 Vera/drive 4 (past),
--- 4 anonymous/drive 6, 5 anonymous/drive 2 (draft).
-
--- Signed-out visitor -----------------------------------------------------------
 begin;
 set local role anon;
 
@@ -25,7 +20,6 @@ select tests.throws(
   'anon cannot delete registrations');
 rollback;
 
--- Signed-in volunteer (Vera) -------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"11111111-0000-0000-0000-000000000001"}';
@@ -64,7 +58,6 @@ select tests.check(
   'volunteer can delete her registration for a future drive');
 rollback;
 
--- Coordinator ------------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000001"}';
@@ -98,7 +91,6 @@ select tests.check(
   'coordinator cannot delete registrations');
 rollback;
 
--- Admin ------------------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000001"}';

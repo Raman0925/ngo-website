@@ -2,7 +2,6 @@ import { requireSupabase } from "~/lib/supabase/client";
 import type { TeamMemberInsert, TeamMemberRow } from "~/lib/supabase/database.types";
 import { friendlyError } from "../api";
 
-/** Everyone, shown or hidden, in display order. Throws a plain-words Error. */
 export async function listTeamMembers(): Promise<TeamMemberRow[]> {
   const { data, error } = await requireSupabase()
     .from("team_members")
@@ -13,7 +12,6 @@ export async function listTeamMembers(): Promise<TeamMemberRow[]> {
   return data ?? [];
 }
 
-/** Add a person (no id) or update an existing one. Returns the saved row. */
 export async function saveTeamMember(
   values: TeamMemberInsert,
   id?: string,
@@ -26,13 +24,11 @@ export async function saveTeamMember(
   return data;
 }
 
-/** Delete a person for good. (Their photo is deleted separately.) */
 export async function deleteTeamMember(id: string): Promise<void> {
   const { error, count } = await requireSupabase()
     .from("team_members")
     .delete({ count: "exact" })
     .eq("id", id);
   if (error) throw friendlyError("delete this person", error);
-  // Row-level security silently skips rows you may not delete.
   if (count === 0) throw new Error("Could not delete this person. Please reload and try again.");
 }

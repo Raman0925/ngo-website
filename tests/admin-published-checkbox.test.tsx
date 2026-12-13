@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { describe, expect, it, vi } from "vitest";
 import { PublishedCheckbox } from "~/features/admin/published-checkbox";
 
-/** A tiny form around the checkbox, reporting what it submits. */
 function TestForm({ published, onSubmit }: { published: boolean; onSubmit: (v: unknown) => void }) {
   const { register, handleSubmit } = useForm({ defaultValues: { published } });
   return (

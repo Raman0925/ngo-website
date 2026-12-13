@@ -11,7 +11,7 @@ export function SkipLink() {
   return (
     <a
       href="#main"
-      className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-full bg-brand px-5 py-3 font-semibold text-white shadow-lift transition-transform focus:translate-y-0"
+      className="bg-brand shadow-lift fixed top-3 left-3 z-[60] -translate-y-24 rounded-full px-5 py-3 font-semibold text-white transition-transform focus:translate-y-0"
     >
       Skip to content
     </a>
@@ -34,7 +34,7 @@ export function FloatingActions() {
         aria-label="Back to top"
         tabIndex={showTop ? 0 : -1}
         className={cn(
-          "inline-flex size-11 items-center justify-center rounded-full bg-white text-brand shadow-lift transition-all hover:bg-brand hover:text-white",
+          "text-brand shadow-lift hover:bg-brand inline-flex size-11 items-center justify-center rounded-full bg-white transition-all hover:text-white",
           showTop ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0",
         )}
       >
@@ -45,7 +45,7 @@ export function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp (opens in a new tab)"
-        className="inline-flex size-14 items-center justify-center rounded-full bg-[#128C4A] text-white shadow-lift transition-transform hover:scale-105"
+        className="shadow-lift inline-flex size-14 items-center justify-center rounded-full bg-[#128C4A] text-white transition-transform hover:scale-105"
       >
         <MessageCircle aria-hidden className="size-7" />
       </a>
@@ -53,7 +53,6 @@ export function FloatingActions() {
   );
 }
 
-/** DPDP-aware cookie consent. Analytics loads only after "Accept". */
 export function CookieBanner() {
   const consent = useConsent();
   if (consent !== "unset") return null;
@@ -61,11 +60,12 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-line bg-white p-5 shadow-lift sm:flex sm:items-center sm:gap-6"
+      className="border-line shadow-lift fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border bg-white p-5 sm:flex sm:items-center sm:gap-6"
     >
-      <p className="text-sm text-ink-soft">
-        We use only essential cookies, plus privacy-friendly analytics if you allow it — no advertising trackers.{" "}
-        <Link to="/cookies" className="font-semibold text-brand underline">
+      <p className="text-ink-soft text-sm">
+        We use only essential cookies, plus privacy-friendly analytics if you allow it — no
+        advertising trackers.{" "}
+        <Link to="/cookies" className="text-brand font-semibold underline">
           Cookie policy
         </Link>
       </p>

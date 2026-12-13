@@ -50,7 +50,6 @@ function renderGallery() {
   return userEvent.setup({ applyAccept: false });
 }
 
-/** The card for a photo, found by its caption. */
 const card = (caption: string) => screen.getByText(caption, { selector: "p" }).closest("li")!;
 const uploadForm = () => screen.getByRole("form", { name: "Upload a photo" });
 

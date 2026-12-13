@@ -43,7 +43,6 @@ const culture = [
 ];
 
 export default function Careers() {
-  // The site's own roles, replaced in the browser by jobs published from /admin.
   const jobs = useCareersJobs();
   return (
     <>
@@ -120,7 +119,6 @@ export default function Careers() {
   );
 }
 
-/** A titled bullet list; left out when a database job has no items for it. */
 function BulletList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
@@ -128,7 +126,6 @@ function BulletList({ title, items }: { title: string; items: string[] }) {
       <h3 className="text-ink mt-5 font-sans text-base font-bold">{title}</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         {items.map((item, i) => (
-          // Lines can repeat, so the index keeps keys unique.
           <li key={`${i}-${item}`}>{item}</li>
         ))}
       </ul>

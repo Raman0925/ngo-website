@@ -11,13 +11,11 @@ export interface DriveActions {
   onEdit: (drive: Drive) => void;
   onDuplicate: (drive: Drive) => void;
   onRegistrations: (drive: Drive) => void;
-  /** Only passed for admins. */
   onDelete?: (drive: Drive) => void;
 }
 
 interface DriveListProps extends DriveActions {
   drives: Drive[];
-  /** People registered per drive id. */
   counts: Record<string, number>;
   tab: DriveTab;
   onTabChange: (tab: DriveTab) => void;
@@ -29,7 +27,6 @@ const EMPTY_TEXT: Record<DriveTab, string> = {
   past: "No past drives yet.",
 };
 
-/** All drives in Upcoming / Drafts / Past tabs. */
 export function DriveList({ drives, counts, tab, onTabChange, ...actions }: DriveListProps) {
   const groups = groupDrives(drives);
   const tabs = Object.keys(TAB_LABELS) as DriveTab[];

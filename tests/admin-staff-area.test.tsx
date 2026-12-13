@@ -6,7 +6,6 @@ import type { StaffSession } from "~/features/admin/access-gate";
 import { StaffArea } from "~/features/admin/staff-area";
 import type { StaffRole } from "~/lib/supabase/database.types";
 
-// Each section loads its own data; here we only care about the frame around them.
 vi.mock("~/features/admin/dashboard", () => ({ Dashboard: () => <p>Drives section</p> }));
 vi.mock("~/features/admin/announcements/announcements-admin", () => ({
   AnnouncementsAdmin: () => <p>Announcements section</p>,
@@ -73,7 +72,6 @@ describe("StaffArea", () => {
   it("shows the Staff tab to admins only", () => {
     renderArea("coordinator", "/admin?section=staff");
     expect(screen.queryByRole("tab", { name: "Staff" })).not.toBeInTheDocument();
-    // A coordinator asking for the staff tab lands on Drives instead.
     expect(screen.getByText("Drives section")).toBeInTheDocument();
   });
 

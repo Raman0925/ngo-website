@@ -16,19 +16,13 @@ import {
 } from "./team-form-schema";
 import { TeamList } from "./team-list";
 
-/** What the tab is showing: the list or the person form. */
 type View =
   { kind: "list" } | { kind: "form"; title: string; values: TeamFormInput; member?: TeamMemberRow };
 
-/**
- * Old photos are removed only after the database no longer points at them, so a failed
- * save never leaves a person with a broken photo. Best effort: a leftover file is harmless.
- */
 function forgetPhoto(path: string | null) {
   if (path) void deletePhoto(path);
 }
 
-/** The Team tab: people shown on /about/team. Any staff member can add, edit and remove. */
 export function TeamAdmin() {
   const members = useQuery(adminTeamQuery);
   const saveMember = useSaveTeamMember();
@@ -37,7 +31,6 @@ export function TeamAdmin() {
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<TeamMemberRow | null>(null);
 
-  // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
   const focusLater = usePendingFocus();
   const show = (next: View, message = "") => {

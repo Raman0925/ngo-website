@@ -38,7 +38,6 @@ const pastDrive = {
   result_summary: "Every sapling has a volunteer to water it.",
 };
 
-/** Dismiss the cookie banner first, as a visitor would (on small screens it covers the page). */
 async function acceptCookies(page: Page) {
   await page
     .getByRole("region", { name: "Cookie consent" })
@@ -68,7 +67,6 @@ test("visitor registers for a drive without an account", async ({ page }) => {
   const dialog = page.getByRole("dialog", { name: drive.title });
   await expect(dialog).toBeVisible();
 
-  // Validation first.
   await dialog.getByRole("button", { name: "Register" }).click();
   await expect(dialog.getByText("Please enter your name")).toBeVisible();
 
@@ -94,7 +92,6 @@ test("visitor registers for a drive without an account", async ({ page }) => {
     p_party_size: 2,
   });
 
-  // Back on the page, the card remembers the registration and the new spot count.
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(card.getByRole("button", { name: /you're registered/i })).toBeFocused();
@@ -148,7 +145,6 @@ test("an empty schedule points to the WhatsApp Community", async ({ page }) => {
 });
 
 test("the old template event pages no longer exist", async ({ page }) => {
-  // In production public/_redirects sends /events/* to /events; the preview server shows a 404.
   await page.goto("/events/run-for-shiksha-2026");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(/drifted away/i);
 });

@@ -9,7 +9,6 @@ import { asSupabase, fakeClient, fakeQuery } from "./support/fake-supabase";
 
 vi.mock("~/lib/supabase/client", () => ({ requireSupabase: vi.fn() }));
 
-/** Point requireSupabase() at a fake client whose queries resolve to `result`. */
 function useFake(result: { data?: unknown; error?: unknown; count?: number | null }) {
   const query = fakeQuery({ data: null, error: null, ...result });
   const client = fakeClient({ query });

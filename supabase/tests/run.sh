@@ -1,14 +1,4 @@
 #!/usr/bin/env bash
-# Runs the database tests against a throwaway local Postgres 16.
-#
-#   bash supabase/tests/run.sh
-#
-# 1. Creates a temporary cluster (deleted afterwards; listens on a Unix socket only).
-# 2. Loads supabase-stub.sql (roles, auth.users, auth.uid()).
-# 3. Applies every migration in supabase/migrations, in order.
-# 4. Loads helpers.sql and fixtures.sql, then runs every *.test.sql file.
-#
-# Exits non-zero if anything fails. Set PG_BIN to use other Postgres binaries.
 set -euo pipefail
 
 PG_BIN="${PG_BIN:-/usr/lib/postgresql/16/bin}"
@@ -20,7 +10,6 @@ if [[ ! -x "$PG_BIN/initdb" ]]; then
   exit 1
 fi
 
-# Postgres refuses to run as root, so use the `postgres` OS user (created if missing).
 run_as_db_owner() {
   if [[ "$(id -u)" == "0" ]]; then
     runuser -u postgres -- "$@"
@@ -47,7 +36,6 @@ run_as_db_owner "$PG_BIN/initdb" -D "$WORK_DIR/data" -U supabase_admin --auth=tr
 run_as_db_owner "$PG_BIN/pg_ctl" -D "$WORK_DIR/data" -l "$WORK_DIR/postgres.log" -w \
   -o "-k $WORK_DIR -c listen_addresses=''" start > /dev/null
 
-# psql against the temporary cluster. First argument is the database user.
 db() {
   local user="$1"
   shift
@@ -69,7 +57,6 @@ failed_files=()
 for test_file in "$TESTS_DIR"/*.test.sql; do
   echo
   echo "# $(basename "$test_file")"
-  # -t -A prints each check's 'ok - ...' line on its own.
   if output="$(db postgres -t -A -f "$test_file" 2>&1)"; then
     status=0
   else

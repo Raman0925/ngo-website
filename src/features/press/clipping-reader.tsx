@@ -13,14 +13,11 @@ interface ClippingReaderProps {
   onIndexChange: (index: number | null) => void;
 }
 
-/** Full-size, scrollable clipping viewer. Esc closes; ←/→ browse. */
 export function ClippingReader({ items, index, onIndexChange }: ClippingReaderProps) {
   const item = index === null ? undefined : items[index];
   const count = items.length;
   const go = (delta: number) => index !== null && onIndexChange((index + delta + count) % count);
 
-  // The reader is opened by its parent (no Radix trigger), so return focus to whatever opened it.
-  // Layout effect: runs before Radix moves focus into the dialog.
   const isOpen = item !== undefined;
   const returnFocus = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {

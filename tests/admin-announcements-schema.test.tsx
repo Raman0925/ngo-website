@@ -35,7 +35,6 @@ const valid: AnnouncementFormInput = {
   published: true,
 };
 
-/** The first error message for one field, or undefined when that field is fine. */
 function errorFor(field: keyof AnnouncementFormInput, overrides: Partial<AnnouncementFormInput>) {
   const result = announcementFormSchema.safeParse({ ...valid, ...overrides });
   return result.error?.issues.find((i) => i.path[0] === field)?.message;
@@ -43,7 +42,6 @@ function errorFor(field: keyof AnnouncementFormInput, overrides: Partial<Announc
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
-  // 10 Dec 2026, 11:30 am in India.
   vi.setSystemTime(new Date("2026-12-10T06:00:00Z"));
 });
 
@@ -60,7 +58,6 @@ describe("isAllowedLink", () => {
   it.each([
     "/",
     "//evil.example",
-    // Browsers treat a backslash like a slash, so this is another website too.
     "/\\evil.example",
     "/ spaces",
     "events",
@@ -75,7 +72,6 @@ describe("isAllowedLink", () => {
 describe("India dates", () => {
   it("knows today's date in India, even late in the UTC evening", () => {
     expect(indiaToday()).toBe("2026-12-10");
-    // 7 pm UTC on the 10th is already 12:30 am on the 11th in India.
     expect(indiaToday(new Date("2026-12-10T19:00:00Z"))).toBe("2026-12-11");
   });
 

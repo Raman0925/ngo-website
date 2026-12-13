@@ -35,12 +35,10 @@ const thanks: PublicAnnouncement = {
   link_label: null,
 };
 
-/** Point getSupabase() at a fake client whose query resolves to `result`. */
 function useFake(result: { data?: unknown; error?: unknown } | Promise<never>) {
   const query = fakeQuery(
     result instanceof Promise ? result : { data: null, error: null, ...result },
   );
-  // The shared fake has no or(); record it like the other filters.
   Object.assign(query, {
     or: (...args: unknown[]) => {
       query.calls.push(["or", ...args]);
@@ -72,7 +70,6 @@ describe("listLiveAnnouncements", () => {
     expect(client.from).toHaveBeenCalledWith("announcements");
     expect(query.calls).toEqual([
       ["select", "id, title, message, link_url, link_label"],
-      // Signed-in staff can read drafts, so live-only is asked for explicitly.
       ["eq", "published", true],
       ["or", "ends_at.is.null,ends_at.gt.2026-12-10T06:00:00.000Z"],
       ["order", "created_at", { ascending: false }],
@@ -109,7 +106,6 @@ describe("isInternalLink", () => {
     ["/blog/post#top", true],
     ["https://example.org", false],
     ["//example.org", false],
-    // Browsers treat a backslash like a slash, so this is another website.
     ["/\\example.org", false],
     ["/", false],
   ])("%s → %s", (url, expected) => {

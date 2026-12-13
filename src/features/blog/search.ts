@@ -2,7 +2,6 @@ import Fuse from "fuse.js";
 import { posts } from "~/content/blog";
 import type { BlogPost } from "~/types";
 
-/** Build-time search index over all posts (bundled with the blog route). */
 const fuse = new Fuse(posts, {
   keys: [
     { name: "title", weight: 0.5 },
@@ -21,7 +20,9 @@ export function searchPosts(query: string): BlogPost[] {
 }
 
 export function filterPosts(list: BlogPost[], category: string, tag: string): BlogPost[] {
-  return list.filter((p) => (!category || p.category === category) && (!tag || p.tags.includes(tag)));
+  return list.filter(
+    (p) => (!category || p.category === category) && (!tag || p.tags.includes(tag)),
+  );
 }
 
 export function relatedPosts(post: BlogPost, limit = 3): BlogPost[] {
@@ -29,7 +30,8 @@ export function relatedPosts(post: BlogPost, limit = 3): BlogPost[] {
     .filter((p) => p.slug !== post.slug)
     .map((p) => ({
       p,
-      score: (p.category === post.category ? 2 : 0) + p.tags.filter((t) => post.tags.includes(t)).length,
+      score:
+        (p.category === post.category ? 2 : 0) + p.tags.filter((t) => post.tags.includes(t)).length,
     }))
     .sort((a, b) => b.score - a.score || b.p.date.localeCompare(a.p.date))
     .slice(0, limit)

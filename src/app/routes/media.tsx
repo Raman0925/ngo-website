@@ -65,9 +65,7 @@ export default function Media() {
       await navigator.clipboard.writeText(boilerplate);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard unavailable */
-    }
+    } catch {}
   };
 
   return (

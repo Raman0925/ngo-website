@@ -1,8 +1,5 @@
 import type { Faq, GalleryItem, Job, Partner, Report, Stat } from "~/types";
 
-/* ---------------------------------- Impact --------------------------------- */
-
-/** Real, verifiable numbers from our 2026 field work and press coverage. Update as work grows. */
 export const headlineStats: Stat[] = [
   { value: 150, suffix: "+", label: "community drives" },
   { value: 25, suffix: "+", label: "free health check-up camps" },
@@ -10,7 +7,6 @@ export const headlineStats: Stat[] = [
   { value: 12_700, suffix: "+", compact: true, label: "saplings planted" },
 ];
 
-/** Fund utilisation in % for the latest financial year. Must sum to 100. */
 export const fundUtilisation: { label: string; value: number }[] = [
   { label: "Programs", value: 86 },
   { label: "Administration", value: 9 },
@@ -31,7 +27,6 @@ export const sdgs: Record<number, string> = {
   15: "Life on Land",
 };
 
-/** "How your money helps" — shown on Donate and under the amount buttons. */
 export const impactLadder: { amount: number; label: string }[] = [
   { amount: 500, label: "helps put up bird feeders and water bowls through the summer" },
   { amount: 1000, label: "helps buy saplings, manure and water for a plantation drive" },
@@ -43,8 +38,6 @@ export const impactLadder: { amount: number; label: string }[] = [
   },
 ];
 
-/* --------------------------------- Partners -------------------------------- */
-
 export const partners: Partner[] = [
   { name: "Haryana Steel Works", type: "CSR" },
   { name: "GreenField Agro", type: "CSR" },
@@ -55,8 +48,6 @@ export const partners: Partner[] = [
   { name: "Nirmaan Trust", type: "Foundation" },
   { name: "Sunrise Pharma", type: "CSR" },
 ];
-
-/* --------------------------------- Reports --------------------------------- */
 
 export const reports: Report[] = [
   {
@@ -128,8 +119,6 @@ export const reports: Report[] = [
   },
 ];
 
-/* ----------------------------------- Jobs ---------------------------------- */
-
 export const jobs: Job[] = [
   {
     slug: "social-media-marketing-intern",
@@ -153,8 +142,6 @@ export const jobs: Job[] = [
     ],
   },
 ];
-
-/* --------------------------------- Gallery --------------------------------- */
 
 export const gallery: GalleryItem[] = [
   {
@@ -215,13 +202,7 @@ export const gallery: GalleryItem[] = [
   { image: "animalFeeding", album: "Community", caption: "Food and water for stray animals" },
 ];
 
-/**
- * Optional long-form YouTube films (shown above the Instagram reels on /gallery).
- * Instagram reels live in src/content/videos.ts.
- */
 export const galleryVideos: { youtubeId: string; title: string }[] = [];
-
-/* ----------------------------------- FAQs ---------------------------------- */
 
 export const faqs: Faq[] = [
   {

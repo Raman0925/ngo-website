@@ -9,7 +9,6 @@ export const adminTeamQuery = queryOptions({
   queryFn: () => listTeamMembers(),
 });
 
-/** Add (no id) or update a person; /about/team picks it up on its next load. */
 export function useSaveTeamMember() {
   const queryClient = useQueryClient();
   return useMutation({

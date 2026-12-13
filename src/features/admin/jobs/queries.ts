@@ -9,7 +9,6 @@ export const adminJobsQuery = queryOptions({
   queryFn: () => listAllJobs(),
 });
 
-/** Create (no id) or update a job; /careers picks it up on its next load. */
 export function useSaveJob() {
   const queryClient = useQueryClient();
   return useMutation({

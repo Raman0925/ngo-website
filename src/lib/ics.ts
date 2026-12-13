@@ -1,7 +1,8 @@
-/** Generate an RFC 5545 .ics calendar file for an event, entirely client-side. */
-
 const toIcsDate = (iso: string): string =>
-  new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  new Date(iso)
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}/, "");
 
 const escapeText = (s: string): string =>
   s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
@@ -36,7 +37,6 @@ export function buildIcs(e: IcsEvent, now: Date = new Date()): string {
   ].join("\r\n");
 }
 
-/** Trigger a download of the .ics file in the browser. */
 export function downloadIcs(e: IcsEvent): void {
   const blob = new Blob([buildIcs(e)], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);

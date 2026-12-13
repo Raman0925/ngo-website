@@ -21,7 +21,6 @@ import { registrationTotals } from "./registrations";
 import { RegistrationsPanel } from "./registrations-panel";
 import { usePendingFocus } from "./use-pending-focus";
 
-/** What the dashboard is showing: the list, the drive form, or one drive's registrations. */
 type View =
   | { kind: "list" }
   | { kind: "form"; title: string; values: DriveFormInput; driveId?: string }
@@ -29,12 +28,10 @@ type View =
 
 const NO_COUNTS: Record<string, number> = {};
 
-/** The Drives tab: list, create and edit drives, and see who registered. */
 export function Dashboard({ session }: { session: StaffSession }) {
   const queryClient = useQueryClient();
   const drives = useQuery(adminDrivesQuery);
   const driveIds = drives.data?.map((d) => d.id) ?? [];
-  // Counts are a nice extra: if they fail to load, the drives still show.
   const counts = useQuery({ ...spotsTakenQuery(driveIds), enabled: drives.isSuccess });
   const saveDrive = useSaveDrive();
   const deleteDrive = useDeleteDrive();
@@ -43,7 +40,6 @@ export function Dashboard({ session }: { session: StaffSession }) {
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<Drive | null>(null);
 
-  // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
   const focusLater = usePendingFocus();
   const show = (next: View, message = "") => {
@@ -57,7 +53,6 @@ export function Dashboard({ session }: { session: StaffSession }) {
 
   const editDrive = (drive: Drive) => {
     const values = driveToForm(drive);
-    // Prefill results from attendance ticked in the registrations view, if it was opened.
     const registrations = queryClient.getQueryData(registrationsQuery(drive.id).queryKey);
     const attended = registrations ? registrationTotals(registrations).attended : 0;
     if (values.attendedCount === "" && attended > 0) values.attendedCount = String(attended);

@@ -1,14 +1,24 @@
 import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "~/components/ui/accordion";
 import { Button } from "~/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "~/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "~/components/ui/dialog";
 import { mainNav, site } from "~/content/site";
 import { ROUTES } from "~/lib/routes";
 import { MobileAccountLinks } from "./account-menu";
 
-/** Slide-in drawer navigation for small screens. */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -29,12 +39,17 @@ export function MobileNav() {
           <Accordion type="single" collapsible>
             {mainNav.map((group) => (
               <AccordionItem key={group.label} value={group.label}>
-                <AccordionTrigger className="py-4 font-display text-lg">{group.label}</AccordionTrigger>
+                <AccordionTrigger className="font-display py-4 text-lg">
+                  {group.label}
+                </AccordionTrigger>
                 <AccordionContent className="pb-3">
                   <ul className="space-y-1">
                     {group.children.map((link) => (
                       <li key={link.href}>
-                        <Link to={link.href} className="block rounded-lg px-3 py-2.5 font-medium text-ink hover:bg-muted">
+                        <Link
+                          to={link.href}
+                          className="text-ink hover:bg-muted block rounded-lg px-3 py-2.5 font-medium"
+                        >
                           {link.label}
                         </Link>
                       </li>
@@ -44,7 +59,10 @@ export function MobileNav() {
               </AccordionItem>
             ))}
           </Accordion>
-          <Link to={ROUTES.contact} className="block border-b border-line py-4 font-display text-lg font-semibold">
+          <Link
+            to={ROUTES.contact}
+            className="border-line font-display block border-b py-4 text-lg font-semibold"
+          >
             Contact
           </Link>
         </nav>
@@ -55,8 +73,11 @@ export function MobileNav() {
           <Button asChild variant="secondary" className="w-full" size="lg">
             <Link to={ROUTES.volunteer}>Volunteer</Link>
           </Button>
-          <p className="pt-2 text-center text-sm text-ink-soft">
-            Call us: <a href={site.contact.phoneHref} className="font-semibold text-brand">{site.contact.phone}</a>
+          <p className="text-ink-soft pt-2 text-center text-sm">
+            Call us:{" "}
+            <a href={site.contact.phoneHref} className="text-brand font-semibold">
+              {site.contact.phone}
+            </a>
           </p>
         </div>
       </DialogContent>

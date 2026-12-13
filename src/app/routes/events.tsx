@@ -25,7 +25,6 @@ export function meta() {
 }
 
 export default function Events() {
-  // Drives load in the browser after the prerendered shell appears.
   const { state, reload } = useDrives();
   const { user } = useAuth();
   const past = state.status === "ready" ? state.past : [];
@@ -44,7 +43,6 @@ export default function Events() {
         image="seedlings"
         crumbs={crumbs}
       >
-        {/* Without a backend, the fallback below already shows the WhatsApp button. */}
         {!unavailable && <WhatsAppCommunityButton />}
       </PageHeader>
 

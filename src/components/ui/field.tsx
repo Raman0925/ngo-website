@@ -1,4 +1,9 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "react";
 import { cn } from "~/lib/cn";
 
 const control =
@@ -11,18 +16,16 @@ interface FieldProps {
   hint?: string;
   required?: boolean;
   className?: string;
-  /** Render prop receives the aria-describedby value to attach to the control. */
   children: (describedBy: string | undefined) => ReactNode;
 }
 
-/** Label + control + hint/error, linked with aria-describedby. */
 export function Field({ id, label, error, hint, required, className, children }: FieldProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errId].filter(Boolean).join(" ") || undefined;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-ink">
+      <label htmlFor={id} className="text-ink text-sm font-semibold">
         {label}
         {required && (
           <span className="text-accent" aria-hidden>
@@ -33,12 +36,12 @@ export function Field({ id, label, error, hint, required, className, children }:
       </label>
       {children(describedBy)}
       {hint && (
-        <p id={hintId} className="text-xs text-ink-soft">
+        <p id={hintId} className="text-ink-soft text-xs">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errId} role="alert" className="text-sm font-medium text-danger">
+        <p id={errId} role="alert" className="text-danger text-sm font-medium">
           {error}
         </p>
       )}

@@ -1,8 +1,4 @@
 {
-  // Cloudflare Workers static-assets deployment.
-  //   Production (main branch):   `wrangler deploy`               → sahaswelfaresociety.in
-  //   Staging (develop branch):   `wrangler deploy --env staging` → sahas-welfare-society-staging.<account>.workers.dev
-  // CI does both (see .github/workflows/ci.yml); build with the matching VITE_SITE_ENV first.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sahas-welfare-society",
   "compatibility_date": "2026-11-01",

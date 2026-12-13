@@ -10,8 +10,6 @@ import { formatCompact, formatINR, formatNumber } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
 import type { Stat } from "~/types";
 
-/* ------------------------------- Stat counter ------------------------------ */
-
 export function StatCounter({ stat, light = false }: { stat: Stat; light?: boolean }) {
   const { ref, value } = useCountUp<HTMLParagraphElement>(stat.value);
   return (
@@ -50,8 +48,6 @@ export function StatStrip({ stats }: { stats: Stat[] }) {
   );
 }
 
-/* ------------------------------ Impact ladder ------------------------------ */
-
 export function ImpactLadder() {
   return (
     <section className="section">
@@ -84,8 +80,6 @@ export function ImpactLadder() {
     </section>
   );
 }
-
-/* -------------------------------- CTA band -------------------------------- */
 
 interface CtaBandProps {
   title?: string;
@@ -126,8 +120,6 @@ export function CtaBand({
   );
 }
 
-/* -------------------------------- Logo wall -------------------------------- */
-
 export function LogoWall() {
   return (
     <section className="section bg-white" aria-labelledby="partners-heading">
@@ -153,8 +145,6 @@ export function LogoWall() {
   );
 }
 
-/* -------------------------------- Timeline -------------------------------- */
-
 export function Timeline({ items }: { items: { year: string; title: string; text: string }[] }) {
   return (
     <ol className="border-brand/20 relative space-y-10 border-l-2 pl-8">
@@ -172,8 +162,6 @@ export function Timeline({ items }: { items: { year: string; title: string; text
     </ol>
   );
 }
-
-/* ---------------------------- Featured split block ---------------------------- */
 
 interface FeatureSplitProps {
   eyebrow: string;

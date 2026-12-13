@@ -9,7 +9,6 @@ export const adminAnnouncementsQuery = queryOptions({
   queryFn: () => listAnnouncements(),
 });
 
-/** Create (no id) or update an announcement; the home page picks it up on its next load. */
 export function useSaveAnnouncement() {
   const queryClient = useQueryClient();
   return useMutation({

@@ -9,10 +9,6 @@ interface GalleryImageProps {
   className?: string;
 }
 
-/**
- * A gallery photo. Built-in photos use the responsive <Img>; uploaded photos are a single
- * already-resized file, so a plain lazy <img> with the caption as alt text is enough.
- */
 export function GalleryImage({ item, ratio, sizes, className }: GalleryImageProps) {
   if (isUploaded(item)) {
     return (

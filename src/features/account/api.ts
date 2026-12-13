@@ -2,11 +2,9 @@ import { requireSupabase } from "~/lib/supabase/client";
 import type { Drive, Registration } from "~/lib/supabase/database.types";
 
 export type MyRegistration = Pick<Registration, "id" | "party_size" | "created_at"> & {
-  /** Null if the drive is no longer visible (e.g. moved back to draft). */
   drive: Drive | null;
 };
 
-/** The signed-in volunteer's registrations, each with its drive (sort with splitByDate). */
 export async function listMyRegistrations(userId: string): Promise<MyRegistration[]> {
   const { data, error } = await requireSupabase()
     .from("registrations")
@@ -16,10 +14,6 @@ export async function listMyRegistrations(userId: string): Promise<MyRegistratio
   return data;
 }
 
-/**
- * Cancel one of your own registrations. The database only allows this before the drive starts,
- * so "nothing deleted" means it was too late.
- */
 export async function cancelRegistration(registrationId: string): Promise<void> {
   const { data, error } = await requireSupabase()
     .from("registrations")
@@ -30,7 +24,6 @@ export async function cancelRegistration(registrationId: string): Promise<void> 
   if (data.length === 0) throw new Error("cancel_not_allowed");
 }
 
-/** Split registrations into upcoming (soonest first) and past (most recent first). */
 export function splitByDate(registrations: MyRegistration[], now: Date = new Date()) {
   const t = now.getTime();
   const isUpcoming = (r: MyRegistration) => r.drive !== null && Date.parse(r.drive.ends_at) >= t;

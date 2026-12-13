@@ -1,9 +1,3 @@
-/**
- * Post-build step:
- *  1. Scans build/client for prerendered index.html files and writes sitemap.xml.
- *  2. On non-production builds (staging), blocks search engines via robots.txt and _headers.
- *  3. Copies build/client/404/index.html → build/client/404.html for static hosts.
- */
 import {
   appendFileSync,
   copyFileSync,
@@ -16,7 +10,6 @@ import { join, relative, sep } from "node:path";
 
 const ROOT = "build/client";
 const SITE_URL = (process.env.VITE_SITE_URL || "https://sahaswelfaresociety.in").replace(/\/$/, "");
-// Same rule as src/lib/env.ts: a build without VITE_SITE_ENV counts as production.
 const SITE_ENV = process.env.VITE_SITE_ENV || "production";
 const EXCLUDE = new Set(["/thank-you", "/donate/thank-you", "/404", "/account", "/admin"]);
 
@@ -47,7 +40,8 @@ const paths = walk(ROOT)
   .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)));
 
 const today = new Date().toISOString().slice(0, 10);
-const priority = (p) => (p === "/" ? "1.0" : p === "/donate" ? "0.9" : p.split("/").length > 2 ? "0.6" : "0.8");
+const priority = (p) =>
+  p === "/" ? "1.0" : p === "/donate" ? "0.9" : p.split("/").length > 2 ? "0.6" : "0.8";
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -66,7 +60,6 @@ ${paths
 writeFileSync(join(ROOT, "sitemap.xml"), xml);
 console.log(`[sitemap] wrote ${paths.length} URLs to ${ROOT}/sitemap.xml`);
 
-// Keep staging (and any other non-production build) out of search engines.
 if (SITE_ENV !== "production") {
   writeFileSync(join(ROOT, "robots.txt"), "User-agent: *\nDisallow: /\n");
   appendFileSync(join(ROOT, "_headers"), "\n/*\n  X-Robots-Tag: noindex, nofollow\n");

@@ -33,12 +33,6 @@ const PlayBadge = ({ external = false }: { external?: boolean }) => (
   </span>
 );
 
-/**
- * One video tile (4:5). Playback depends on where the video can play:
- *  - `youtubeId`  → tap the cover, plays inline from YouTube
- *  - `embeddable` → Instagram player sits in the tile, cropped to the video
- *  - otherwise    → opens the reel on Instagram (licensed-music reels can't be embedded)
- */
 export function ReelCard({ video }: { video: WorkVideo }) {
   const [playing, setPlaying] = useState(false);
   const external = !video.youtubeId && !video.embeddable;

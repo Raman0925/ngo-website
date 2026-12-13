@@ -12,7 +12,6 @@ import { makeDrive, makeRegistration } from "./support/admin-fixtures";
 
 const now = new Date("2026-12-10T06:00:00Z");
 
-/** A drive on the given UTC day, 7–9 am India time. */
 const driveOn = (id: string, day: string, status: DriveStatus = "published") =>
   makeDrive({
     id,
@@ -63,9 +62,9 @@ describe("groupDrives", () => {
     ];
     const groups = groupDrives(drives, now);
     const ids = (list: { id: string }[]) => list.map((d) => d.id);
-    expect(ids(groups.upcoming)).toEqual(["soon", "later"]); // soonest first
+    expect(ids(groups.upcoming)).toEqual(["soon", "later"]);
     expect(ids(groups.drafts)).toEqual(["draft-early", "draft-late"]);
-    expect(ids(groups.past)).toEqual(["past-recent", "past-old"]); // most recent first
+    expect(ids(groups.past)).toEqual(["past-recent", "past-old"]);
   });
 
   it("returns empty lists when there are no drives", () => {

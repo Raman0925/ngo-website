@@ -4,7 +4,6 @@ import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/cn";
 import { communityUrl } from "./helpers";
 
-/** Big green "Join the Sahas WhatsApp Community" button. */
 export function WhatsAppCommunityButton({ className }: { className?: string }) {
   return (
     <Button asChild variant="whatsapp" size="lg" className={cn("whitespace-normal", className)}>

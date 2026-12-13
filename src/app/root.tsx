@@ -41,7 +41,6 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="author" content={site.name} />
         <meta name="geo.region" content="IN-HR" />
         <meta name="geo.placename" content={site.contact.address.state} />
-        {/* Only the live site should appear in search results. */}
         {!IS_PRODUCTION && <meta name="robots" content="noindex, nofollow" />}
         <Meta />
         <Links />
@@ -85,7 +84,6 @@ export function HydrateFallback() {
   return <div className="min-h-[60vh]" aria-busy="true" />;
 }
 
-/** Runtime error boundary — friendly page instead of a blank screen. */
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   if (isRouteErrorResponse(error) && error.status === 404) return <NotFoundView />;
   const message = error instanceof Error && import.meta.env.DEV ? error.message : undefined;

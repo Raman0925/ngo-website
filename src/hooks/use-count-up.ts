@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 
-/**
- * Animate a number from 0 to `target` once the element scrolls into view.
- * Renders the final value immediately on the server and when reduced motion is preferred,
- * so prerendered HTML always contains the real number (good for SEO and no-JS users).
- */
 export function useCountUp<T extends Element>(target: number, durationMs = 1400) {
   const ref = useRef<T>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });

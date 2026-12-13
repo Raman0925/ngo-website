@@ -8,12 +8,10 @@ export const staffQuery = queryOptions({
   queryFn: () => listStaff(),
 });
 
-/** Add someone (or change their role) by email, then reload the list to show their row. */
 export function useAddStaff() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ email, role }: { email: string; role: StaffRole }) => addStaff(email, role),
-    // Awaited, so the list is fresh when the form says "Added". A failed reload is ignored.
     onSuccess: () => queryClient.invalidateQueries({ queryKey: staffQuery.queryKey }),
   });
 }

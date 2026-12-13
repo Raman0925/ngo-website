@@ -163,7 +163,6 @@ describe("formatting", () => {
 describe("formatIndiaDate", () => {
   it("shows the India date", () => {
     expect(formatIndiaDate("2026-12-31T18:29:59.999Z")).toBe("31 Dec 2026");
-    // 8 pm UTC on the 31st is already 1 January in India.
     expect(formatIndiaDate("2026-12-31T20:00:00Z")).toBe("1 Jan 2027");
   });
 });

@@ -21,7 +21,6 @@ const valid: JobFormInput = {
   published: true,
 };
 
-/** The first error message for `field`, or undefined when it's valid. */
 function errorFor(field: keyof JobFormInput, value: unknown) {
   const result = jobFormSchema.safeParse({ ...valid, [field]: value });
   return result.success ? undefined : result.error.issues.find((i) => i.path[0] === field)?.message;

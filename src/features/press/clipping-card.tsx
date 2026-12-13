@@ -9,7 +9,6 @@ interface ClippingCardProps {
   onOpen: () => void;
 }
 
-/** Card for one newspaper clipping. The whole card opens the full-size reader. */
 export function ClippingCard({ clipping, onOpen }: ClippingCardProps) {
   return (
     <article className="group border-line bg-surface shadow-soft hover:shadow-lift relative flex h-full flex-col overflow-hidden rounded-2xl border transition-shadow">

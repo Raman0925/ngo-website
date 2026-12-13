@@ -1,27 +1,3 @@
--- Shared test data, loaded once after the migration. Every test file runs in
--- transactions that roll back, so each file starts from exactly this data.
---
--- Users
---   aaaaaaaa-...-000000000001  admin
---   cccccccc-...-000000000001  coordinator
---   11111111-...-000000000001  Vera, volunteer
---   22222222-...-000000000001  Victor, volunteer
---
--- Drives (d0000000-0000-0000-0000-00000000000N)
---   1  published, next week, capacity 5 (3 people registered)
---   2  draft, next week
---   3  cancelled, next week
---   4  completed, last week
---   5  published, but started an hour ago
---   6  published, next week, unlimited capacity
---
--- Registrations (e0000000-0000-0000-0000-00000000000N)
---   1  Vera on drive 1, party of 2
---   2  Victor on drive 1, party of 1
---   3  Vera on drive 4 (past), party of 1
---   4  anonymous on drive 6, party of 4
---   5  anonymous on drive 2 (draft), party of 2
-
 insert into auth.users (id, email, email_confirmed_at) values
   ('aaaaaaaa-0000-0000-0000-000000000001', 'admin@example.com', now()),
   ('cccccccc-0000-0000-0000-000000000001', 'coordinator@example.com', now()),
@@ -57,13 +33,6 @@ insert into public.registrations (id, drive_id, user_id, name, phone, party_size
    null, 'Walk-in group', '9000000003', 4),
   ('e0000000-0000-0000-0000-000000000005', 'd0000000-0000-0000-0000-000000000002',
    null, 'Early bird', '9000000004', 2);
-
--- Site content (site_content migration)
---   Users: Nina has signed in but isn't staff; Pat never confirmed her email.
---   Announcements f1..: 1 live, 2 draft, 3 expired
---   Jobs f2..: 1 published, 2 draft
---   Team f3..: 1 published, 2 hidden
---   Photos f4..: 1 published, 2 hidden
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('33333333-0000-0000-0000-000000000001', 'nina@example.com', now()),

@@ -15,7 +15,6 @@ import { staffQuery, useAddStaff, useChangeStaffRole, useRemoveStaff } from "./q
 const sameEmail = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 const otherRole = (role: StaffRole): StaffRole => (role === "admin" ? "coordinator" : "admin");
 
-/** The Staff tab (admins only): who can open /admin, and with which role. */
 export function StaffAdmin({ session }: { session: StaffSession }) {
   const staff = useQuery(staffQuery);
   const addStaff = useAddStaff();
@@ -117,7 +116,6 @@ export function StaffAdmin({ session }: { session: StaffSession }) {
 
 interface StaffRowProps {
   member: StaffMember;
-  /** Your own row: no controls, the database refuses changes to yourself anyway. */
   isYou: boolean;
   busy: boolean;
   onChangeRole: () => void;

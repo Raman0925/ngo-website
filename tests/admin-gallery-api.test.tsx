@@ -26,7 +26,6 @@ const photo: GalleryPhoto = {
 const details = { caption: "Free eye check-up camp", album: "Health" as const, published: true };
 const file = new File(["x"], "camp.jpg", { type: "image/jpeg" });
 
-/** Point requireSupabase() at a fake client whose queries resolve to `result`. */
 function useFake(result: { data?: unknown; error?: unknown; count?: number | null }) {
   const query = fakeQuery({ data: null, error: null, ...result });
   const client = fakeClient({ query });

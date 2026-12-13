@@ -2,7 +2,6 @@ import type { BlogPost } from "~/types";
 import { givingPosts } from "./posts-giving";
 import { programPosts } from "./posts-programs";
 
-/** All blog posts, newest first. Add new posts to either file (or a new file) and they appear automatically. */
 export const posts: BlogPost[] = [...givingPosts, ...programPosts].sort((a, b) =>
   b.date.localeCompare(a.date),
 );

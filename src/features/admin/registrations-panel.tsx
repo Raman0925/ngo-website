@@ -25,14 +25,12 @@ interface RegistrationsPanelProps {
 const messageOf = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;
 
-/** Who signed up for one drive, with call/WhatsApp links and an attendance checklist. */
 export function RegistrationsPanel({ drive, onBack }: RegistrationsPanelProps) {
   const query = useQuery(registrationsQuery(drive.id));
   const attendance = useSetAttended(drive.id);
   const loadError = query.isError ? messageOf(query.error, "Could not load registrations.") : "";
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
-  // Ticks still saving, shown straight away; a failed save just drops its entry.
   const [saving, setSaving] = useState<Record<string, boolean>>({});
   const registrations =
     query.data?.map((r) => (r.id in saving ? { ...r, attended: saving[r.id]! } : r)) ?? null;

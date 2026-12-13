@@ -42,7 +42,6 @@ function renderDashboard(role: StaffRole = "admin") {
   return { session, user: userEvent.setup() };
 }
 
-/** The list item for a drive, found by its title. */
 const row = (title: string) =>
   screen.getByRole("heading", { name: title }).closest("li") as HTMLElement;
 
@@ -66,7 +65,6 @@ describe("Dashboard: drive list", () => {
     expect(item).toHaveTextContent("Tree plantation");
     expect(item).toHaveTextContent("Open");
     expect(item).toHaveTextContent("Mon, 14 Dec · 7:00 am – 9:00 am · Sector 10 park");
-    // Counts load after the list, so the drives show without waiting for them.
     await waitFor(() => expect(item).toHaveTextContent("12 people registered of 50"));
     expect(spotsTaken).toHaveBeenCalledWith(["up", "dr", "pa"]);
   });
@@ -124,7 +122,6 @@ describe("Dashboard: creating and editing", () => {
     await user.click(await screen.findByRole("button", { name: "New drive" }));
 
     expect(screen.getByRole("heading", { name: "New drive" })).toHaveFocus();
-    // A new drive has no results yet, so those fields are hidden.
     expect(screen.queryByLabelText(/^People who came/)).not.toBeInTheDocument();
     await user.type(screen.getByLabelText(/^Title/), "Road safety talk");
     await user.type(screen.getByLabelText(/^Date/), "2026-12-21");
@@ -193,7 +190,7 @@ describe("Dashboard: creating and editing", () => {
     await user.click(screen.getByRole("button", { name: "Save drive" }));
     expect(saveDrive).toHaveBeenCalledWith(
       expect.objectContaining({ status: "draft", starts_at: "2026-12-21T01:30:00.000Z" }),
-      undefined, // a new drive, not an update
+      undefined,
     );
   });
 
@@ -246,10 +243,8 @@ describe("Dashboard: deleting", () => {
     await screen.findByRole("heading", { name: "Tree plantation" });
     await user.click(within(row("Tree plantation")).getByRole("button", { name: /Delete/ }));
     await user.click(screen.getByRole("button", { name: "Delete drive" }));
-    // Focus moves to the error so screen-reader users hear it straight away.
     expect(await screen.findByText("Could not delete the drive. Try again.")).toHaveFocus();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    // The page behind the open dialog is hidden from screen readers, hence `hidden: true`.
     expect(
       screen.getByRole("heading", { name: "Tree plantation", hidden: true }),
     ).toBeInTheDocument();

@@ -10,18 +10,15 @@ interface LocalImgProps {
   lang?: string;
 }
 
-/** `srcset` for a pre-optimised local image (`${base}-${w}.webp`). */
 export function localSrcSet(image: LocalImage): string {
   return image.widths.map((w) => `${image.base}-${w}.webp ${w}w`).join(", ");
 }
 
-/** Smallest variant at least `minWidth` wide (or the largest available). */
 export function localSrc(image: LocalImage, minWidth = 0): string {
   const w = image.widths.find((x) => x >= minWidth) ?? image.widths[image.widths.length - 1];
   return `${image.base}-${w}.webp`;
 }
 
-/** Responsive, lazy-loaded image for files in /public/media with reserved dimensions (no CLS). */
 export function LocalImg({
   image,
   alt,

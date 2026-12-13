@@ -15,7 +15,6 @@ export function Header() {
   const location = useLocation();
   const navRef = useRef<HTMLElement>(null);
 
-  // Close menus on route change.
   useEffect(() => setOpen(null), [location.pathname]);
 
   useEffect(() => {
@@ -38,7 +37,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b bg-bg/90 backdrop-blur-md transition-shadow",
+        "bg-bg/90 sticky top-0 z-40 border-b backdrop-blur-md transition-shadow",
         scrolled ? "border-line shadow-soft" : "border-transparent",
       )}
     >
@@ -62,17 +61,20 @@ export function Header() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : group.label)}
-                    className="flex items-center gap-1 rounded-full px-4 py-2 text-[0.95rem] font-semibold text-ink transition-colors hover:bg-muted hover:text-brand"
+                    className="text-ink hover:bg-muted hover:text-brand flex items-center gap-1 rounded-full px-4 py-2 text-[0.95rem] font-semibold transition-colors"
                   >
                     {group.label}
-                    <ChevronDown aria-hidden className={cn("size-4 transition-transform", isOpen && "rotate-180")} />
+                    <ChevronDown
+                      aria-hidden
+                      className={cn("size-4 transition-transform", isOpen && "rotate-180")}
+                    />
                   </button>
                   <div
                     id={panelId}
                     hidden={!isOpen}
                     className="absolute top-full left-1/2 w-[30rem] -translate-x-1/2 pt-3"
                   >
-                    <ul className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-white p-3 shadow-lift">
+                    <ul className="border-line shadow-lift grid grid-cols-2 gap-1 rounded-2xl border bg-white p-3">
                       {group.children.map((link) => (
                         <li key={link.href}>
                           <NavLink
@@ -80,14 +82,16 @@ export function Header() {
                             end
                             className={({ isActive }) =>
                               cn(
-                                "block rounded-xl p-3 transition-colors hover:bg-brand-soft",
+                                "hover:bg-brand-soft block rounded-xl p-3 transition-colors",
                                 isActive && "bg-brand-soft",
                               )
                             }
                           >
-                            <span className="block font-semibold text-ink">{link.label}</span>
+                            <span className="text-ink block font-semibold">{link.label}</span>
                             {link.description && (
-                              <span className="mt-0.5 block text-sm leading-snug text-ink-soft">{link.description}</span>
+                              <span className="text-ink-soft mt-0.5 block text-sm leading-snug">
+                                {link.description}
+                              </span>
                             )}
                           </NavLink>
                         </li>
@@ -100,7 +104,7 @@ export function Header() {
             <li>
               <NavLink
                 to={ROUTES.contact}
-                className="rounded-full px-4 py-2 text-[0.95rem] font-semibold text-ink transition-colors hover:bg-muted hover:text-brand"
+                className="text-ink hover:bg-muted hover:text-brand rounded-full px-4 py-2 text-[0.95rem] font-semibold transition-colors"
               >
                 Contact
               </NavLink>
@@ -109,7 +113,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* On phones the account sits at the top of the menu drawer. */}
           <div className="hidden sm:block">
             <AccountMenu />
           </div>

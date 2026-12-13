@@ -1,7 +1,6 @@
 import { AccessGate } from "./access-gate";
 import { StaffArea } from "./staff-area";
 
-/** /admin: staff sign-in, then the staff dashboard. Everything loads in the browser. */
 export function AdminPage() {
   return (
     <section className="container-page py-10 sm:py-14">

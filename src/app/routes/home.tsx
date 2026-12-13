@@ -66,7 +66,6 @@ const WAYS_TO_HELP = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
       <section className="bg-brand-dark relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Img id="fieldTeam" ratio="16/9" priority sizes="100vw" className="object-[center_35%]" />
@@ -106,14 +105,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Staff announcements (loaded in the browser; hidden when there are none) */}
       <HomeAnnouncements />
 
       <StatStrip stats={headlineStats} />
 
       {flagshipProject && <FlagshipProject project={flagshipProject} />}
 
-      {/* Our work */}
       <section className="section" aria-labelledby="work-heading">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -140,7 +137,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Recent drives, told through press clippings */}
       <section className="section bg-white" aria-labelledby="drives-heading">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_2fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -160,12 +156,10 @@ export default function HomePage() {
               </Link>
             </Button>
           </div>
-          {/* The flagship project's report is already shown in its own section above. */}
           <DrivesTimeline limit={5} exclude={flagshipProject?.clipping} />
         </div>
       </section>
 
-      {/* Watch our work — real Instagram reels */}
       {featuredVideos.length > 0 && (
         <section className="section" aria-labelledby="watch-heading">
           <div className="container-page">
@@ -193,7 +187,6 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* From the field — photo mosaic */}
       <section className="section bg-white" aria-labelledby="field-heading">
         <div className="container-page">
           <SectionHeading
@@ -207,7 +200,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Ways to help */}
       <section className="section">
         <div className="container-page">
           <SectionHeading
@@ -254,7 +246,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Updates signup */}
       <section className="pb-20">
         <div className="container-page">
           <div className="bg-accent-soft grid items-center gap-8 rounded-3xl p-8 sm:p-12 lg:grid-cols-2">

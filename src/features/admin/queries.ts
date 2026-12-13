@@ -15,7 +15,6 @@ export const registrationsQuery = (driveId: string) =>
     queryFn: () => listRegistrations(driveId),
   });
 
-/** Create (no id) or update a drive; /events picks it up on its next load. */
 export function useSaveDrive() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -38,7 +37,6 @@ export function useDeleteDrive() {
   });
 }
 
-/** Save "attended" for one registration, then update the cached list. */
 export function useSetAttended(driveId: string) {
   const queryClient = useQueryClient();
   return useMutation({

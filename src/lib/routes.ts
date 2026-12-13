@@ -1,4 +1,3 @@
-/** Central list of internal paths. Use these instead of string literals. */
 export const ROUTES = {
   home: "/",
   about: "/about",
@@ -14,7 +13,6 @@ export const ROUTES = {
   project: (slug: string) => `/projects/${slug}`,
   getInvolved: "/get-involved",
   donate: "/donate",
-  /** Donate page with a cause (project or campaign) pre-selected. */
   donateFor: (slug: string) => `/donate?campaign=${slug}`,
   donateThanks: "/donate/thank-you",
   volunteer: "/volunteer",

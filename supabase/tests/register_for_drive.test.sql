@@ -1,7 +1,3 @@
--- public.register_for_drive(): the only way to create a registration.
--- Drive 1: published, capacity 5, 3 taken. Drive 6: published, unlimited.
-
--- Happy path, signed out ---------------------------------------------------------
 begin;
 set local role anon;
 
@@ -28,7 +24,6 @@ select tests.check(
   'an anonymous registration has no user_id');
 rollback;
 
--- Happy path, signed in ----------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"22222222-0000-0000-0000-000000000001"}';
@@ -47,7 +42,6 @@ select tests.check(
   'phone 09123456789 is stored as 9123456789');
 rollback;
 
--- Drive not open -----------------------------------------------------------------
 begin;
 set local role anon;
 
@@ -78,7 +72,6 @@ select tests.throws(
   'cannot register for a drive that does not exist');
 rollback;
 
--- Capacity (drive 1: 5 places, 3 taken) -------------------------------------------
 begin;
 set local role anon;
 
@@ -98,8 +91,6 @@ select tests.throws(
   'nobody else fits once the drive is full');
 rollback;
 
--- Repeat sign-ups ------------------------------------------------------------------
--- Not an error (that would reveal who is registered): the existing id comes back.
 begin;
 set local role anon;
 
@@ -140,10 +131,7 @@ select tests.throws(
   'on a full drive a registered phone also gets drive_full (no way to probe)');
 rollback;
 
--- Spam brake: at most 30 sign-ups per drive in 10 minutes ---------------------------
 begin;
--- As the table owner: make drive 6's fixture registration old, then add 40 sign-ups
--- from 11 minutes ago (do not count) and 29 from a minute ago (do count).
 update public.registrations set created_at = now() - interval '1 hour'
   where drive_id = 'd0000000-0000-0000-0000-000000000006';
 insert into public.registrations (drive_id, name, phone, created_at)
@@ -171,7 +159,6 @@ select tests.check(
   'the brake is per drive: other drives still take sign-ups');
 rollback;
 
--- Invalid input --------------------------------------------------------------------
 begin;
 set local role anon;
 

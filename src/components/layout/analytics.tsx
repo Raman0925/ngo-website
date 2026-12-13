@@ -3,7 +3,6 @@ import { useConsent } from "~/lib/consent";
 
 const domain = import.meta.env.VITE_PLAUSIBLE_DOMAIN as string | undefined;
 
-/** Loads Plausible (cookie-less analytics) only if configured AND the visitor accepted cookies. */
 export function Analytics() {
   const consent = useConsent();
   useEffect(() => {

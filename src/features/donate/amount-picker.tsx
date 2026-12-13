@@ -8,7 +8,6 @@ interface FrequencyToggleProps {
   onChange: (f: Frequency) => void;
 }
 
-/** Accessible one-time / monthly radiogroup styled as a segmented control. */
 export function FrequencyToggle({ value, onChange }: FrequencyToggleProps) {
   const options: { value: Frequency; label: string }[] = [
     { value: "one-time", label: "Give once" },
@@ -56,7 +55,6 @@ function impactFor(amount: number): string | undefined {
   return impactLadder.find((i) => i.amount === amount)?.label;
 }
 
-/** Preset amounts with impact labels, plus a custom amount input. */
 export function AmountPicker({ frequency, amount, custom, onPreset, onCustom }: AmountPickerProps) {
   const presets = PRESETS[frequency];
   const customNum = Number(custom);

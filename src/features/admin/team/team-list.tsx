@@ -13,7 +13,6 @@ interface TeamListProps {
   onDelete: (member: TeamMemberRow) => void;
 }
 
-/** Everyone, grouped and ordered like the public team page, with Edit and Delete. */
 export function TeamList({ members, onNew, onEdit, onDelete }: TeamListProps) {
   const groups = groupMembers(sortMembers(members), (m) => m.team_group);
 
@@ -65,7 +64,6 @@ function MemberItem({ member, onEdit, onDelete }: MemberItemProps) {
   const photoUrl = member.photo_path ? mediaUrl(member.photo_path) : "";
   return (
     <li className="border-line bg-surface shadow-soft flex flex-wrap items-center gap-4 rounded-2xl border p-4">
-      {/* The name is right beside the photo, so the photo needs no alt text of its own. */}
       <MemberPhoto
         name={member.name}
         photoUrl={photoUrl || undefined}

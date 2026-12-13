@@ -10,7 +10,6 @@ import { DriveSummary } from "./drive-summary";
 import { myRegistrationsQuery } from "./queries";
 import { UpcomingItem } from "./upcoming-registration";
 
-/** The signed-in volunteer's registrations: upcoming (cancellable) and past. */
 export function MyDrives({ userId }: { userId: string }) {
   const query = useQuery(myRegistrationsQuery(userId));
   const [notice, setNotice] = useState("");
@@ -51,7 +50,6 @@ export function MyDrives({ userId }: { userId: string }) {
 }
 
 interface MyDrivesBodyProps {
-  /** Undefined while loading or after an error. */
   registrations: MyRegistration[] | undefined;
   failed: boolean;
   onRetry: () => void;

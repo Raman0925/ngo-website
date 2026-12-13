@@ -12,7 +12,6 @@ export const JOB_TYPES: JobType[] = [
 export const MAX_LIST_ITEMS = 15;
 export const MAX_LINE_LENGTH = 200;
 
-/** Textarea text → one trimmed item per line, blank lines dropped. */
 export function linesToList(text: string): string[] {
   return text
     .split(/\r?\n/)
@@ -20,7 +19,6 @@ export function linesToList(text: string): string[] {
     .filter(Boolean);
 }
 
-/** A textarea with one item per line, checked line by line so errors say which line is wrong. */
 const listOfLines = z
   .string()
   .superRefine((text, ctx) => {
@@ -41,7 +39,6 @@ const listOfLines = z
   })
   .transform(linesToList);
 
-/** https:// web address or mailto: email link. The database allows nothing else. */
 export function isApplyLink(value: string): boolean {
   if (/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(value)) return true;
   try {
@@ -61,10 +58,6 @@ const applyUrl = z
   )
   .transform((v) => v || null);
 
-/**
- * The job form. Inputs are what the browser gives (strings and a checkbox); the parsed output
- * is ready for the database. Limits mirror the checks on public.jobs.
- */
 export const jobFormSchema = z.object({
   title: z.string().trim().min(3, "At least 3 characters").max(120, "Up to 120 characters"),
   location: z
@@ -84,12 +77,9 @@ export const jobFormSchema = z.object({
   published: z.boolean(),
 });
 
-/** What the form fields hold. */
 export type JobFormInput = z.input<typeof jobFormSchema>;
-/** What the form produces after validation. */
 export type JobFormData = z.output<typeof jobFormSchema>;
 
-/** A blank form for a new job. Starts hidden, like the database default. */
 export function emptyJobForm(): JobFormInput {
   return {
     title: "",
@@ -103,7 +93,6 @@ export function emptyJobForm(): JobFormInput {
   };
 }
 
-/** An existing job → form fields. */
 export function jobToForm(job: JobRow): JobFormInput {
   return {
     title: job.title,
@@ -117,7 +106,6 @@ export function jobToForm(job: JobRow): JobFormInput {
   };
 }
 
-/** Validated form data → the row to insert or update. */
 export function formToJob(data: JobFormData): JobInsert {
   return {
     title: data.title,

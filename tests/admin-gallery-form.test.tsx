@@ -24,7 +24,6 @@ const photo: GalleryPhoto = {
 const jpg = () => new File(["x"], "camp.jpg", { type: "image/jpeg" });
 
 beforeEach(() => {
-  // jsdom has no object URLs; the form uses one for the preview.
   URL.createObjectURL = vi.fn(() => "blob:preview-1");
   URL.revokeObjectURL = vi.fn();
 });
@@ -68,7 +67,6 @@ describe("photoFormSchema", () => {
   it("maps a photo to the form and back", () => {
     const form = photoToForm(photo);
     expect(form).toEqual({ caption: photo.caption, album: "Health", published: false });
-    // The parsed form is exactly the columns to save.
     expect(photoFormSchema.parse(form)).toEqual(form);
   });
 });

@@ -16,10 +16,8 @@ import {
   useUpdateGalleryPhoto,
 } from "./queries";
 
-/** The list (with the upload form on top), or the form for editing one photo. */
 type View = { kind: "list" } | { kind: "edit"; photo: GalleryPhoto };
 
-/** The Gallery tab: upload photos for /gallery, then edit, hide or delete them. */
 export function GalleryAdmin() {
   const photos = useQuery(adminGalleryQuery);
   const addPhoto = useAddGalleryPhoto();
@@ -28,10 +26,8 @@ export function GalleryAdmin() {
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>({ kind: "list" });
   const [toDelete, setToDelete] = useState<GalleryPhoto | null>(null);
-  // Bumped after each upload so the upload form starts fresh (empty file picker and caption).
   const [uploadRound, setUploadRound] = useState(0);
 
-  // Each switch moves focus to the new view's heading, for keyboard and screen-reader users.
   const viewRef = useRef<HTMLDivElement>(null);
   const focusLater = usePendingFocus();
   const show = (next: View, message = "") => {

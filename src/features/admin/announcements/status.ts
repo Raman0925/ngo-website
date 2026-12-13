@@ -8,10 +8,6 @@ export const STATUS_LABELS: Record<AnnouncementStatus, string> = {
   ended: "Ended",
 };
 
-/**
- * Whether visitors see an announcement right now. "Ended" wins over "Draft": publishing an
- * ended announcement wouldn't show it, its date needs changing first.
- */
 export function announcementStatus(
   a: Pick<Announcement, "published" | "ends_at">,
   now: Date = new Date(),

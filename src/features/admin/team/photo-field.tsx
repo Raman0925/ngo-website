@@ -6,22 +6,17 @@ import { MemberPhoto } from "~/features/team/member-photo";
 import { ACCEPTED_PHOTO_TYPES, photoProblem } from "~/lib/supabase/media";
 import { useObjectUrl } from "../use-object-url";
 
-/** What should happen to the photo on save. */
 export type PhotoChoice = { kind: "keep" } | { kind: "remove" } | { kind: "new"; file: File };
 
 interface PhotoFieldProps {
-  /** The person's name, for the initials shown when there's no photo. */
   name: string;
-  /** URL of the saved photo, or "" when there is none. */
   currentUrl: string;
   choice: PhotoChoice;
   onChange: (choice: PhotoChoice) => void;
 }
 
-/** Pick, preview or remove a portrait. Nothing is uploaded until the form is saved. */
 export function PhotoField({ name, currentUrl, choice, onChange }: PhotoFieldProps) {
   const [problem, setProblem] = useState("");
-  // Changing the key empties the file input after "Remove photo".
   const [inputKey, setInputKey] = useState(0);
   const previewUrl = useObjectUrl(choice.kind === "new" ? choice.file : null);
 

@@ -29,7 +29,6 @@ function renderPanel() {
   return { onBack, user: userEvent.setup() };
 }
 
-/** The value shown under a total's label, e.g. total("People") → "4". */
 const total = (label: string) => screen.getByText(label, { selector: "dt" }).nextElementSibling;
 
 beforeEach(() => {
@@ -67,7 +66,6 @@ describe("RegistrationsPanel", () => {
     const whatsapp = within(card).getByRole("link", { name: /WhatsApp/ });
     expect(whatsapp).toHaveAttribute("href", "https://wa.me/919123456789");
     expect(whatsapp).toHaveAttribute("target", "_blank");
-    // Styled as buttons so they are easy to tap on a phone; WhatsApp green with good contrast.
     expect(call).toHaveClass("h-9");
     expect(whatsapp).toHaveClass("text-[#0e6e3a]");
   });
@@ -148,8 +146,8 @@ describe("RegistrationsPanel", () => {
 
     await user.click(asha);
     expect(asha).toBeDisabled();
-    expect(ravi).toBeEnabled(); // other rows can still be ticked
-    await user.click(asha); // ignored while saving
+    expect(ravi).toBeEnabled();
+    await user.click(asha);
     expect(setAttended).toHaveBeenCalledOnce();
 
     await act(async () => finish());

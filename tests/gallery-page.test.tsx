@@ -12,7 +12,6 @@ vi.mock("~/lib/supabase/media", () => ({
   mediaUrl: (path: string) => `https://cdn.test/${path}`,
 }));
 
-// Parts of the page animate on scroll; jsdom has no IntersectionObserver.
 vi.stubGlobal(
   "IntersectionObserver",
   class {
@@ -29,7 +28,6 @@ const rows = [
 
 type Result = { data: unknown; error: unknown };
 
-/** Point getSupabase() at a fake whose gallery query resolves to `result`. */
 function useFake(result: Result | Promise<Result>) {
   const query = fakeQuery(result);
   vi.mocked(getSupabase).mockReturnValue(asSupabase(fakeClient({ query })));
@@ -45,7 +43,6 @@ function renderPage() {
   return userEvent.setup();
 }
 
-/** Captions of the photo buttons in the grid, in order. */
 const gridCaptions = () =>
   screen
     .getAllByRole("button", { name: /^Open image: / })
@@ -159,7 +156,6 @@ describe("/gallery with uploaded photos", () => {
       `1 / ${total}`,
     );
 
-    // Wraps around from the first photo to the last.
     await user.click(screen.getByRole("button", { name: "Previous image" }));
     expect(screen.getByRole("dialog", { name: staticCaptions().at(-1) })).toBeInTheDocument();
 
@@ -193,7 +189,6 @@ describe("/gallery when uploads arrive late", () => {
     expect(gridCaptions().indexOf(first)).toBe(0);
 
     finish({ data: rows, error: null });
-    // The tile moved two places down, but its shape stays the same.
     await waitFor(() => expect(gridCaptions().indexOf(first)).toBe(2));
     expect(tile().style.aspectRatio).toBe(shapeBefore);
   });

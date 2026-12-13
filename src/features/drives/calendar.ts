@@ -17,7 +17,6 @@ type CalendarDrive = Pick<
   | "what_to_bring"
 >;
 
-/** Plain-text details for calendar entries. */
 function driveDetails(drive: CalendarDrive): string {
   return [
     ACTIVITY_LABELS[drive.activity],
@@ -47,7 +46,6 @@ const gcalDate = (iso: string) =>
     .replace(/[-:]/g, "")
     .replace(/\.\d{3}/, "");
 
-/** "Add to Google Calendar" link with the drive pre-filled. */
 export function googleCalendarUrl(drive: CalendarDrive): string {
   const params = new URLSearchParams({
     action: "TEMPLATE",

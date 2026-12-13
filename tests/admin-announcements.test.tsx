@@ -50,12 +50,10 @@ const ended = makeAnnouncement({
 });
 
 function renderAdmin() {
-  // The tabs pass the session, but this tab doesn't need it.
   render(<AnnouncementsAdmin />);
   return userEvent.setup();
 }
 
-/** The list item for an announcement, found by its title. */
 const row = (title: string) =>
   screen.getByRole("heading", { name: title }).closest("li") as HTMLElement;
 
@@ -153,7 +151,6 @@ describe("AnnouncementsAdmin: creating", () => {
       "Saved “Volunteers needed” as a draft — not on the website yet.",
     );
     expect(screen.getByRole("heading", { name: "Announcements" })).toHaveFocus();
-    // Newest first: the new one is at the top.
     expect(within(screen.getByRole("list")).getAllByRole("heading")[0]).toHaveTextContent(
       "Volunteers needed",
     );
@@ -310,7 +307,6 @@ describe("AnnouncementsAdmin: deleting", () => {
     expect(
       await within(dialog).findByText("Could not delete the announcement. Please try again."),
     ).toBeInTheDocument();
-    // Still listed (behind the open dialog, so hidden from the accessibility tree for now).
     expect(screen.getByRole("heading", { name: draft.title, hidden: true })).toBeInTheDocument();
   });
 });

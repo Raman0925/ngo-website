@@ -4,10 +4,6 @@ import type { Drive, Registration } from "~/lib/supabase/database.types";
 
 type Result = { data: unknown; error: unknown; count?: number | null };
 
-/**
- * A chainable stand-in for a Supabase query (`from(...).select().eq()...`).
- * Every call is recorded in `calls`; awaiting it resolves to `result` (a value or a promise).
- */
 export function fakeQuery(result: Result | Promise<Result>) {
   const calls: [string, ...unknown[]][] = [];
   const query: Record<string, unknown> = {
@@ -25,7 +21,6 @@ export function fakeQuery(result: Result | Promise<Result>) {
   return query as typeof query & { calls: [string, ...unknown[]][] };
 }
 
-/** A fake client whose `from()` returns `query` and whose `rpc()` resolves to `rpcResult`. */
 export function fakeClient({
   query = fakeQuery({ data: [], error: null }),
   rpcResult = { data: null, error: null } as Result,
@@ -38,7 +33,6 @@ export function fakeClient({
 
 export const asSupabase = (fake: ReturnType<typeof fakeClient>) => fake as unknown as Supabase;
 
-/** A published drive next week; override any field. */
 export function makeDrive(overrides: Partial<Drive> = {}): Drive {
   return {
     id: "d1",
@@ -64,7 +58,6 @@ export function makeDrive(overrides: Partial<Drive> = {}): Drive {
   };
 }
 
-/** One registration (a single person, attendance not marked yet); override any field. */
 export function makeRegistration(overrides: Partial<Registration> = {}): Registration {
   return {
     id: "reg-1",

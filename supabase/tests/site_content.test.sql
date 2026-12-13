@@ -1,7 +1,3 @@
--- Announcements, jobs, team members, gallery photos, staff RPCs and media storage.
--- Fixture ids: announcements f1..., jobs f2..., team f3..., photos f4... (see fixtures.sql).
-
--- Signed-out visitor -----------------------------------------------------------
 begin;
 set local role anon;
 
@@ -35,7 +31,6 @@ select tests.throws(
   'anon cannot upload photos');
 rollback;
 
--- Signed-in volunteer ----------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"11111111-0000-0000-0000-000000000001"}';
@@ -63,7 +58,6 @@ select tests.throws(
   'a volunteer cannot upload photos');
 rollback;
 
--- Coordinator ------------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000001"}';
@@ -116,7 +110,6 @@ select tests.throws(
   'a coordinator cannot list staff');
 rollback;
 
--- Admin: staff management -------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000001"}';
@@ -163,7 +156,6 @@ select tests.throws(
   'an admin cannot remove themselves');
 rollback;
 
--- Data checks ------------------------------------------------------------------
 begin;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000001"}';
@@ -196,7 +188,6 @@ select tests.throws(
   'apply links must be https or mailto');
 rollback;
 
--- Never leave the site without an admin -------------------------------------------
 begin;
 select tests.throws(
   $$select private.keep_one_admin('aaaaaaaa-0000-0000-0000-000000000001')$$,
@@ -219,12 +210,10 @@ select tests.check(
   'staff cannot delete files outside the team and gallery folders');
 rollback;
 
--- Storage bucket ---------------------------------------------------------------
 select tests.check(
   (select public and file_size_limit = 5242880 from storage.buckets where id = 'media'),
   'the media bucket is public with a 5 MB limit');
 
--- Privileges -------------------------------------------------------------------
 select tests.check(
   not has_function_privilege('anon', 'public.add_staff(text, public.staff_role)', 'execute')
     and not has_function_privilege('anon', 'public.remove_staff(uuid)', 'execute')

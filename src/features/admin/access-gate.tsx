@@ -11,10 +11,6 @@ export interface StaffSession {
   signOut: () => Promise<void>;
 }
 
-/**
- * Shows the dashboard only to signed-in staff; everyone else gets a short explanation.
- * This is just a friendlier screen: row-level security in the database is the real lock.
- */
 export function AccessGate({ children }: { children: (session: StaffSession) => ReactNode }) {
   const { status, user, role, signInWithGoogle, signOut } = useAuth();
 
@@ -72,7 +68,7 @@ function SignInCard({ onSignIn }: { onSignIn: () => Promise<void> }) {
     setBusy(true);
     setFailed(false);
     try {
-      await onSignIn(); // Normally the page leaves for Google here.
+      await onSignIn();
     } catch {
       setFailed(true);
     } finally {

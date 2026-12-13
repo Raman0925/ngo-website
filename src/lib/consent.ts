@@ -16,9 +16,7 @@ function read(): Consent {
 export function setConsent(value: Exclude<Consent, "unset">): void {
   try {
     window.localStorage.setItem(KEY, value);
-  } catch {
-    /* storage blocked — consent applies for this page view only */
-  }
+  } catch {}
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -31,7 +29,6 @@ function subscribe(cb: () => void): () => void {
   };
 }
 
-/** Current consent. Returns "accepted" during prerender so the banner is not baked into static HTML. */
 export function useConsent(): Consent {
   return useSyncExternalStore(subscribe, read, () => "accepted");
 }

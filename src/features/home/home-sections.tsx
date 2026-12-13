@@ -14,14 +14,8 @@ import { formatDate } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
 import type { PressClipping } from "~/types";
 
-/* -------------------------------- Our work -------------------------------- */
-
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/**
- * The five programs as photo tiles: two large tiles on top, three below.
- * Each tile shows how much real press and video coverage that work has.
- */
 export function WorkMosaic() {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
@@ -34,7 +28,6 @@ export function WorkMosaic() {
             key={p.slug}
             className={cn(
               large ? "lg:col-span-3" : "lg:col-span-2",
-              // Keep the last tile full-width on two-column tablets so the grid has no gap.
               i === programs.length - 1 && "sm:col-span-2 lg:col-span-2",
             )}
           >
@@ -113,15 +106,12 @@ export function WorkMosaic() {
   );
 }
 
-/* ------------------------------ Recent drives ------------------------------ */
-
 interface Drive {
   key: string;
   date: string;
   clippings: PressClipping[];
 }
 
-/** One drive is often covered by several papers on the same day — group them. */
 function groupDrives(clippings: PressClipping[]): Drive[] {
   const map = new Map<string, Drive>();
   for (const c of clippings) {
@@ -133,10 +123,6 @@ function groupDrives(clippings: PressClipping[]): Drive[] {
   return [...map.values()];
 }
 
-/**
- * Timeline of recent drives, told through the newspaper clippings that covered them.
- * Each clipping thumbnail opens the full-size reader.
- */
 export function DrivesTimeline({ limit = 5, exclude }: { limit?: number; exclude?: string }) {
   const drives = useMemo(
     () => groupDrives(pressClippings.filter((c) => c.slug !== exclude)).slice(0, limit),
@@ -209,8 +195,6 @@ export function DrivesTimeline({ limit = 5, exclude }: { limit?: number; exclude
   );
 }
 
-/* ----------------------------- Photo mosaic ----------------------------- */
-
 const MOSAIC: { id: string; caption: string; tall?: boolean }[] = [
   { id: "kargilPlantation", caption: "Kargil Vijay Diwas plantation, Oxygen Stadium", tall: true },
   { id: "fieldRow", caption: "Planting a row of saplings in the IMT area" },
@@ -222,7 +206,6 @@ const MOSAIC: { id: string; caption: string; tall?: boolean }[] = [
   { id: "birdFeeder", caption: "Putting up bird feeders and water bowls", tall: true },
 ];
 
-/** Masonry-style grid of real field photos and reel stills. */
 export function FieldMosaic() {
   return (
     <ul className="columns-2 gap-4 md:columns-3 lg:columns-4">

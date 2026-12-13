@@ -24,7 +24,6 @@ const mockUpcoming = vi.mocked(listUpcomingDrives);
 const mockPast = vi.mocked(listPastDrives);
 const mockSpots = vi.mocked(spotsTaken);
 
-// The page's call-to-action band animates on scroll; jsdom has no IntersectionObserver.
 vi.stubGlobal(
   "IntersectionObserver",
   class {

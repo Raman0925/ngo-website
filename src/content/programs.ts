@@ -2,7 +2,6 @@ import type { CauseArea, Program, Stat } from "~/types";
 import { pressClippings } from "./press";
 import { workVideos } from "./videos";
 
-/** Live counts of newspaper reports and field videos for a cause. */
 function coverage(cause: CauseArea): Stat[] {
   const press = pressClippings.filter((c) => c.topic === cause).length;
   const videos = workVideos.filter((v) => v.topic === cause).length;
@@ -16,13 +15,6 @@ function coverage(cause: CauseArea): Stat[] {
   ];
 }
 
-/**
- * Sahas' five areas of work. Everything here describes work Sahas has actually done
- * (see the press clippings in press.ts and the reels in videos.ts). Outcome numbers
- * come only from published newspaper reports — update them as the work grows.
- *
- * `cause` also links each program to the matching press clippings and videos.
- */
 export const programs: Program[] = [
   {
     slug: "green-drives",

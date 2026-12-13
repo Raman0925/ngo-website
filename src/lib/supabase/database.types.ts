@@ -1,7 +1,3 @@
-/**
- * Database types for the Supabase project, in the same shape `supabase gen types typescript`
- * produces. Keep in sync with supabase/migrations.
- */
 export type DriveActivity =
   "plantation" | "cleanup" | "health_camp" | "road_safety" | "animal_care" | "other";
 export type DriveStatus = "draft" | "published" | "cancelled" | "completed";

@@ -1,11 +1,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
-/**
- * /admin against a fake Supabase. The CI build uses VITE_SUPABASE_URL=https://example.supabase.co,
- * so every request to that host is answered here and the real project is never touched.
- */
 const SUPABASE_URL = "https://example.supabase.co";
-/** supabase-js keeps the session in localStorage under sb-<project ref>-auth-token. */
 const STORAGE_KEY = "sb-example-auth-token";
 
 const USER = { id: "11111111-1111-1111-1111-111111111111", email: "asha@example.org" };
@@ -14,7 +9,6 @@ const DRIVE = {
   id: "d1",
   title: "Tree plantation at Sector 10 park",
   activity: "plantation",
-  // Far in the future so it always shows under "Upcoming".
   starts_at: "2099-12-14T01:30:00+00:00",
   ends_at: "2099-12-14T03:30:00+00:00",
   place: "Sector 10 park",
@@ -46,13 +40,10 @@ const REGISTRATION = {
 };
 
 interface FakeOptions {
-  /** Staff role of the signed-in user, or null for a volunteer. */
   role: "admin" | "coordinator" | null;
-  /** Bodies of PATCH requests to /registrations, for assertions. */
   patches?: unknown[];
 }
 
-/** Answer auth and REST calls the way Supabase would. */
 async function fakeSupabase(page: Page, { role, patches = [] }: FakeOptions) {
   await page.route(`${SUPABASE_URL}/auth/v1/**`, (route) =>
     route.fulfill({ status: 400, json: { error: "unexpected auth call in test" } }),
@@ -75,7 +66,6 @@ async function fakeSupabase(page: Page, { role, patches = [] }: FakeOptions) {
   });
 }
 
-/** Pretend a user signed in earlier: put a session where supabase-js looks for it. */
 async function seedSession(page: Page) {
   await page.addInitScript(
     ({ key, user }) => {
@@ -133,7 +123,6 @@ test("a coordinator sees drives and can mark attendance", async ({ page }) => {
 
   const drive = page.getByRole("listitem").filter({ hasText: DRIVE.title });
   await expect(drive).toContainText("2 people registered of 50");
-  // Coordinators can't delete; that's for admins.
   await expect(drive.getByRole("button", { name: /Delete/ })).toHaveCount(0);
 
   await drive.getByRole("button", { name: /Registrations/ }).click();
@@ -160,7 +149,6 @@ test("an admin can open the new-drive form and sees validation errors", async ({
   await expect(page.getByText("Pick a date")).toBeVisible();
 });
 
-/** Where the account controls are: the menu drawer on phones, else the header (photo menu opened). */
 async function openAccountArea(page: Page, isMobile: boolean, signedIn: boolean) {
   if (isMobile) {
     await page.getByRole("button", { name: "Open menu" }).click();

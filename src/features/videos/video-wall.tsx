@@ -7,12 +7,10 @@ import { ReelCard } from "./reel-card";
 interface VideoWallProps {
   videos: WorkVideo[];
   filterable?: boolean;
-  /** Number of videos shown before "Show more". */
   pageSize?: number;
   className?: string;
 }
 
-/** Filterable, paginated grid of work videos. Inline-playable videos are listed first. */
 export function VideoWall({ videos, filterable = true, pageSize = 12, className }: VideoWallProps) {
   const [topic, setTopic] = useState<WorkTopic | "All">("All");
   const [visible, setVisible] = useState(pageSize);
@@ -20,7 +18,6 @@ export function VideoWall({ videos, filterable = true, pageSize = 12, className 
   const topics = useMemo(() => ["All", ...new Set(videos.map((v) => v.topic))] as const, [videos]);
   const filtered = useMemo(() => {
     const list = topic === "All" ? videos : videos.filter((v) => v.topic === topic);
-    // Stable sort: videos that play on-site first, then the rest in original (newest-first) order.
     const playsHere = (v: WorkVideo) => (v.youtubeId || v.embeddable ? 0 : 1);
     return [...list].sort((a, b) => playsHere(a) - playsHere(b));
   }, [videos, topic]);

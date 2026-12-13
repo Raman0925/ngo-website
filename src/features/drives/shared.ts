@@ -29,17 +29,12 @@ const timeFmt = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
 });
 
-/** "Sun, 14 Dec · 7:00 am – 9:00 am" (India time). */
 export function formatDriveWhen(startsAt: string, endsAt: string): string {
   const start = new Date(startsAt);
   const end = new Date(endsAt);
   return `${dayFmt.format(start)} · ${timeFmt.format(start)} – ${timeFmt.format(end)}`;
 }
 
-/**
- * Indian mobile number → 10 digits, or null if it isn't one.
- * Accepts spaces, dashes, a leading 0 or +91 / 91.
- */
 export function normalizePhone(input: string): string | null {
   let digits = input.replace(/\D/g, "");
   if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
@@ -47,7 +42,6 @@ export function normalizePhone(input: string): string | null {
   return /^[6-9]\d{9}$/.test(digits) ? digits : null;
 }
 
-/** Fields a visitor fills in to join a drive. Mirrors the database checks. */
 export const registrationSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80, "Name is too long"),
   phone: z
@@ -59,7 +53,6 @@ export const registrationSchema = z.object({
 });
 export type RegistrationValues = z.infer<typeof registrationSchema>;
 
-/** Error codes raised by public.register_for_drive, mapped to friendly messages. */
 export const REGISTRATION_ERRORS: Record<string, string> = {
   drive_not_open: "Registration for this drive has closed.",
   drive_full: "Sorry, this drive is full. Please pick another one.",
@@ -67,7 +60,6 @@ export const REGISTRATION_ERRORS: Record<string, string> = {
   invalid_input: "Please check your details and try again.",
 };
 
-/** Turn a Supabase error into a message for the visitor. */
 export function registrationErrorMessage(error: unknown): string {
   const message = error instanceof Object && "message" in error ? String(error.message) : "";
   const match = Object.entries(REGISTRATION_ERRORS).find(([code]) => message.includes(code));

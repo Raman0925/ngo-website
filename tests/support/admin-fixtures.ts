@@ -3,10 +3,6 @@ import { makeDrive as baseDrive } from "./fake-supabase";
 
 export { makeRegistration } from "./fake-supabase";
 
-/**
- * The drive the admin tests use: Mon 14 Dec 2026, 7–9 am India time, capacity 50.
- * Override only what a test cares about.
- */
 export function makeDrive(overrides: Partial<Drive> = {}): Drive {
   return baseDrive({
     id: "drive-1",

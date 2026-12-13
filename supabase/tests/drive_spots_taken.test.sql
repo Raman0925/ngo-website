@@ -1,6 +1,3 @@
--- public.drive_spots_taken(): people registered per drive, without personal data.
--- Drive 1: 2 + 1 people. Drive 2 (draft): 2. Drive 3: none. Drive 4: 1. Drive 6: 4.
-
 begin;
 set local role anon;
 

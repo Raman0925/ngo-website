@@ -11,22 +11,14 @@ import { useObjectUrl } from "../use-object-url";
 import { photoFormSchema, type PhotoFormData, type PhotoFormInput } from "./photo-form-schema";
 
 interface PhotoFormProps {
-  /** Heading, e.g. "Upload a photo" or "Edit photo". */
   title: string;
-  /** h3 when the form sits inside the list; h2 when it is the whole view. */
   headingLevel?: "h2" | "h3";
   initialValues: PhotoFormInput;
-  /**
-   * Editing: the URL of the photo being edited. It is shown but can't be replaced.
-   * Leave out for a new upload, which shows the file picker instead.
-   */
   existingPhotoUrl?: string;
-  /** Save. `file` is the chosen photo (always set for a new upload, null when editing). */
   onSave: (data: PhotoFormData, file: File | null) => Promise<void>;
   onCancel?: () => void;
 }
 
-/** Upload a new gallery photo, or edit the caption, album and visibility of one. */
 export function PhotoForm({
   title,
   headingLevel: Heading = "h2",
@@ -51,7 +43,6 @@ export function PhotoForm({
 
   const chooseFile = (event: ChangeEvent<HTMLInputElement>) => {
     const chosen = event.target.files?.[0] ?? null;
-    // Catch the wrong type or size now, before anything is uploaded.
     const problem = chosen ? photoProblem(chosen) : "";
     setFileError(problem);
     setFile(chosen && !problem ? chosen : null);
@@ -68,7 +59,6 @@ export function PhotoForm({
   });
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
-    // Check the file alongside the other fields, so every problem shows at once.
     if (isNew && !file && !fileError) setFileError("Choose a photo to upload.");
     return save(event);
   };

@@ -1,4 +1,3 @@
-/** Every cache key, grouped by table. Invalidating `x.all` refreshes every list of x. */
 export const queryKeys = {
   drives: {
     all: ["drives"] as const,

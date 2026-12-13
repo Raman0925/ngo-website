@@ -24,7 +24,6 @@ function LoadingDrives() {
   );
 }
 
-/** Friendly message with the WhatsApp Community link (empty list, no backend, errors). */
 function DrivesMessage({
   title,
   text,

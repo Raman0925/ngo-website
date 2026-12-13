@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-/** The "Add staff" form: an email and a role. */
 export const addStaffSchema = z.object({
   email: z
     .string()

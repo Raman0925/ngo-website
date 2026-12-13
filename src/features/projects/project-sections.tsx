@@ -38,7 +38,6 @@ import {
 import { ROUTES } from "~/lib/routes";
 import type { MilestoneStatus, Project } from "~/types";
 
-/** Opens the page's single clipping reader at the given clipping slug. */
 export type OpenClipping = (slug: string) => void;
 
 const STATUS_TEXT: Record<MilestoneStatus, string> = {
@@ -49,10 +48,6 @@ const STATUS_TEXT: Record<MilestoneStatus, string> = {
 
 const acres = (n: number) => `${formatNumber(n)} ${n === 1 ? "acre" : "acres"}`;
 
-/**
- * Opens WhatsApp in a new tab; says so to screen readers. Forwards props so it works inside
- * `<Button asChild>` (which passes its classes down via Slot).
- */
 function WhatsAppLink({
   project,
   children,
@@ -71,15 +66,12 @@ function WhatsAppLink({
   );
 }
 
-/* --------------------------------- Hero --------------------------------- */
-
 export function ProjectHero({ project: p, crumbs }: { project: Project; crumbs: Crumb[] }) {
   const doneCount = p.milestones.filter((m) => m.status === "done").length;
   const currentSteps = p.milestones.filter((m) => m.status === "current");
 
   return (
     <section className="bg-brand-dark relative isolate overflow-hidden">
-      {/* Soft decorative glow; purely visual. */}
       <div
         aria-hidden
         className="absolute -top-40 -right-40 -z-10 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(242,184,75,0.16),transparent_65%)]"
@@ -115,7 +107,6 @@ export function ProjectHero({ project: p, crumbs }: { project: Project; crumbs: 
           </div>
         </div>
 
-        {/* Status card: what's done, what's happening now. */}
         <div className="shadow-lift rounded-3xl bg-white p-6 sm:p-8">
           <p className="text-ink-soft text-sm font-semibold">Trees planted so far</p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
@@ -184,8 +175,6 @@ export function ProjectHero({ project: p, crumbs }: { project: Project; crumbs: 
   );
 }
 
-/* ------------------------------ Key facts ------------------------------ */
-
 export function ProjectFacts({ project: p }: { project: Project }) {
   const facts: { Icon: LucideIcon; value: string; label: string }[] = [
     { Icon: MapPin, value: acres(p.areaAcres), label: "Site area" },
@@ -201,7 +190,6 @@ export function ProjectFacts({ project: p }: { project: Project }) {
     <section aria-label="Project at a glance" className="border-line border-b bg-white">
       <dl className="container-page grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
         {facts.map(({ Icon, value, label }) => (
-          // dt before dd for valid markup; flex-col-reverse shows the number first.
           <div key={label} className="flex flex-col-reverse justify-end gap-1">
             <dt className="text-ink-soft text-sm">{label}</dt>
             <dd className="font-display text-brand flex items-center gap-2 text-2xl font-semibold whitespace-nowrap lg:text-3xl">
@@ -214,8 +202,6 @@ export function ProjectFacts({ project: p }: { project: Project }) {
     </section>
   );
 }
-
-/* ---------------------- The idea + what we're planting ---------------------- */
 
 const BENEFIT_ICONS: Record<Project["benefits"][number]["icon"], LucideIcon> = {
   air: Wind,
@@ -271,7 +257,6 @@ export function ProjectIdea({ project: p }: { project: Project }) {
           </div>
         </div>
 
-        {/* What we're planting */}
         <div className="border-line mt-14 border-t pt-10">
           <h3 className="text-(length:--text-h3) font-semibold">
             Many kinds of trees, planted in layers
@@ -311,8 +296,6 @@ export function ProjectIdea({ project: p }: { project: Project }) {
     </section>
   );
 }
-
-/* ------------------------- Status: milestones + updates ------------------------- */
 
 export function ProjectStatus({
   project: p,
@@ -404,7 +387,6 @@ export function ProjectStatus({
                 <h4 className="mt-1 text-xl font-semibold">{latest.title}</h4>
                 <p className="text-ink-soft mt-2">{latest.body}</p>
                 {latestClipping && (
-                  // One real button; its ::after covers the whole card so the image is clickable too.
                   <div className="group border-line relative mt-5 overflow-hidden rounded-2xl border bg-white">
                     <LocalImg
                       image={latestClipping.image}
@@ -463,7 +445,6 @@ export function ProjectStatus({
           </div>
         </div>
 
-        {/* Inline call to action at the moment of highest intent. */}
         <div className="bg-brand-soft/60 mt-14 flex flex-col items-start gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <p className="font-display text-brand-dark text-xl font-semibold sm:text-2xl">
             Help us plant and care for the next saplings.
@@ -478,8 +459,6 @@ export function ProjectStatus({
     </section>
   );
 }
-
-/* ------------------------------ How to help ------------------------------ */
 
 export function ProjectHelp({ project: p }: { project: Project }) {
   return (

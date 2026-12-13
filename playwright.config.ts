@@ -1,6 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/** Smoke tests run against the static production build (`npm run build` first). */
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,

@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import { site } from "~/content/site";
 import { cn } from "~/lib/cn";
 
-/** Official Sahas tree mark + wordmark. On dark backgrounds the mark sits on a white chip. */
 export function Logo({ light = false, className }: { light?: boolean; className?: string }) {
   return (
     <Link

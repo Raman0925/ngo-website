@@ -9,7 +9,6 @@ export function TabsList({ className, ...props }: ComponentProps<typeof TabsPrim
   return (
     <TabsPrimitive.List
       className={cn(
-        // On narrow phones the row scrolls sideways instead of wrapping into a lumpy pill.
         "bg-muted flex max-w-full gap-1 overflow-x-auto rounded-full p-1 sm:inline-flex",
         className,
       )}

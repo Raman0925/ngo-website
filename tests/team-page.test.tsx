@@ -12,7 +12,6 @@ vi.mock("~/lib/supabase/media", () => ({
 }));
 vi.mock("~/features/team/api", () => ({ listPublishedTeam: vi.fn() }));
 
-// Cards fade in on scroll; jsdom has no IntersectionObserver.
 vi.stubGlobal(
   "IntersectionObserver",
   class {
@@ -49,14 +48,12 @@ function renderPage() {
   );
 }
 
-/** Section headings (level 2) in page order, without the closing call to action. */
 const groupHeadings = () =>
   screen
     .getAllByRole("heading", { level: 2 })
     .map((h) => h.textContent)
     .filter((t) => t !== "Want to work with us?");
 
-/** Names (level 3 headings) in page order. */
 const names = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
 
 const firstStatic = staticTeam[0]!.name;
@@ -138,7 +135,6 @@ describe("/about/team: people published from /admin", () => {
     const photo = card.querySelector("img")!;
     expect(photo).toHaveAttribute("src", "https://cdn.test/media/team/abc.jpg");
     expect(photo).toHaveAttribute("alt", "");
-    // Decorative, so screen readers skip it and only read the name once.
     expect(within(container).queryByRole("img")).not.toBeInTheDocument();
   });
 

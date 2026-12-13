@@ -99,7 +99,6 @@ export default function Contact() {
               <p className="text-ink-soft mt-2">{site.contact.hours}</p>
             </div>
 
-            {/* Static "map" — no API key. Links to Google Maps. */}
             <a
               href={site.contact.mapsUrl}
               target="_blank"

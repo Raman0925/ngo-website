@@ -14,11 +14,9 @@ import {
 } from "./add-staff-schema";
 
 interface AddStaffFormProps {
-  /** Give the person the role. Throw to show an error; the form keeps what was typed. */
   onAdd: (data: AddStaffData) => Promise<void>;
 }
 
-/** Email + role. The person must already have an account on the site. */
 export function AddStaffForm({ onAdd }: AddStaffFormProps) {
   const [addError, setAddError] = useState("");
   const {

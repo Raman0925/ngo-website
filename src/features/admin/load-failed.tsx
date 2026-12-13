@@ -1,13 +1,10 @@
 import { Button } from "~/components/ui/button";
 
 interface LoadFailedProps {
-  /** What went wrong, in plain words. */
   message: string;
-  /** Load again. */
   onRetry: () => void;
 }
 
-/** Shown in place of a list that couldn't be loaded, with a way to try again. */
 export function LoadFailed({ message, onRetry }: LoadFailedProps) {
   return (
     <div role="alert" className="space-y-3">

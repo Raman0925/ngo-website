@@ -8,7 +8,6 @@ import type { DriveStatus } from "~/lib/supabase/database.types";
 import { driveFormSchema, type DriveFormData, type DriveFormInput } from "./drive-form-schema";
 import { usePendingFocus } from "./use-pending-focus";
 
-/** What each status means, shown under the Status box. */
 export const STATUS_HINTS: Record<DriveStatus, string> = {
   draft: "Only staff see it.",
   published: "On the website; people can register.",
@@ -17,19 +16,15 @@ export const STATUS_HINTS: Record<DriveStatus, string> = {
 };
 
 interface DriveFormProps {
-  /** Heading, e.g. "New drive" or "Edit drive". */
   title: string;
   initialValues: DriveFormInput;
-  /** Show the "Results" fields. Off for a new drive: there are no results yet. */
   showResults: boolean;
-  /** Save the drive. Throw to show an error; the form stays open. */
   onSave: (data: DriveFormData) => Promise<void>;
   onCancel: () => void;
 }
 
 type FieldName = keyof DriveFormInput;
 
-/** Create or edit a drive. Dates and times are India time. */
 export function DriveForm({ title, initialValues, showResults, onSave, onCancel }: DriveFormProps) {
   const [saveError, setSaveError] = useState("");
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -54,7 +49,6 @@ export function DriveForm({ title, initialValues, showResults, onSave, onCancel 
     }
   });
 
-  /** Shared props for a text-like control. */
   const control = (name: FieldName, describedBy: string | undefined) => ({
     id: `drive-${name}`,
     "aria-invalid": Boolean(errors[name]),

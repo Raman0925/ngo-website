@@ -19,7 +19,6 @@ const valid: TeamFormInput = {
   published: true,
 };
 
-/** The first error message for `field`, or undefined when it's valid. */
 function errorFor(field: keyof TeamFormInput, value: unknown) {
   const result = teamFormSchema.safeParse({ ...valid, [field]: value });
   return result.success ? undefined : result.error.issues.find((i) => i.path[0] === field)?.message;

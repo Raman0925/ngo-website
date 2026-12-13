@@ -44,7 +44,6 @@ function renderJobs() {
   return userEvent.setup();
 }
 
-/** The list item for a job, found by its title. */
 const row = (title: string) =>
   screen.getByRole("heading", { name: title }).closest("li") as HTMLElement;
 

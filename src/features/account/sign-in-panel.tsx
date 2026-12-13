@@ -9,7 +9,6 @@ const benefits = [
   { Icon: CalendarCheck, text: "See the drives you've signed up for, and cancel if plans change." },
 ];
 
-/** Signed-out view: why sign in, plus the Google button. Signing in is always optional. */
 export function SignInPanel({ returnTo }: { returnTo: string }) {
   const { signIn, error } = useGoogleSignIn(returnTo);
 

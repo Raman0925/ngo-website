@@ -18,7 +18,6 @@ interface Section {
   adminOnly?: boolean;
 }
 
-/** Everything staff can manage. Coordinators see all but Staff, which is for admins. */
 const SECTIONS: Section[] = [
   { id: "drives", label: "Drives", Component: Dashboard },
   { id: "announcements", label: "Announcements", Component: AnnouncementsAdmin },
@@ -28,16 +27,12 @@ const SECTIONS: Section[] = [
   { id: "staff", label: "Staff", Component: StaffAdmin, adminOnly: true },
 ];
 
-/** The signed-in staff area: who you are, then one tab per thing you can manage. */
 export function StaffArea({ session }: { session: StaffSession }) {
   const sections = SECTIONS.filter((s) => !s.adminOnly || session.role === "admin");
-  // The open tab lives in the URL (?section=jobs), so a refresh or a shared link keeps it.
   const [params, setParams] = useSearchParams();
   const requested = params.get("section");
   const current = sections.some((s) => s.id === requested) ? requested! : "drives";
 
-  // Tabs load when first opened, then stay mounted, so switching away doesn't throw
-  // away a half-filled form or a save that is still running.
   const [opened, setOpened] = useState(() => new Set([current]));
   if (!opened.has(current)) setOpened(new Set(opened).add(current));
 

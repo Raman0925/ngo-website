@@ -13,13 +13,11 @@ import { nameFromMetadata, spotsLeftLabel } from "./helpers";
 import { useRegisterForDrive } from "./queries";
 import { registrationErrorMessage, registrationSchema, type RegistrationValues } from "./shared";
 
-/** The shared schema plus a honeypot field that real visitors never see. */
 const formSchema = registrationSchema.extend({ website: z.string().optional() });
 type FormValues = z.infer<typeof formSchema>;
 
 const MAX_PARTY_SIZE = 10;
 
-/** 1..10, or fewer when only a few spots are left. */
 function partySizes(spotsLeft: number | null): number[] {
   const max = Math.min(MAX_PARTY_SIZE, spotsLeft ?? MAX_PARTY_SIZE);
   return Array.from({ length: Math.max(1, max) }, (_, i) => i + 1);
@@ -27,9 +25,7 @@ function partySizes(spotsLeft: number | null): number[] {
 
 interface RegistrationFormProps {
   driveId: string;
-  /** Spots still free, or null when the drive has no limit. */
   spotsLeft: number | null;
-  /** The signed-in volunteer, used to prefill their details. */
   user: User | null;
   onRegistered: (values: RegistrationValues) => void;
 }
@@ -55,8 +51,6 @@ export function RegistrationForm({
     defaultValues: { name: "", phone: "", area: "", partySize: 1, website: "" },
   });
 
-  // Signed in: prefill from Google and from their last registration. Only empty fields are
-  // filled, so nothing the visitor already typed is overwritten.
   const userId = user?.id;
   const googleName = nameFromMetadata(user?.user_metadata);
   useEffect(() => {
@@ -70,22 +64,18 @@ export function RegistrationForm({
     fill({ name: googleName });
     myLatestRegistration(userId)
       .then((saved) => active && saved && fill(saved))
-      .catch(() => {
-        // Prefill is only a convenience; the visitor can still type their details.
-      });
+      .catch(() => {});
     return () => {
       active = false;
     };
   }, [userId, googleName, getValues, setValue]);
 
-  // Move focus to the error so screen reader and keyboard users notice it.
   useEffect(() => {
     if (serverError) errorRef.current?.focus();
   }, [serverError]);
 
   const onSubmit = handleSubmit(async ({ website, ...values }) => {
     setServerError("");
-    // Bots fill the hidden field: pretend it worked without saving anything.
     if (website) return onRegistered(values);
     try {
       await registration.mutateAsync({ driveId, values });

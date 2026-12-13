@@ -12,7 +12,6 @@ import { stories } from "~/content/stories";
 import { team } from "~/content/team";
 
 const imageKeys = new Set(Object.keys(images));
-/** A real calendar date in "YYYY-MM-DD" form (rejects 2026-11-31, 2026-13-01, times). */
 const isIsoDate = (s: string) => {
   const d = new Date(s);
   return (
@@ -170,7 +169,6 @@ describe("content validation", () => {
         programs.some((x) => x.slug === p.program),
         p.program,
       ).toBe(true);
-    // Updates: real "YYYY-MM-DD" or "YYYY-MM" dates, newest first, clippings exist.
     for (const u of p.updates) {
       expect(isIsoDate(u.date) || isIsoMonth(u.date), u.date).toBe(true);
       if (u.clipping)
@@ -181,7 +179,6 @@ describe("content validation", () => {
     }
     const dates = p.updates.map((u) => u.date);
     expect([...dates].sort().reverse()).toEqual(dates);
-    // Milestones run done → current → upcoming.
     const order = { done: 0, current: 1, upcoming: 2 } as const;
     const ranks = p.milestones.map((m) => order[m.status]);
     expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);

@@ -6,7 +6,6 @@ let created = 0;
 
 beforeEach(() => {
   created = 0;
-  // jsdom has no object URLs.
   URL.createObjectURL = vi.fn(() => `blob:${++created}`);
   URL.revokeObjectURL = vi.fn();
 });

@@ -1,7 +1,3 @@
-/**
- * Stylised (not to scale) static SVG map of where Sahas works (our headquarters and nearby villages).
- * No map API or key needed. Edit `districts` to add or move locations.
- */
 const districts = [
   { name: "Headquarters", x: 275, y: 245, hq: true },
   { name: "Morkheri", x: 300, y: 205 },

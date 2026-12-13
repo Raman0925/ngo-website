@@ -15,7 +15,6 @@ export const adminGalleryQuery = queryOptions({
   queryFn: () => listGalleryPhotos(),
 });
 
-/** Keeps the staff list in step and marks /gallery out of date. */
 function useGalleryCache() {
   const queryClient = useQueryClient();
   return (update: (rows: GalleryPhoto[] | undefined) => GalleryPhoto[] | undefined) => {
