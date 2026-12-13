@@ -71,20 +71,55 @@ export default function TransparencyPage() {
         <section className="section bg-white">
           <div className="container-page">
             <SectionHeading eyebrow="Registration" title="Legal & tax registrations" />
-            <div className="border-line mt-8 overflow-x-auto rounded-2xl border">
-              <table className="w-full text-left text-sm sm:text-base">
-                <caption className="sr-only">Registration numbers of {site.name}</caption>
-                <tbody>
-                  {registrations.map(([k, v]) => (
-                    <tr key={k} className="border-line odd:bg-bg border-b last:border-0">
-                      <th scope="row" className="w-1/3 p-4 font-semibold">
-                        {k}
-                      </th>
-                      <td className="text-ink-soft p-4">{v}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="mt-8 grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
+              <div className="border-line overflow-x-auto rounded-2xl border">
+                <table className="w-full text-left text-sm sm:text-base">
+                  <caption className="sr-only">Registration numbers of {site.name}</caption>
+                  <tbody>
+                    {registrations.map(([k, v]) => (
+                      <tr key={k} className="border-line odd:bg-bg border-b last:border-0">
+                        <th scope="row" className="w-1/3 p-4 font-semibold">
+                          {k}
+                        </th>
+                        <td className="text-ink-soft p-4">{v}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {r.certificateImage && (
+                <figure className="mx-auto w-full max-w-md">
+                  <a
+                    href={r.certificateFile}
+                    target="_blank"
+                    rel="noopener"
+                    className="border-line shadow-soft hover:border-brand block overflow-hidden rounded-2xl border bg-white transition"
+                  >
+                    <img
+                      src={r.certificateImage}
+                      alt={`Certificate of Registration of ${site.name}, Reg. No. ${r.regNo}, issued by the District Registrar, Rohtak, Haryana`}
+                      width={1200}
+                      height={1697}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto w-full"
+                    />
+                  </a>
+                  <figcaption className="text-ink-soft mt-3 text-center text-sm">
+                    Certificate of Registration, District Registrar, Rohtak.{" "}
+                    {r.verifyUrl && (
+                      <a
+                        href={r.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-brand font-semibold underline"
+                      >
+                        Verify on the Haryana government site
+                      </a>
+                    )}
+                  </figcaption>
+                </figure>
+              )}
             </div>
           </div>
         </section>

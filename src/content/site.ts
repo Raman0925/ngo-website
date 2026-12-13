@@ -1,11 +1,6 @@
 import { projects } from "./projects";
 import type { NavGroup, NavLink } from "~/types";
 
-/**
- * Global site settings. Contact details come from Sahas' public banner and Instagram.
- * Registration numbers are left empty until the real ones are added; bank account details are
- * still placeholders (the UPI ID is live).
- */
 export const site = {
   name: "Sahas Welfare Society",
   shortName: "Sahas",
@@ -58,6 +53,10 @@ export const site = {
     /** e.g. "Society registered under the Haryana Registration and Regulation of Societies Act, 2012" */
     type: "Society registered under the Haryana Registration and Regulation of Societies Act, 2012 (District Registrar, Rohtak, 31 May 2019)",
     regNo: "HR-014-2019-02710",
+    certificateImage: "/documents/registration-certificate.webp",
+    certificateFile: "/documents/registration-certificate.pdf",
+    verifyUrl:
+      "https://dic.haryanaindustries.gov.in/verify/societyregistration/id/137174/reg/06-014-2019-02710",
     darpan: "",
     pan: "",
     twelveA: "",

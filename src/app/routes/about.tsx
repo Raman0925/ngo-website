@@ -37,7 +37,7 @@ export const meta: Route.MetaFunction = () =>
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
-/** 2019–2021 from the team; 2026 milestones verified from our Instagram and newspaper coverage. */
+/** 2019–2025 from the team; 2026 milestones verified from our Instagram and newspaper coverage. */
 const timeline = [
   {
     year: "2019",
@@ -51,8 +51,28 @@ const timeline = [
   },
   {
     year: "2021",
-    title: "Health, clean-ups and more trees",
-    text: "Health check-ups for the community, cleanliness drives and more plantation drives.",
+    title: "Trees, health and safer roads",
+    text: "1,000+ more saplings planted, health check-ups for the community, and road-safety awareness sessions in schools.",
+  },
+  {
+    year: "2022",
+    title: "Caring for every life",
+    text: "Rescued injured birds and animals, planted 1,000+ saplings, ran a free medical camp and cleaned up local parks.",
+  },
+  {
+    year: "2023",
+    title: "2,000+ saplings",
+    text: "Our biggest planting year yet, alongside health check-ups, park clean-ups and care for birds and stray animals.",
+  },
+  {
+    year: "2024",
+    title: "Keeping it going",
+    text: "1,000+ saplings planted, with regular health check-ups, cleanliness drives and road-safety awareness for students.",
+  },
+  {
+    year: "2025",
+    title: "3,000+ saplings",
+    text: "Our largest plantation effort so far, plus free medical camps, clean-ups of parks and public spaces, and animal rescue.",
   },
   {
     year: "Jul 2026",
