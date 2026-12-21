@@ -61,8 +61,8 @@ export const site = {
     ifsc: "SBIN0000000",
     bank: "State Bank of India",
     branch: "Main branch (dummy)",
-    upiId: "amitkadian29794-1@okhdfcbank",
-    upiPayeeName: "Amit Kadian",
+    upiId: "welfaresocietysahas@okhdfcbank",
+    upiPayeeName: "Sahas Welfare Society",
   },
   donationUrl: "",
 };

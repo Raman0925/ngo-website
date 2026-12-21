@@ -171,7 +171,7 @@ export function DonateWidget() {
             <figure className="mt-3">
               <img
                 src={upiQrSrc}
-                alt={`UPI QR code to pay ${site.bank.upiPayeeName} (for ${site.name})`}
+                alt={`UPI QR code to pay ${site.bank.upiPayeeName}`}
                 width={160}
                 height={160}
                 className="size-40 rounded-xl bg-white p-2"
@@ -185,7 +185,10 @@ export function DonateWidget() {
                   Payee name
                 </dt>
                 <dd className="text-ink mt-0.5 text-[0.95rem]">
-                  {site.bank.upiPayeeName} <span className="text-ink-soft">(for {site.name})</span>
+                  {site.bank.upiPayeeName}
+                  {site.bank.upiPayeeName !== site.name && (
+                    <span className="text-ink-soft"> (for {site.name})</span>
+                  )}
                 </dd>
               </div>
             </dl>
