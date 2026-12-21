@@ -8,7 +8,7 @@ export const team: TeamMember[] = [
     bio: "",
   },
   {
-    name: "Pankaj Arora",
+    name: "Amit Lamba",
     role: "Head of Programs & Mentor",
     group: "Leadership",
     bio: "",
