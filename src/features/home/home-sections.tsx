@@ -12,14 +12,20 @@ import { ClippingReader } from "~/features/press/clipping-reader";
 import { cn } from "~/lib/cn";
 import { formatDate } from "~/lib/format";
 import { ROUTES } from "~/lib/routes";
-import type { PressClipping } from "~/types";
+import type { PressClipping, WorkTopic } from "~/types";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-export function WorkMosaic() {
+const leadFirst = <T,>(items: readonly T[], isLead: (item: T) => boolean): T[] => [
+  ...items.filter(isLead),
+  ...items.filter((item) => !isLead(item)),
+];
+
+export function WorkMosaic({ lead }: { lead?: WorkTopic } = {}) {
+  const ordered = lead ? leadFirst(programs, (p) => p.cause === lead) : programs;
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-      {programs.map((p, i) => {
+      {ordered.map((p, i) => {
         const press = pressClippings.filter((c) => c.topic === p.cause).length;
         const videos = workVideos.filter((v) => v.topic === p.cause).length;
         const large = i < 2;
@@ -28,7 +34,7 @@ export function WorkMosaic() {
             key={p.slug}
             className={cn(
               large ? "lg:col-span-3" : "lg:col-span-2",
-              i === programs.length - 1 && "sm:col-span-2 lg:col-span-2",
+              i === ordered.length - 1 && "sm:col-span-2 lg:col-span-2",
             )}
           >
             <Reveal

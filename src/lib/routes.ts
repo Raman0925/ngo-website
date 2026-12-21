@@ -17,6 +17,7 @@ export const ROUTES = {
   donateThanks: "/donate/thank-you",
   volunteer: "/volunteer",
   partner: "/partner",
+  roadSafetyPartnership: "/partner/road-safety",
   fundraise: "/fundraise",
   careers: "/careers",
   blog: "/blog",

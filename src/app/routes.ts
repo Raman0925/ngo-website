@@ -19,6 +19,7 @@ export default [
   route("donate/thank-you", "routes/donate-thank-you.tsx"),
   route("volunteer", "routes/volunteer.tsx"),
   route("partner", "routes/partner.tsx"),
+  route("partner/road-safety", "routes/road-safety-partnership.tsx"),
   route("fundraise", "routes/fundraise.tsx"),
   route("careers", "routes/careers.tsx"),
   route("blog", "routes/blog.tsx"),

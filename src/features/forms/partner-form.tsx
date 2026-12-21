@@ -7,7 +7,7 @@ import { channelOf, FormNote, Honeypot, SendButtons, useSendMessage } from "./se
 const interests = partnerSchema.shape.interest.options;
 const budgets = partnerSchema.shape.budget.options;
 
-export function PartnerForm() {
+export function PartnerForm({ subject = "Partnership / CSR enquiry" }: { subject?: string }) {
   const send = useSendMessage();
   const {
     register,
@@ -20,7 +20,7 @@ export function PartnerForm() {
 
   const onSubmit = handleSubmit((v, e) =>
     send(
-      "Partnership / CSR enquiry",
+      subject,
       {
         Name: v.name,
         Organisation: v.organisation,
@@ -37,26 +37,75 @@ export function PartnerForm() {
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative space-y-5" aria-label="Partnership enquiry">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="relative space-y-5"
+      aria-label="Partnership enquiry"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="p-name" label="Your name" required error={errors.name?.message}>
-          {(d) => <Input id="p-name" autoComplete="name" aria-invalid={!!errors.name} aria-describedby={d} {...register("name")} />}
+          {(d) => (
+            <Input
+              id="p-name"
+              autoComplete="name"
+              aria-invalid={!!errors.name}
+              aria-describedby={d}
+              {...register("name")}
+            />
+          )}
         </Field>
         <Field id="p-org" label="Organisation" required error={errors.organisation?.message}>
           {(d) => (
-            <Input id="p-org" autoComplete="organization" aria-invalid={!!errors.organisation} aria-describedby={d} {...register("organisation")} />
+            <Input
+              id="p-org"
+              autoComplete="organization"
+              aria-invalid={!!errors.organisation}
+              aria-describedby={d}
+              {...register("organisation")}
+            />
           )}
         </Field>
         <Field id="p-designation" label="Designation">
-          {(d) => <Input id="p-designation" autoComplete="organization-title" aria-describedby={d} {...register("designation")} />}
+          {(d) => (
+            <Input
+              id="p-designation"
+              autoComplete="organization-title"
+              aria-describedby={d}
+              {...register("designation")}
+            />
+          )}
         </Field>
         <Field id="p-phone" label="Mobile number" required error={errors.phone?.message}>
           {(d) => (
-            <Input id="p-phone" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!errors.phone} aria-describedby={d} {...register("phone")} />
+            <Input
+              id="p-phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              aria-invalid={!!errors.phone}
+              aria-describedby={d}
+              {...register("phone")}
+            />
           )}
         </Field>
-        <Field id="p-email" label="Work email" required error={errors.email?.message} className="sm:col-span-2">
-          {(d) => <Input id="p-email" type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={d} {...register("email")} />}
+        <Field
+          id="p-email"
+          label="Work email"
+          required
+          error={errors.email?.message}
+          className="sm:col-span-2"
+        >
+          {(d) => (
+            <Input
+              id="p-email"
+              type="email"
+              autoComplete="email"
+              aria-invalid={!!errors.email}
+              aria-describedby={d}
+              {...register("email")}
+            />
+          )}
         </Field>
         <Field id="p-interest" label="Area of interest" required>
           {(d) => (

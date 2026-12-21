@@ -1,4 +1,5 @@
 import { BarChart3, Building2, CheckCircle2, Download, Gift, Handshake, Users } from "lucide-react";
+import { Link } from "react-router";
 import { PageHeader } from "~/components/layout/page-header";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
 import { LogoWall } from "~/components/sections/blocks";
@@ -78,6 +79,9 @@ export default function Partner() {
         </Button>
         <Button asChild>
           <a href="#enquire">Start a conversation</a>
+        </Button>
+        <Button asChild variant="outlineLight">
+          <Link to={ROUTES.roadSafetyPartnership}>Road-safety proposal</Link>
         </Button>
       </PageHeader>
 

@@ -15,6 +15,7 @@ import { Reveal, SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
 import { HomeAnnouncements } from "~/features/announcements/home-announcements";
 import { FlagshipProject } from "~/features/home/flagship-project";
+import { RoadSafetySpotlight } from "~/features/home/road-safety-spotlight";
 import { DrivesTimeline, FieldMosaic, WorkMosaic } from "~/features/home/home-sections";
 import { UpdatesSignup } from "~/features/forms/updates-signup";
 import { VideoWall } from "~/features/videos/video-wall";
@@ -109,6 +110,8 @@ export default function HomePage() {
 
       <StatStrip stats={headlineStats} />
 
+      <RoadSafetySpotlight />
+
       {flagshipProject && <FlagshipProject project={flagshipProject} />}
 
       <section className="section" aria-labelledby="work-heading">
@@ -132,7 +135,7 @@ export default function HomePage() {
             </Button>
           </div>
           <div className="mt-12">
-            <WorkMosaic />
+            <WorkMosaic lead="Road Safety" />
           </div>
         </div>
       </section>

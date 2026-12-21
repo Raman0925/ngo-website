@@ -18,6 +18,7 @@ export const staticPaths = [
   "/donate/thank-you",
   "/volunteer",
   "/partner",
+  "/partner/road-safety",
   "/fundraise",
   "/careers",
   "/blog",
