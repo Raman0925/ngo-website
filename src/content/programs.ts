@@ -119,7 +119,7 @@ export const programs: Program[] = [
     locations: ["IMT Road", "Local schools"],
     outcomes: [
       {
-        title: "30 potholes filled",
+        title: "100+ potholes fixed",
         text: "Our volunteers repair dangerous stretches, including the main IMT road near the stadium, where two-wheelers were most at risk.",
       },
       {

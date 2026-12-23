@@ -55,7 +55,7 @@ const nationalFacts = [
 const trackRecord = [
   {
     Icon: Construction,
-    title: "30 potholes filled",
+    title: "100+ potholes fixed",
     text: "Our volunteers fill dangerous potholes, including on the main IMT road near the stadium, which Punjab Kesari reported in October 2026.",
   },
   {
