@@ -49,7 +49,7 @@ export const site = {
     verifyUrl:
       "https://dic.haryanaindustries.gov.in/verify/societyregistration/id/137174/reg/06-014-2019-02710",
     darpan: "",
-    pan: "",
+    pan: "ABEAS4936R",
     twelveA: "",
     eightyG: "",
     csr1: "",
@@ -57,10 +57,10 @@ export const site = {
   },
   bank: {
     accountName: "Sahas Welfare Society",
-    accountNumber: "000000000000",
-    ifsc: "SBIN0000000",
-    bank: "State Bank of India",
-    branch: "Main branch (dummy)",
+    accountNumber: "745901010050154",
+    ifsc: "UBIN0574597",
+    bank: "Union Bank of India",
+    branch: "Model Town, Rohtak",
     upiId: "welfaresocietysahas@okhdfcbank",
     upiPayeeName: "Sahas Welfare Society",
   },
