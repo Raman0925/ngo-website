@@ -14,6 +14,8 @@ interface SeoInput {
 
 export const absoluteUrl = (path: string): string => new URL(path, site.url).toString();
 
+export const withBrandCaps = (text: string): string => text.replace(/\bSahas\b/g, "SAHAS");
+
 function resolveOgImage(image?: string): string {
   if (!image) return absoluteUrl("/og/default.png");
   if (image.startsWith("http") || image.startsWith("/"))
@@ -31,26 +33,28 @@ export function seo({
   noindex,
   jsonLd = [],
 }: SeoInput): MetaDescriptor[] {
-  const fullTitle =
+  const fullTitle = withBrandCaps(
     path === "/"
       ? `${site.name} | ${site.tagline} | NGO since ${site.founded}`
-      : `${title} | ${site.name}`;
+      : `${title} | ${site.name}`,
+  );
+  const fullDescription = withBrandCaps(description);
   const url = absoluteUrl(path);
   const og = resolveOgImage(image);
   const tags: MetaDescriptor[] = [
     { title: fullTitle },
-    { name: "description", content: description },
+    { name: "description", content: fullDescription },
     { tagName: "link", rel: "canonical", href: url },
     { property: "og:type", content: type },
-    { property: "og:site_name", content: site.name },
+    { property: "og:site_name", content: withBrandCaps(site.name) },
     { property: "og:title", content: fullTitle },
-    { property: "og:description", content: description },
+    { property: "og:description", content: fullDescription },
     { property: "og:url", content: url },
     { property: "og:image", content: og },
     { property: "og:locale", content: "en_IN" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: fullTitle },
-    { name: "twitter:description", content: description },
+    { name: "twitter:description", content: fullDescription },
     { name: "twitter:image", content: og },
   ];
   if (noindex) tags.push({ name: "robots", content: "noindex, follow" });
