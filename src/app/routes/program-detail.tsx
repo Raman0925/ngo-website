@@ -3,7 +3,6 @@ import { Link, useParams } from "react-router";
 import type { Route } from "./+types/program-detail";
 import { NotFoundView } from "~/components/layout/not-found-view";
 import { PageHeader } from "~/components/layout/page-header";
-import { StatCounter } from "~/components/sections/blocks";
 import { Img } from "~/components/shared/img";
 import { SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
@@ -122,13 +121,16 @@ export default function ProgramDetailPage() {
             id="outcomes-heading"
             className="text-center text-(length:--text-h2) font-semibold text-white"
           >
-            Outcomes so far
+            What has changed so far
           </h2>
-          <div className="mt-10 grid gap-8 text-center sm:grid-cols-3">
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {p.outcomes.map((o) => (
-              <StatCounter key={o.label} stat={o} light />
+              <li key={o.title} className="rounded-2xl bg-white/10 p-6">
+                <h3 className="font-display text-2xl font-semibold text-white">{o.title}</h3>
+                <p className="mt-3 text-white/90">{o.text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

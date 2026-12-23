@@ -27,12 +27,6 @@ const imageKey = z.string().refine(
   (k) => ({ message: `unknown image key "${k}"` }),
 );
 const isoDate = z.string().refine((d) => !Number.isNaN(Date.parse(d)), "invalid date");
-const stat = z.object({
-  value: z.number().nonnegative(),
-  suffix: z.string().optional(),
-  label: z.string().min(1),
-});
-
 const schemas = {
   programs: z.array(
     z.object({
@@ -41,7 +35,7 @@ const schemas = {
       summary: z.string().min(20),
       image: imageKey,
       approach: z.array(z.string()).min(1),
-      outcomes: z.array(stat).min(1),
+      outcomes: z.array(z.object({ title: z.string().min(5), text: z.string().min(20) })).min(1),
       gallery: z.array(imageKey),
       sdgs: z.array(z.number().int().min(1).max(17)),
     }),

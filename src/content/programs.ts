@@ -1,19 +1,4 @@
-import type { CauseArea, Program, Stat } from "~/types";
-import { pressClippings } from "./press";
-import { workVideos } from "./videos";
-
-function coverage(cause: CauseArea): Stat[] {
-  const press = pressClippings.filter((c) => c.topic === cause).length;
-  const videos = workVideos.filter((v) => v.topic === cause).length;
-  return [
-    ...(press
-      ? [{ value: press, label: press === 1 ? "newspaper report" : "newspaper reports" }]
-      : []),
-    ...(videos
-      ? [{ value: videos, label: videos === 1 ? "video from the field" : "videos from the field" }]
-      : []),
-  ];
-}
+import type { Program } from "~/types";
 
 export const programs: Program[] = [
   {
@@ -34,9 +19,18 @@ export const programs: Program[] = [
     ],
     locations: ["IMT", "Kharak Jatan", "Oxygen Stadium"],
     outcomes: [
-      { value: 12_700, suffix: "+", compact: true, label: "saplings planted" },
-      { value: 101, label: "saplings planted at one school in a single drive" },
-      ...coverage("Environment"),
+      {
+        title: "12,700+ saplings planted",
+        text: "Planted across our drives with schools, sports clubs and residents.",
+      },
+      {
+        title: "101 saplings in one day",
+        text: "Planted with students and staff at the government school in Kharak Jatan, which has pledged to look after them.",
+      },
+      {
+        title: "We go back to care for them",
+        text: "In September and October 2026, volunteers returned to IMT to weed, water and protect saplings planted earlier.",
+      },
     ],
     gallery: ["fieldTeam", "childrenPlanting", "fieldWatering", "saplingCare"],
     sdgs: [11, 13, 15],
@@ -59,14 +53,17 @@ export const programs: Program[] = [
     locations: ["Suncity Road", "Morkheri"],
     outcomes: [
       {
-        value: 3_000,
-        suffix: "+",
-        compact: true,
-        label: "patients covered across 25+ free health camps",
+        title: "3,000+ patients covered",
+        text: "More than 25 free camps have brought check-ups to people who would otherwise put them off.",
       },
-      { value: 297, label: "people given free check-ups at two camps" },
-      { value: 170, label: "daily-wage workers checked at the labour chowk" },
-      ...coverage("Health").slice(0, 1),
+      {
+        title: "170 workers checked at the labour chowk",
+        text: "Daily-wage workers had their blood pressure, sugar and weight checked, with free medicines for those who needed them.",
+      },
+      {
+        title: "127 villagers seen in Morkheri",
+        text: "Doctors came to the village, so families got consultations and free medicines without a trip to the city.",
+      },
     ],
     gallery: ["healthCampDoctors", "healthCampCrowd"],
     sdgs: [3, 10],
@@ -87,7 +84,20 @@ export const programs: Program[] = [
       "Talk to residents and shopkeepers about keeping public spaces clean — including a Diwali clean-up 'beyond our homes'.",
     ],
     locations: ["IMT", "City parks"],
-    outcomes: coverage("Cleanliness"),
+    outcomes: [
+      {
+        title: "A public park cleared",
+        text: "Volunteers removed plastic waste and overgrown shrubs from a park in the IMT area and asked residents to help keep it clean.",
+      },
+      {
+        title: "Sahas Chowk kept clean",
+        text: "We cleared the waste around this busy IMT junction, trimmed and watered its plants, and we keep going back.",
+      },
+      {
+        title: "A stadium cleaned up",
+        text: "Volunteers filled rows of rubbish bags to give players and visitors a cleaner ground.",
+      },
+    ],
     gallery: ["stadiumCleanup", "cleanupBanner", "cleanupFamily", "litteredSteps"],
     sdgs: [6, 11],
   },
@@ -107,7 +117,20 @@ export const programs: Program[] = [
       "Raise road problems with the authorities so they are fixed for good.",
     ],
     locations: ["IMT Road", "Local schools"],
-    outcomes: coverage("Road Safety"),
+    outcomes: [
+      {
+        title: "Dangerous potholes filled",
+        text: "Volunteers filled potholes on the main IMT road near the stadium, where two-wheelers were most at risk.",
+      },
+      {
+        title: "Children learning road safety",
+        text: "Our sessions teach schoolchildren the rules of the road, so safe habits start early.",
+      },
+      {
+        title: "A sapling for every seat belt",
+        text: "At our road-safety drive, drivers wearing seat belts were rewarded with a sapling.",
+      },
+    ],
     gallery: ["potholeTeam", "roadSafetyDrive", "roadSafetyKids", "roadSafetyGroup"],
     sdgs: [3, 11],
   },
@@ -126,7 +149,20 @@ export const programs: Program[] = [
       "Encourage residents to keep a bowl of water outside their homes and shops.",
     ],
     locations: ["IMT"],
-    outcomes: coverage("Animal Care"),
+    outcomes: [
+      {
+        title: "Food and water for birds",
+        text: "Volunteers built bird feeders and water bowls and fixed them to trees, for the hot months when water is scarce.",
+      },
+      {
+        title: "Stray animals fed at Sahas Chowk",
+        text: "During our October 2026 drive, volunteers arranged food and water for the strays living around the junction.",
+      },
+      {
+        title: "Care built into our drives",
+        text: "We carry food and water for stray animals when we go out to plant and clean.",
+      },
+    ],
     gallery: ["birdFeeder", "animalFeeding"],
     sdgs: [15],
   },

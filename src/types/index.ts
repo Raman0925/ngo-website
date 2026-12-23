@@ -33,6 +33,11 @@ export interface Stat {
 
 export type CauseArea = Exclude<WorkTopic, "Community">;
 
+export interface ProgramOutcome {
+  title: string;
+  text: string;
+}
+
 export interface Program {
   slug: string;
   title: string;
@@ -42,7 +47,7 @@ export interface Program {
   problem: string;
   approach: string[];
   locations: string[];
-  outcomes: Stat[];
+  outcomes: ProgramOutcome[];
   gallery: string[];
   sdgs: number[];
 }
