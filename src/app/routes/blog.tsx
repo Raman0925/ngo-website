@@ -23,7 +23,8 @@ export const meta: Route.MetaFunction = () =>
     title: "Blog & News",
     description: "Stories, updates and lessons from Sahas Welfare Society's drives in Haryana.",
     path: "/blog",
-    image: "library",
+    image: "fieldPlanting",
+    noindex: posts.length === 0,
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
@@ -94,7 +95,7 @@ export default function Blog() {
                   type="search"
                   value={query}
                   onChange={(e) => updateQuery(e.target.value)}
-                  placeholder="Search articles, e.g. 80G, CSR, anaemia…"
+                  placeholder="Search articles, e.g. plantation, health camp…"
                   className="border-line focus:ring-brand/30 h-12 w-full rounded-full border bg-white pr-12 pl-12 focus:ring-2 focus:outline-none"
                 />
                 {query && (

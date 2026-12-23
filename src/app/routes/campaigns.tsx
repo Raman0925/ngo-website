@@ -14,9 +14,10 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Campaigns & Appeals – Donate to an Urgent Cause",
     description:
-      "Time-bound appeals from Sahas Welfare Society for health camps, plantation and community drives. 80G tax benefit available.",
+      "Time-bound appeals from Sahas Welfare Society for health camps, plantation and community drives.",
     path: "/campaigns",
-    image: "volunteersPacking",
+    image: "fieldHose",
+    noindex: campaigns.length === 0,
     jsonLd: [breadcrumbLd(crumbs)],
   });
 

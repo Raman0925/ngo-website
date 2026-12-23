@@ -259,14 +259,14 @@ export default function AboutPage() {
           <div className="shadow-soft rounded-3xl bg-white p-8 sm:p-10">
             <h2 className="text-(length:--text-h3) font-semibold">Meet the people behind Sahas</h2>
             <p className="text-ink-soft mt-3">
-              Meet the founders and team who plan our drives, and see our reports and certificates.
+              Meet the founders and team who plan our drives, and check our registration.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="brand">
                 <Link to={ROUTES.team}>Our team</Link>
               </Button>
               <Button asChild variant="secondary">
-                <Link to={ROUTES.transparency}>Transparency & financials</Link>
+                <Link to={ROUTES.transparency}>Transparency</Link>
               </Button>
             </div>
           </div>

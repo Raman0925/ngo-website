@@ -60,7 +60,9 @@ describe("registrationSchema", () => {
 describe("registrationErrorMessage", () => {
   it("maps database error codes to friendly text", () => {
     expect(registrationErrorMessage({ message: "drive_full" })).toMatch(/full/);
-    expect(registrationErrorMessage({ message: "try_later" })).toMatch(/try again in a few minutes/);
+    expect(registrationErrorMessage({ message: "try_later" })).toMatch(
+      /try again in a few minutes/,
+    );
   });
 
   it("falls back to a generic message", () => {

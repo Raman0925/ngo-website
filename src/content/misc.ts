@@ -1,16 +1,11 @@
-import type { Faq, GalleryItem, Job, Partner, Report, Stat } from "~/types";
+import { hasTaxApproval } from "~/lib/credentials";
+import type { Faq, GalleryItem, Job, Report, Stat } from "~/types";
 
 export const headlineStats: Stat[] = [
   { value: 150, suffix: "+", label: "community drives" },
   { value: 25, suffix: "+", label: "free health check-up camps" },
   { value: 3_000, suffix: "+", compact: true, label: "patients covered" },
   { value: 12_700, suffix: "+", compact: true, label: "saplings planted" },
-];
-
-export const fundUtilisation: { label: string; value: number }[] = [
-  { label: "Programs", value: 86 },
-  { label: "Administration", value: 9 },
-  { label: "Fundraising", value: 5 },
 ];
 
 export const sdgs: Record<number, string> = {
@@ -38,84 +33,12 @@ export const impactLadder: { amount: number; label: string }[] = [
   },
 ];
 
-export const partners: Partner[] = [
-  { name: "Haryana Steel Works", type: "CSR" },
-  { name: "GreenField Agro", type: "CSR" },
-  { name: "Bharat Fintech", type: "CSR" },
-  { name: "The Asha Foundation", type: "Foundation" },
-  { name: "Local District Administration", type: "Government" },
-  { name: "Local Gram Panchayats", type: "Community" },
-  { name: "Nirmaan Trust", type: "Foundation" },
-  { name: "Sunrise Pharma", type: "CSR" },
-];
-
 export const reports: Report[] = [
-  {
-    year: "2025–26",
-    title: "Annual Report 2025–26",
-    file: "/reports/annual-report-2025-26.pdf",
-    kind: "Annual Report",
-  },
-  {
-    year: "2024–25",
-    title: "Annual Report 2024–25",
-    file: "/reports/annual-report-2024-25.pdf",
-    kind: "Annual Report",
-  },
-  {
-    year: "2025–26",
-    title: "Audited Financial Statements 2025–26",
-    file: "/reports/audited-financials-2025-26.pdf",
-    kind: "Audited Financials",
-  },
-  {
-    year: "2024–25",
-    title: "Audited Financial Statements 2024–25",
-    file: "/reports/audited-financials-2024-25.pdf",
-    kind: "Audited Financials",
-  },
   {
     year: "2019",
     title: "Society Registration Certificate",
     file: "/documents/registration-certificate.pdf",
     kind: "Certificate",
-  },
-  {
-    year: "—",
-    title: "12A Registration",
-    file: "/documents/12a-certificate.pdf",
-    kind: "Certificate",
-  },
-  { year: "—", title: "80G Approval", file: "/documents/80g-certificate.pdf", kind: "Certificate" },
-  {
-    year: "—",
-    title: "CSR-1 Registration",
-    file: "/documents/csr1-certificate.pdf",
-    kind: "Certificate",
-  },
-  {
-    year: "—",
-    title: "NGO Darpan Registration",
-    file: "/documents/darpan-certificate.pdf",
-    kind: "Certificate",
-  },
-  {
-    year: "—",
-    title: "Child Protection Policy",
-    file: "/documents/child-protection-policy.pdf",
-    kind: "Policy",
-  },
-  {
-    year: "—",
-    title: "Conflict of Interest Policy",
-    file: "/documents/conflict-of-interest-policy.pdf",
-    kind: "Policy",
-  },
-  {
-    year: "—",
-    title: "Whistleblower Policy",
-    file: "/documents/whistleblower-policy.pdf",
-    kind: "Policy",
   },
 ];
 
@@ -204,6 +127,47 @@ export const gallery: GalleryItem[] = [
 
 export const galleryVideos: { youtubeId: string; title: string }[] = [];
 
+const taxFaqs: Faq[] = [
+  {
+    group: "Tax & receipts",
+    question: "Is my donation tax-deductible?",
+    answer:
+      "Yes. Donations qualify for a 50% deduction under Section 133 of the Income-tax Act, 2025 (earlier Section 80G) if you file under the old tax regime. The new tax regime does not allow this deduction.",
+  },
+  {
+    group: "Tax & receipts",
+    question: "When will I receive my donation certificate?",
+    answer:
+      "We send a receipt within 7 working days. The official certificate, Form 114 (earlier Form 10BE), follows after the tax year ends, once we have filed our donation statement with the Income Tax Department.",
+  },
+  {
+    group: "Tax & receipts",
+    question: "What details do I need to share?",
+    answer: "Your full name as per PAN, PAN number, address and the transaction reference.",
+  },
+  {
+    group: "Tax & receipts",
+    question: "Are cash donations eligible?",
+    answer:
+      "Cash donations above ₹2,000 are not eligible for the deduction. Please use bank transfer or UPI.",
+  },
+];
+
+const receiptFaqs: Faq[] = [
+  {
+    group: "Tax & receipts",
+    question: "Will I get a receipt?",
+    answer:
+      "Yes. Send us your name, address and transaction reference on WhatsApp or email, and we will send your receipt within 7 working days.",
+  },
+  {
+    group: "Tax & receipts",
+    question: "Is my donation tax-deductible?",
+    answer:
+      "Please message us before you donate if you need a tax-deduction certificate, so we can confirm what we can issue. We list our tax registrations on the Transparency page.",
+  },
+];
+
 export const faqs: Faq[] = [
   {
     group: "Donations",
@@ -229,40 +193,18 @@ export const faqs: Faq[] = [
     answer:
       "We do not currently hold FCRA registration, so we can only accept donations from Indian citizens using Indian bank accounts.",
   },
-  {
-    group: "Tax & 80G",
-    question: "Is my donation tax-deductible?",
-    answer:
-      "Yes. Sahas Welfare Society is approved under Section 80G of the Income Tax Act, so donations qualify for a 50% deduction if you file under the old tax regime. The new tax regime does not allow 80G deductions.",
-  },
-  {
-    group: "Tax & 80G",
-    question: "When will I receive my 80G certificate?",
-    answer:
-      "We send a donation receipt within 7 working days. The official certificate in Form 10BE is issued after we file Form 10BD with the Income Tax Department, before 31 May following the financial year.",
-  },
-  {
-    group: "Tax & 80G",
-    question: "What details do I need to share for 80G?",
-    answer: "Your full name as per PAN, PAN number, address and the transaction reference.",
-  },
-  {
-    group: "Tax & 80G",
-    question: "Are cash donations eligible for 80G?",
-    answer:
-      "Cash donations above ₹2,000 are not eligible for deduction under 80G. Please use bank transfer or UPI.",
-  },
+  ...(hasTaxApproval ? taxFaqs : receiptFaqs),
   {
     group: "Volunteering",
     question: "Who can volunteer?",
     answer:
-      "Anyone above 18 can volunteer. Students under 18 can join our school eco-clubs and events with a parent's consent.",
+      "Anyone above 18 can volunteer. Under-18s can join our drives with a parent's consent and an adult alongside them.",
   },
   {
     group: "Volunteering",
     question: "Can I volunteer remotely?",
     answer:
-      "Yes — we need help with design, writing, translation, data entry and online tutoring. Choose 'Remote' on the volunteer form.",
+      "Yes — we can use help with design, writing, translation and social media. Message us on WhatsApp and tell us what you can do.",
   },
   {
     group: "Volunteering",
@@ -273,7 +215,7 @@ export const faqs: Faq[] = [
     group: "General",
     question: "Is Sahas Welfare Society a registered NGO?",
     answer:
-      "Yes. We are a registered society with 12A, 80G and CSR-1 registrations and listed on NGO Darpan. All certificates are on our Transparency page.",
+      "Yes. We are registered under the Haryana Registration and Regulation of Societies Act, 2012 (Reg. No. HR-014-2019-02710, 31 May 2019). You can see the certificate, and check it on the Haryana government portal, from our Transparency page.",
   },
   {
     group: "General",
@@ -285,6 +227,6 @@ export const faqs: Faq[] = [
     group: "General",
     question: "How can my company partner with you for CSR?",
     answer:
-      "Visit our Partner page or message us on WhatsApp. We share proposals, budgets and impact reports aligned with Schedule VII.",
+      "Visit our Partner page or message us on WhatsApp. We will share a proposal, a budget and our registration documents.",
   },
 ];

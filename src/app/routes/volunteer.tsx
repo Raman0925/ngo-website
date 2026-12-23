@@ -15,7 +15,7 @@ export function meta() {
     description:
       "Volunteer with Sahas Welfare Society: sign up in a minute, register for a plantation, clean-up or health camp drive, and join our WhatsApp Community.",
     path: ROUTES.volunteer,
-    image: "volunteerShirt",
+    image: "fieldPlantingRow",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 }
@@ -27,7 +27,7 @@ export default function Volunteer() {
         eyebrow="Volunteer"
         title="Give a few hours. Change your city."
         intro="Three quick steps: sign up, pick a drive near you, and join our WhatsApp Community to hear about the next one."
-        image="volunteerShirt"
+        image="fieldPlantingRow"
         crumbs={crumbs}
       />
       <section className="section">

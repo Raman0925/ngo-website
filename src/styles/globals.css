@@ -159,3 +159,10 @@
     font-weight: 700;
   }
 }
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

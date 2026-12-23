@@ -67,7 +67,7 @@ describe("/about/team: the site's own team (fallback)", () => {
   it("shows the site's team, grouped, while the database is loading", () => {
     mockList.mockReturnValue(new Promise(() => {}));
     renderPage();
-    expect(groupHeadings()).toEqual(["Founders", "Leadership", "Board of Trustees", "Advisors"]);
+    expect(groupHeadings()).toEqual(["Founders", "Leadership", "Governing Body", "Advisors"]);
     expect(names()).toEqual(staticTeam.map((m) => m.name));
   });
 

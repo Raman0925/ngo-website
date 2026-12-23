@@ -113,7 +113,7 @@ export default function CampaignDetailPage() {
               </Link>
             </Button>
             <p className="text-ink-soft mt-4 text-center text-xs">
-              80G tax benefit · Secure bank/UPI transfer
+              Pay by UPI or bank transfer · Receipt for every donation
             </p>
           </aside>
         </div>

@@ -1,9 +1,9 @@
-import { BarChart3, Building2, CheckCircle2, Download, Gift, Handshake, Users } from "lucide-react";
+import { BarChart3, Building2, CheckCircle2, Gift, Handshake, Users } from "lucide-react";
 import { Link } from "react-router";
 import { PageHeader } from "~/components/layout/page-header";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
-import { LogoWall } from "~/components/sections/blocks";
 import { Button } from "~/components/ui/button";
+import { pressClippings } from "~/content/press";
 import { site } from "~/content/site";
 import { PartnerForm } from "~/features/forms/partner-form";
 import { ROUTES } from "~/lib/routes";
@@ -13,9 +13,9 @@ export function meta() {
   return seo({
     title: "CSR Partnerships — Partner with Our NGO",
     description:
-      "Partner with Sahas Welfare Society for CSR under Section 135 & Schedule VII. CSR-1 registered, 12A/80G, audited accounts and quarterly impact reports. Health camps, plantation, clean-city, road-safety and animal-care projects.",
+      "Partner with Sahas Welfare Society on CSR projects and employee volunteering in Haryana: health camps, plantation, clean-city, road-safety and animal-care drives.",
     path: ROUTES.partner,
-    image: "volunteerTeam",
+    image: "fieldTeam",
     jsonLd: [
       breadcrumbLd([
         { name: "Home", path: "/" },
@@ -27,12 +27,14 @@ export function meta() {
 }
 
 const compliance = [
-  site.registration.csr1 ? `CSR-1 registered (${site.registration.csr1})` : "CSR-1 registered",
-  "12A and 80G approved; listed on NGO Darpan",
-  "Three years of audited financial statements",
-  "Projects aligned with Schedule VII (i), (ii), (iii), (iv), (x) and (xii)",
-  "Quarterly progress reports with data and photographs",
-  "Support for impact assessment and utilisation certificates",
+  `Society registered in Haryana since 2019 (Reg. No. ${site.registration.regNo}), verifiable on the government portal`,
+  ...(site.registration.pan
+    ? [`PAN ${site.registration.pan}, and a bank account in the society's name`]
+    : []),
+  ...(site.registration.csr1 ? [`CSR-1 registration ${site.registration.csr1}`] : []),
+  `Drives reported ${pressClippings.length} times by local newspapers`,
+  "Work in areas covered by Schedule VII, such as health care, environment and animal welfare",
+  "Registration documents and accounts shared with your team on request",
 ];
 
 const models = [
@@ -64,19 +66,14 @@ export default function Partner() {
       <PageHeader
         eyebrow="Partner with us"
         title="CSR that you can see, measure and be proud of"
-        intro="We help companies and foundations turn CSR budgets into lasting, measurable change in rural Haryana."
-        image="volunteerTeam"
+        intro="We help companies and foundations turn CSR budgets into useful, visible work in Haryana, with volunteers who already know the area."
+        image="fieldTeam"
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Get Involved", path: ROUTES.getInvolved },
           { name: "Partner with Us", path: ROUTES.partner },
         ]}
       >
-        <Button asChild variant="light">
-          <a href="/documents/sahas-csr-deck.pdf" download>
-            <Download aria-hidden /> Download CSR deck (PDF)
-          </a>
-        </Button>
         <Button asChild>
           <a href="#enquire">Start a conversation</a>
         </Button>
@@ -89,9 +86,9 @@ export default function Partner() {
         <div className="container-page grid gap-12 lg:grid-cols-2">
           <Reveal>
             <SectionHeading
-              eyebrow="Compliance"
-              title="Ready for Section 135"
-              intro="Under the Companies Act, 2013, qualifying companies spend 2% of average net profits on CSR. We make compliance simple."
+              eyebrow="Due diligence"
+              title="What you can check about us"
+              intro="Your CSR and finance teams will want to verify who they are working with. Start here."
             />
             <ul className="mt-8 space-y-3">
               {compliance.map((c) => (
@@ -101,14 +98,17 @@ export default function Partner() {
                 </li>
               ))}
             </ul>
+            <Button asChild variant="secondary" className="mt-8">
+              <Link to={ROUTES.transparency}>See our registration</Link>
+            </Button>
           </Reveal>
           <Reveal className="bg-brand rounded-3xl p-8 text-white">
             <BarChart3 aria-hidden className="text-gold size-10" />
             <h3 className="mt-4 text-2xl font-semibold text-white">What partners receive</h3>
             <ul className="mt-6 space-y-3 text-white/90">
               <li>• A detailed proposal with budget, timeline and KPIs</li>
-              <li>• A named relationship manager</li>
-              <li>• Quarterly dashboards and an annual impact report</li>
+              <li>• A named contact at Sahas for the whole project</li>
+              <li>• Quarterly updates with numbers and photographs</li>
               <li>• Field visits for your leadership and employees</li>
               <li>• Stories and photographs (with consent) for your CSR report</li>
             </ul>
@@ -134,8 +134,6 @@ export default function Partner() {
           </ul>
         </div>
       </section>
-
-      <LogoWall />
 
       <section className="section" id="enquire">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.4fr]">

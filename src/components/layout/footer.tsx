@@ -10,6 +10,7 @@ import {
   Youtube,
 } from "lucide-react";
 import { Link } from "react-router";
+import { hasTaxApproval, TAX_NOTE } from "~/lib/credentials";
 import { UpdatesSignup } from "~/features/forms/updates-signup";
 import { footerLinks, site } from "~/content/site";
 import { Logo } from "./logo";
@@ -111,8 +112,8 @@ export function Footer() {
         <div className="container-page space-y-2 py-6 text-xs leading-relaxed text-white/70">
           {regLine && <p>{regLine}.</p>}
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved. Donations are eligible
-            for tax deduction under Section 80G of the Income Tax Act (old tax regime).
+            © {new Date().getFullYear()} {site.name}. All rights reserved.{" "}
+            {hasTaxApproval && TAX_NOTE}
           </p>
         </div>
       </div>

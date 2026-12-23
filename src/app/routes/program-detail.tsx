@@ -172,7 +172,7 @@ export default function ProgramDetailPage() {
               Back {p.title.split(":")[0]} today
             </h2>
             <p className="text-ink-soft mx-auto mt-3 max-w-xl">
-              Your donation is eligible for 50% tax deduction under Section 80G (old tax regime).
+              Your gift pays for the material our volunteers need for the next drive.
             </p>
             <Button asChild size="lg" className="mt-8">
               <Link to={`${ROUTES.donate}?program=${p.slug}`}>

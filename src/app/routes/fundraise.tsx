@@ -14,7 +14,7 @@ export function meta() {
     description:
       "Start a fundraiser for Sahas Welfare Society. Dedicate your birthday, a run or a workplace event to free health camps, plantation drives and cleaner, safer streets.",
     path: ROUTES.fundraise,
-    image: "heartHands",
+    image: "fieldHose",
     jsonLd: [
       breadcrumbLd([
         { name: "Home", path: "/" },
@@ -58,7 +58,7 @@ const steps = [
   },
   {
     title: "Celebrate your impact",
-    text: "Every donor gets an 80G receipt, and you get an impact report showing what you made possible.",
+    text: "Every donor gets a receipt, and we share photos from the drive you helped fund.",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function Fundraise() {
         eyebrow="Fundraise"
         title="Turn your moment into someone's milestone"
         intro="Your birthday, your run, your office event — dedicate it to a health camp, a plantation drive or a safer road."
-        image="heartHands"
+        image="fieldHose"
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Get Involved", path: ROUTES.getInvolved },
@@ -127,7 +127,7 @@ export default function Fundraise() {
               </a>
             </Button>
             <Button asChild variant="secondary" size="lg">
-              <Link to={ROUTES.campaigns}>See current campaigns</Link>
+              <Link to={ROUTES.programs}>See the work you can support</Link>
             </Button>
           </div>
           <p className="text-ink-soft mt-6 text-center text-sm">

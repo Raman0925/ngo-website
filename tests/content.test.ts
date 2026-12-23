@@ -1,9 +1,11 @@
+import { existsSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { posts } from "~/content/blog";
 import { campaigns } from "~/content/campaigns";
 import { images } from "~/content/images";
-import { faqs, fundUtilisation, gallery, jobs, reports } from "~/content/misc";
+import { legalPages } from "~/content/legal";
+import { faqs, gallery, jobs, reports } from "~/content/misc";
 import { pressClippings } from "~/content/press";
 import { programs } from "~/content/programs";
 import { flagshipProject, projects } from "~/content/projects";
@@ -120,8 +122,17 @@ describe("content validation", () => {
         expect(programSlugs.has(c.program), `campaign ${c.slug} → ${c.program}`).toBe(true);
   });
 
-  it("fund utilisation sums to 100%", () => {
-    expect(fundUtilisation.reduce((sum, f) => sum + f.value, 0)).toBe(100);
+  it("claims a tax deduction only when the approval number is on file", () => {
+    const text = JSON.stringify([faqs, legalPages]);
+    if (!site.registration.eightyG) expect(text).not.toMatch(/80G|12A|10B[DE]|50% deduction/);
+  });
+
+  it("downloadable documents are real files, not placeholders", () => {
+    for (const r of reports) {
+      const file = `public${r.file}`;
+      expect(existsSync(file), file).toBe(true);
+      expect(statSync(file).size, `${file} looks like a placeholder`).toBeGreaterThan(5_000);
+    }
   });
 
   it("blog authors are team members or the organisation", () => {

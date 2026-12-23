@@ -46,26 +46,26 @@ export function meta() {
 }
 
 const nationalFacts = [
-  { value: "4,61,312", label: "road accidents in India in 2022" },
-  { value: "1,68,491", label: "people killed on Indian roads in 2022" },
-  { value: "50,029", label: "deaths of people not wearing a helmet" },
-  { value: "16,715", label: "deaths of people not wearing a seat belt" },
+  { value: "5,03,945", label: "road accidents in India in 2025" },
+  { value: "1,84,769", label: "people killed on Indian roads in 2025" },
+  { value: "59,161", label: "deaths of people not wearing a helmet" },
+  { value: "14,712", label: "deaths of people not wearing a seat belt" },
 ];
 
 const trackRecord = [
   {
     Icon: Construction,
-    title: "Potholes filled on the IMT road",
-    text: "Our volunteers filled dangerous potholes on the main IMT road near the stadium, which Punjab Kesari reported in October 2026.",
+    title: "30 potholes filled",
+    text: "Our volunteers fill dangerous potholes, including on the main IMT road near the stadium, which Punjab Kesari reported in October 2026.",
   },
   {
     Icon: ShieldCheck,
     title: "A sapling for every seat belt",
-    text: "At our road-safety drives, we stop drivers who are wearing their seat belt and thank them with a sapling.",
+    text: "At our road-safety drives, we thank drivers who are wearing their seat belt with a sapling.",
   },
   {
     Icon: GraduationCap,
-    title: "Sessions in schools",
+    title: "200 children taught",
     text: "We teach schoolchildren the rules of the road, so they stay safe and take the habits home.",
   },
   {
@@ -188,7 +188,7 @@ export default function RoadSafetyPartnershipPage() {
             ))}
           </dl>
           <p className="text-ink-soft mt-4 text-sm">
-            Source: Ministry of Road Transport and Highways, Road Accidents in India 2022.
+            Source: Ministry of Road Transport and Highways, Road Accidents in India 2025.
           </p>
         </div>
       </section>
@@ -336,7 +336,7 @@ export default function RoadSafetyPartnershipPage() {
               to={ROUTES.transparency}
               className="border-line text-brand rounded-full border px-4 py-2 text-sm font-semibold hover:underline"
             >
-              See our certificate and reports
+              See our certificate
             </Link>
           </div>
           <p className="text-ink-soft mt-6 max-w-2xl">

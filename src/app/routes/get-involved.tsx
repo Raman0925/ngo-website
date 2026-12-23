@@ -13,7 +13,7 @@ export function meta() {
     description:
       "Ways to support Sahas Welfare Society: donate, volunteer on the ground or remotely, partner for CSR, start a fundraiser or join our team.",
     path: ROUTES.getInvolved,
-    image: "handsCircle",
+    image: "fieldPair",
     jsonLd: [
       breadcrumbLd([
         { name: "Home", path: "/" },
@@ -27,37 +27,37 @@ const ways = [
   {
     Icon: Heart,
     title: "Donate",
-    text: "Give once or monthly by UPI or bank transfer. Save tax under 80G.",
+    text: "Give once or monthly by UPI or bank transfer. We send a receipt for every gift.",
     href: ROUTES.donate,
-    image: "donateHands",
+    image: "fieldWatering",
   },
   {
     Icon: HandHeart,
     title: "Volunteer",
     text: "Sign up, register for a drive near you and join our WhatsApp Community.",
     href: ROUTES.volunteer,
-    image: "volunteerShirt",
+    image: "fieldPlantingRow",
   },
   {
     Icon: Building2,
     title: "Partner / CSR",
-    text: "Schedule VII-aligned CSR projects with quarterly impact reporting.",
+    text: "CSR projects and employee volunteering, with a clear budget and regular updates.",
     href: ROUTES.partner,
-    image: "volunteerTeam",
+    image: "fieldTeam",
   },
   {
     Icon: Megaphone,
     title: "Fundraise",
     text: "Turn your birthday, run or office event into a fundraiser for Sahas.",
     href: ROUTES.fundraise,
-    image: "heartHands",
+    image: "fieldHose",
   },
   {
     Icon: Briefcase,
     title: "Careers",
-    text: "Join a committed team working at the grassroots in Haryana.",
+    text: "See internships and open roles with our team.",
     href: ROUTES.careers,
-    image: "digitalSkills",
+    image: "fieldDigging",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function GetInvolved() {
         eyebrow="Get involved"
         title="There's a place for everyone in this work"
         intro="Whether you have ₹500, an hour a week or a company CSR budget — here's how you can help."
-        image="handsCircle"
+        image="fieldPair"
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Get Involved", path: ROUTES.getInvolved },

@@ -15,11 +15,11 @@ import { breadcrumbLd, seo } from "~/lib/seo";
 
 export function meta() {
   return seo({
-    title: "Careers — NGO Jobs",
+    title: "Careers & Internships",
     description:
       "Work with Sahas Welfare Society. Roles in community drives, health camps and communications, plus internships.",
     path: ROUTES.careers,
-    image: "digitalSkills",
+    image: "fieldDigging",
     jsonLd: [
       breadcrumbLd([
         { name: "Home", path: "/" },
@@ -31,14 +31,17 @@ export function meta() {
 }
 
 const culture = [
-  { title: "Rooted in community", text: "Most of our team comes from the districts we work in." },
   {
-    title: "Learning every day",
-    text: "Monthly training, mentorship and a learning budget for every staff member.",
+    title: "Rooted in community",
+    text: "Our team and volunteers live close to the places we work in.",
   },
   {
-    title: "Fair and safe",
-    text: "Fair pay, health insurance, POSH and safeguarding policies for all.",
+    title: "Learn by doing",
+    text: "Work on real drives, health camps and campaigns from the first week.",
+  },
+  {
+    title: "Safe for everyone",
+    text: "Everyone who works with us follows our safeguarding policy.",
   },
 ];
 
@@ -48,9 +51,9 @@ export default function Careers() {
     <>
       <PageHeader
         eyebrow="Careers"
-        title="Build a career that changes lives"
-        intro="Join a team of 60+ people working at the grassroots across Haryana."
-        image="digitalSkills"
+        title="Put your skills to work for your community"
+        intro="We are a volunteer-led society. See our open roles and internships below."
+        image="fieldDigging"
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Get Involved", path: ROUTES.getInvolved },

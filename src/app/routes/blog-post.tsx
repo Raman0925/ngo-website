@@ -138,8 +138,7 @@ export default function BlogPostPage({ params }: Route.ComponentProps) {
             <div className="bg-brand shadow-soft rounded-2xl p-6 text-white">
               <p className="font-display text-xl font-semibold">Support our work</p>
               <p className="mt-2 text-sm text-white/85">
-                ₹1,000 funds a month of evening classes for four children. Donations qualify for
-                80G.
+                ₹1,000 helps buy saplings, manure and water for a plantation drive.
               </p>
               <Button asChild className="mt-5 w-full">
                 <Link to={ROUTES.donate}>

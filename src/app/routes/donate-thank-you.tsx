@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { ShareButtons } from "~/components/shared/share-buttons";
 import { Button } from "~/components/ui/button";
 import { site } from "~/content/site";
+import { hasTaxApproval } from "~/lib/credentials";
 import { ROUTES } from "~/lib/routes";
 import { seo } from "~/lib/seo";
 
@@ -19,18 +20,24 @@ const steps = [
   {
     Icon: Mail,
     title: "Share your details",
-    text: "If you haven't already, send us your name, PAN, address and transaction reference on WhatsApp or email.",
+    text: "If you haven't already, send us your name, address and transaction reference on WhatsApp or email.",
   },
   {
     Icon: Receipt,
     title: "Receipt within 7 working days",
     text: "We'll send a donation receipt to your WhatsApp or email.",
   },
-  {
-    Icon: FileCheck2,
-    title: "80G certificate (Form 10BE) by 31 May",
-    text: "After the financial year closes, we file Form 10BD and send your Form 10BE certificate for your tax return.",
-  },
+  hasTaxApproval
+    ? {
+        Icon: FileCheck2,
+        title: "Tax certificate after the year ends",
+        text: "We report your donation to the Income Tax Department and send your certificate for your tax return.",
+      }
+    : {
+        Icon: FileCheck2,
+        title: "See your gift at work",
+        text: "Follow our drives on Instagram and WhatsApp, or join the next one yourself.",
+      },
 ];
 
 export default function DonateThankYou() {

@@ -13,6 +13,7 @@ import { campaigns } from "~/content/campaigns";
 import { projects } from "~/content/projects";
 import { site } from "~/content/site";
 import { formatMessage, mailtoUrl, whatsappUrl } from "~/lib/contact-links";
+import { hasTaxApproval, TAX_NOTE } from "~/lib/credentials";
 import { formatINR } from "~/lib/format";
 import { AmountPicker, FrequencyToggle } from "./amount-picker";
 import { CopyField } from "./copy-field";
@@ -33,7 +34,6 @@ export function DonateWidget() {
   const [preset, setPreset] = useState<number>(2000);
   const [custom, setCustom] = useState("");
   const [cause, setCause] = useState(GENERAL);
-  const [showBank, setShowBank] = useState(false);
   const bankRef = useRef<HTMLDivElement>(null);
 
   const campaignParam = params.get("campaign");
@@ -58,8 +58,8 @@ export function DonateWidget() {
       formatMessage("I'd like to donate to Sahas", {
         Amount: `${formatINR(amount)} (${freqLabel})`,
         Cause: causeName,
-        "Full name (as per PAN)": "____",
-        PAN: "____",
+        [hasTaxApproval ? "Full name (as per PAN)" : "Full name"]: "____",
+        ...(hasTaxApproval && { PAN: "____" }),
         Address: "____",
         "Transaction ref / UTR": "____",
       }),
@@ -72,7 +72,6 @@ export function DonateWidget() {
   }
 
   function revealBank() {
-    setShowBank(true);
     window.requestAnimationFrame(() => {
       bankRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       bankRef.current?.focus({ preventScroll: true });
@@ -133,9 +132,7 @@ export function DonateWidget() {
               </a>
             </Button>
           )}
-          <p className="text-ink-soft text-center text-xs">
-            Eligible for 50% tax deduction under Section 80G (old tax regime).
-          </p>
+          {hasTaxApproval && <p className="text-ink-soft text-center text-xs">{TAX_NOTE}</p>}
         </div>
       </div>
 
@@ -143,7 +140,6 @@ export function DonateWidget() {
         ref={bankRef}
         id="bank-details"
         tabIndex={-1}
-        hidden={!showBank}
         className="border-line mt-8 scroll-mt-28 space-y-6 border-t pt-8 outline-none"
       >
         <div>
@@ -217,12 +213,11 @@ export function DonateWidget() {
         </div>
         <div>
           <p className="text-accent text-sm font-bold">Step 2</p>
-          <h3 className="mt-1 font-sans text-lg font-bold">
-            Send us your details for the 80G receipt
-          </h3>
+          <h3 className="mt-1 font-sans text-lg font-bold">Send us your details for the receipt</h3>
           <p className="text-ink-soft mt-2 text-sm">
-            We'll pre-fill your amount and cause. Just add your name (as per PAN), PAN, address and
-            transaction reference, then press send.
+            We'll pre-fill your amount and cause. Just add your{" "}
+            {hasTaxApproval ? "name (as per PAN), PAN" : "name"}, address and transaction reference,
+            then press send.
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="whatsapp" className="flex-1">
@@ -231,7 +226,7 @@ export function DonateWidget() {
               </a>
             </Button>
             <Button asChild variant="secondary" className="flex-1">
-              <a href={mailtoUrl("Donation details for 80G receipt", message)}>
+              <a href={mailtoUrl("Donation details for receipt", message)}>
                 <Mail aria-hidden /> Send by Email
               </a>
             </Button>

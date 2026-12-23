@@ -18,7 +18,7 @@ export const meta: Route.MetaFunction = () =>
     description:
       "Real numbers from our 2026 work: community drives, free health check-ups and saplings planted. See Sahas Welfare Society's SDG alignment and where we work.",
     path: "/impact",
-    image: "childrenCrowd",
+    image: "fieldRow",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 
@@ -31,7 +31,7 @@ export default function ImpactPage() {
         eyebrow="Our impact"
         intro="Every number here comes from drives our volunteers have actually run."
         crumbs={crumbs}
-        image="childrenCrowd"
+        image="fieldRow"
       />
 
       <section className="section">
@@ -48,7 +48,7 @@ export default function ImpactPage() {
             <SectionHeading
               eyebrow="Where we work"
               title="Rooted in Haryana"
-              intro="Our volunteers work in and around our headquarters, including the nearby villages of Morkheri and Kharak Jatan."
+              intro="Our volunteers work in and around IMT, including the nearby villages of Morkheri and Kharak Jatan."
             />
           </div>
           <HaryanaMap />

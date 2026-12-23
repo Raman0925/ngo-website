@@ -1,3 +1,5 @@
+import { posts } from "./blog";
+import { campaigns } from "./campaigns";
 import { projects } from "./projects";
 import type { NavGroup, NavLink } from "~/types";
 
@@ -73,11 +75,15 @@ export const mainNav: NavGroup[] = [
     href: "/about",
     children: [
       { label: "Our Story", href: "/about", description: "Mission, vision, values and journey" },
-      { label: "Our Team", href: "/about/team", description: "Founders, trustees and advisors" },
+      {
+        label: "Our Team",
+        href: "/about/team",
+        description: "Founders, governing body and advisors",
+      },
       {
         label: "Transparency",
         href: "/transparency",
-        description: "Reports, financials, certificates",
+        description: "Registration, certificate and bank details",
       },
       { label: "Impact", href: "/impact", description: "Numbers, SDGs and where we work" },
     ],
@@ -92,11 +98,9 @@ export const mainNav: NavGroup[] = [
         description: "Plantations, health camps, clean-ups, road safety",
       },
       { label: "Stories", href: "/stories", description: "What happened at our drives" },
-      {
-        label: "Campaigns",
-        href: "/campaigns",
-        description: "Time-bound appeals, when we run them",
-      },
+      ...(campaigns.length > 0
+        ? [{ label: "Campaigns", href: "/campaigns", description: "Time-bound appeals" }]
+        : []),
       ...projects.flatMap((p) =>
         p.nav
           ? [{ label: p.nav.label, href: `/projects/${p.slug}`, description: p.nav.description }]
@@ -116,14 +120,16 @@ export const mainNav: NavGroup[] = [
         description: "Corporate and foundation partnerships",
       },
       { label: "Fundraise", href: "/fundraise", description: "Run a fundraiser for Sahas" },
-      { label: "Careers", href: "/careers", description: "Join our team" },
+      { label: "Careers", href: "/careers", description: "Internships and open roles" },
     ],
   },
   {
     label: "Updates",
-    href: "/blog",
+    href: "/events",
     children: [
-      { label: "Blog & News", href: "/blog", description: "Insights and updates" },
+      ...(posts.length > 0
+        ? [{ label: "Blog & News", href: "/blog", description: "Insights and updates" }]
+        : []),
       { label: "Volunteer drives", href: "/events", description: "Join a weekend drive" },
       { label: "Media & Press", href: "/media", description: "Press coverage and brand kit" },
     ],

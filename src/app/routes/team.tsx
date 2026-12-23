@@ -18,9 +18,9 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Our Team – Founders, Leadership & Board of Trustees",
+    title: "Our Team – Founders, Leadership & Governing Body",
     description:
-      "Meet the founders, leadership team, board of trustees and advisors who guide Sahas Welfare Society's health camps, plantation, clean-up, road-safety and animal-care drives.",
+      "Meet the founders, leadership team, governing body and advisors who guide Sahas Welfare Society's health camps, plantation, clean-up, road-safety and animal-care drives.",
     path: "/about/team",
     jsonLd: [breadcrumbLd(crumbs)],
   });
@@ -32,13 +32,16 @@ export default function TeamPage() {
       <PageHeader
         title="The people who make Sahas work"
         eyebrow="Our team"
-        intro="A small, committed team of professionals and community leaders — guided by an independent board that meets every quarter."
+        intro="The founders, office-bearers and advisors who plan and guide our drives."
         crumbs={crumbs}
       />
       {groups.map(({ group, members }, gi) => (
         <section key={group} className={gi % 2 === 1 ? "section bg-white" : "section"}>
           <div className="container-page">
-            <SectionHeading title={group} className="[&_h2]:text-(length:--text-h3)" />
+            <SectionHeading
+              title={group === "Board of Trustees" ? "Governing Body" : group}
+              className="[&_h2]:text-(length:--text-h3)"
+            />
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {members.map((m, i) => (
                 <li key={m.key}>

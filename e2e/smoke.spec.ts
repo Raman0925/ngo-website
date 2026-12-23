@@ -150,3 +150,15 @@ test("donate page accepts any amount from ₹1", async ({ page }) => {
   await custom.fill("0");
   await expect(page.getByText("Minimum donation is ₹1.")).toBeVisible();
 });
+
+test("sections stay visible when animations are turned off", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/donate", "/partner", "/get-involved"]) {
+    await page.goto(path);
+    await page.waitForLoadState("load");
+    const hidden = await page
+      .locator(".reveal")
+      .evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
+    expect(hidden, `hidden sections on ${path}`).toBe(0);
+  }
+});

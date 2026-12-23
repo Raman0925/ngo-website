@@ -35,7 +35,7 @@ export default function ProgramsPage() {
       <PageHeader
         title="Our programs"
         eyebrow="Our work"
-        intro="Five areas where our volunteers show up every week to make our city greener, cleaner, healthier and safer."
+        intro="Five areas where our volunteers work to make our city greener, cleaner, healthier and safer."
         crumbs={crumbs}
       />
       <section className="section">

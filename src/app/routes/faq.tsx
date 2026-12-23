@@ -17,9 +17,9 @@ import type { Faq } from "~/types";
 
 export function meta() {
   return seo({
-    title: "FAQ — Donations, 80G Tax Benefit & Volunteering",
+    title: "FAQ — Donations, Receipts & Volunteering",
     description:
-      "Answers to common questions about donating to Sahas Welfare Society, 80G tax deduction and Form 10BE, volunteering, and our registration.",
+      "Answers to common questions about donating to Sahas Welfare Society, receipts, volunteering, and our registration.",
     path: ROUTES.faq,
     jsonLd: [
       breadcrumbLd([
@@ -31,7 +31,7 @@ export function meta() {
   });
 }
 
-const groups: Faq["group"][] = ["Donations", "Tax & 80G", "Volunteering", "General"];
+const groups: Faq["group"][] = ["Donations", "Tax & receipts", "Volunteering", "General"];
 const anchor = (g: string) => g.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export default function FaqPage() {
@@ -40,7 +40,7 @@ export default function FaqPage() {
       <PageHeader
         eyebrow="Help centre"
         title="Frequently asked questions"
-        intro="Everything you need to know about giving, tax benefits and getting involved."
+        intro="Everything you need to know about giving, receipts and getting involved."
         crumbs={[
           { name: "Home", path: "/" },
           { name: "FAQ", path: ROUTES.faq },
@@ -88,7 +88,7 @@ export default function FaqPage() {
             <div className="bg-brand-soft/70 rounded-2xl p-6">
               <h2 className="font-sans text-lg font-bold">Still have a question?</h2>
               <p className="text-ink-soft mt-1">
-                We're happy to help — usually within a few hours on working days.
+                We're happy to help — we reply within 2 working days.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Button asChild variant="whatsapp">

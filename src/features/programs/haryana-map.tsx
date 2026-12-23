@@ -10,7 +10,7 @@ export function HaryanaMap() {
       <svg viewBox="0 0 420 400" className="w-full" role="img" aria-labelledby="map-title map-desc">
         <title id="map-title">Map of where Sahas works</title>
         <desc id="map-desc">
-          Stylised map of Haryana showing where we work: our headquarters and the villages of{" "}
+          Stylised map of Haryana showing where we work: IMT and the villages of{" "}
           {districts
             .filter((d) => !d.hq)
             .map((d) => d.name)
@@ -52,7 +52,7 @@ export function HaryanaMap() {
         </text>
       </svg>
       <figcaption className="text-ink-soft mt-2 text-center text-sm">
-        Stylised map, not to scale. Our work is centred around our headquarters.
+        Stylised map, not to scale. Our work is centred around IMT.
       </figcaption>
     </figure>
   );

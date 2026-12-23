@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { Img } from "~/components/shared/img";
 import { Reveal, SectionHeading } from "~/components/shared/misc";
 import { Button } from "~/components/ui/button";
-import { impactLadder, partners } from "~/content/misc";
+import { impactLadder } from "~/content/misc";
 import { useCountUp } from "~/hooks/use-count-up";
 import { cn } from "~/lib/cn";
 import { formatCompact, formatINR, formatNumber } from "~/lib/format";
@@ -56,7 +56,7 @@ export function ImpactLadder() {
           <SectionHeading
             eyebrow="How your money helps"
             title="Every rupee goes further than you think"
-            intro="86% of every donation goes directly to programs. Here's what your gift can do."
+            intro="Our volunteers give their time for free, so your gift goes into saplings, medicines and material. Here's what it can do."
           />
           <Button asChild size="lg" className="mt-8">
             <Link to={ROUTES.donate}>
@@ -115,31 +115,6 @@ export function CtaBand({
             </Button>
           </div>
         </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function LogoWall() {
-  return (
-    <section className="section bg-white" aria-labelledby="partners-heading">
-      <div className="container-page">
-        <p
-          id="partners-heading"
-          className="text-ink-soft text-center text-sm font-bold tracking-[0.14em] uppercase"
-        >
-          Trusted by partners who share our vision
-        </p>
-        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {partners.map((p) => (
-            <li
-              key={p.name}
-              className="border-line bg-bg font-display text-ink-soft hover:text-brand flex h-20 items-center justify-center rounded-xl border px-4 text-center text-base font-semibold grayscale transition"
-            >
-              {p.name}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

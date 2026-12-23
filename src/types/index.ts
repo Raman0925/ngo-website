@@ -100,14 +100,9 @@ export interface BlogPost {
 }
 
 export interface Faq {
-  group: "Donations" | "Tax & 80G" | "Volunteering" | "General";
+  group: "Donations" | "Tax & receipts" | "Volunteering" | "General";
   question: string;
   answer: string;
-}
-
-export interface Partner {
-  name: string;
-  type: "CSR" | "Foundation" | "Government" | "Community";
 }
 
 export interface Report {

@@ -14,7 +14,9 @@ export function CopyField({ label, value }: { label: string; value: string }) {
     <div className="border-line flex items-center justify-between gap-3 border-b py-3 last:border-b-0">
       <div className="min-w-0">
         <dt className="text-ink-soft text-xs font-semibold tracking-wide uppercase">{label}</dt>
-        <dd className="text-ink mt-0.5 font-mono text-[0.95rem] break-all select-all">{value}</dd>
+        <dd className="text-ink mt-0.5 font-mono text-[0.95rem] wrap-anywhere select-all">
+          {value}
+        </dd>
       </div>
       <button
         type="button"

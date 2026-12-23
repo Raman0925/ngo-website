@@ -30,15 +30,40 @@ export function ContactForm({ defaultSubject }: { defaultSubject?: ContactValues
     <form onSubmit={onSubmit} noValidate className="relative space-y-5" aria-label="Contact form">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="c-name" label="Full name" required error={errors.name?.message}>
-          {(d) => <Input id="c-name" autoComplete="name" aria-invalid={!!errors.name} aria-describedby={d} {...register("name")} />}
+          {(d) => (
+            <Input
+              id="c-name"
+              autoComplete="name"
+              aria-invalid={!!errors.name}
+              aria-describedby={d}
+              {...register("name")}
+            />
+          )}
         </Field>
         <Field id="c-phone" label="Mobile number" required error={errors.phone?.message}>
           {(d) => (
-            <Input id="c-phone" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!errors.phone} aria-describedby={d} {...register("phone")} />
+            <Input
+              id="c-phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              aria-invalid={!!errors.phone}
+              aria-describedby={d}
+              {...register("phone")}
+            />
           )}
         </Field>
         <Field id="c-email" label="Email (optional)" error={errors.email?.message}>
-          {(d) => <Input id="c-email" type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={d} {...register("email")} />}
+          {(d) => (
+            <Input
+              id="c-email"
+              type="email"
+              autoComplete="email"
+              aria-invalid={!!errors.email}
+              aria-describedby={d}
+              {...register("email")}
+            />
+          )}
         </Field>
         <Field id="c-subject" label="Subject" required error={errors.subject?.message}>
           {(d) => (
@@ -51,7 +76,14 @@ export function ContactForm({ defaultSubject }: { defaultSubject?: ContactValues
         </Field>
       </div>
       <Field id="c-message" label="Your message" required error={errors.message?.message}>
-        {(d) => <Textarea id="c-message" aria-invalid={!!errors.message} aria-describedby={d} {...register("message")} />}
+        {(d) => (
+          <Textarea
+            id="c-message"
+            aria-invalid={!!errors.message}
+            aria-describedby={d}
+            {...register("message")}
+          />
+        )}
       </Field>
       <Honeypot {...register("website")} />
       <SendButtons disabled={isSubmitting} />

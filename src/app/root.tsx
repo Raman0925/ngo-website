@@ -28,7 +28,6 @@ export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon/favicon-32.png", type: "image/png", sizes: "32x32" },
   { rel: "apple-touch-icon", href: "/favicon/apple-touch-icon.png" },
   { rel: "manifest", href: "/manifest.webmanifest" },
-  { rel: "preconnect", href: "https://images.unsplash.com" },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {

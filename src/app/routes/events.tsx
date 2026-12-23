@@ -19,7 +19,7 @@ export function meta() {
     description:
       "Join a Sahas Welfare Society volunteer drive this weekend: sapling plantation, clean-ups, health camps and more. See the schedule and register in a minute.",
     path: ROUTES.events,
-    image: "seedlings",
+    image: "fieldPlanting",
     jsonLd: [breadcrumbLd(crumbs)],
   });
 }
@@ -40,7 +40,7 @@ export default function Events() {
             ? "Plant saplings, clean up our parks, help at health camps. Join the WhatsApp Community to hear about the next drive."
             : "Plant saplings, clean up our parks, help at health camps. Pick a drive and register in a minute — no account needed."
         }
-        image="seedlings"
+        image="fieldPlanting"
         crumbs={crumbs}
       >
         {!unavailable && <WhatsAppCommunityButton />}

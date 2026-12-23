@@ -1,7 +1,6 @@
 import { BadgeCheck, Download, FileText, ShieldCheck } from "lucide-react";
 import type { Route } from "./+types/transparency";
 import { PageHeader } from "~/components/layout/page-header";
-import { FundChart } from "~/components/sections/fund-chart";
 import { SectionHeading } from "~/components/shared/misc";
 import { reports } from "~/content/misc";
 import { site } from "~/content/site";
@@ -15,9 +14,9 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Transparency & Financials – Annual Reports, 80G, 12A, CSR-1",
+    title: "Transparency – Registration & Governance",
     description:
-      "Download Sahas Welfare Society's annual reports, audited financial statements, 12A, 80G, CSR-1 and NGO Darpan certificates, and governance policies. See exactly how funds are used.",
+      "Check Sahas Welfare Society's registration number, government certificate and PAN, and ask for our accounts and documents.",
     path: "/transparency",
     jsonLd: [breadcrumbLd(crumbs)],
   });
@@ -38,7 +37,7 @@ export default function TransparencyPage() {
     ["NGO Darpan ID", r.darpan],
     ["PAN", r.pan],
     ["12A registration", r.twelveA],
-    ["80G approval", r.eightyG],
+    ["80G / Section 133 approval", r.eightyG],
     ["CSR-1 registration", r.csr1],
     ["FCRA", r.fcra],
   ].filter(([, v]) => v) as [string, string][];
@@ -46,26 +45,11 @@ export default function TransparencyPage() {
   return (
     <>
       <PageHeader
-        title="Every rupee, accounted for"
+        title="Check who we are"
         eyebrow="Transparency"
-        intro="We believe donors deserve to see exactly how their money is used. Our audited accounts, reports, certificates and policies are all here."
+        intro="Donors and partners should be able to verify us before they give. Here are our registration details, and how to ask for anything else."
         crumbs={crumbs}
       />
-
-      <section className="section">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="Fund utilisation"
-              title="86% goes straight to programs"
-              intro="We keep administration and fundraising costs low so that most of every donation reaches the communities we serve."
-            />
-          </div>
-          <div className="shadow-soft rounded-3xl bg-white p-8">
-            <FundChart />
-          </div>
-        </div>
-      </section>
 
       {registrations.length > 0 && (
         <section className="section bg-white">
@@ -127,6 +111,7 @@ export default function TransparencyPage() {
 
       {kinds.map((kind) => {
         const items = reports.filter((rep) => rep.kind === kind);
+        if (items.length === 0) return null;
         return (
           <section key={kind} className="section py-12!">
             <div className="container-page">
@@ -169,16 +154,16 @@ export default function TransparencyPage() {
         <div className="container-page grid gap-8 md:grid-cols-3">
           {[
             [
-              "Independent board",
-              "Our board of trustees meets quarterly. No trustee receives any remuneration.",
+              "Who runs Sahas",
+              "Sahas is a society run by a governing body. You can see its office-bearers on our team page.",
             ],
             [
-              "Annual statutory audit",
-              "Our accounts are audited every year by an independent chartered accountant firm.",
+              "Paid to the society",
+              "Donations go to the UPI ID and bank account shown on our donate page, both in the name of Sahas Welfare Society. Please don't pay any other account.",
             ],
             [
-              "Zero tolerance",
-              "We have a whistleblower policy — report concerns confidentially to our board chairperson.",
+              "Ask for documents",
+              `For our accounts, reports or policies, write to ${site.contact.email}. We reply within 2 working days.`,
             ],
           ].map(([t, d]) => (
             <div key={t} className="shadow-soft rounded-2xl bg-white p-6">

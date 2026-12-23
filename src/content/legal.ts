@@ -16,7 +16,7 @@ export const legalPages: LegalPage[] = [
     slug: "privacy",
     title: "Privacy Policy",
     description: `How ${org} collects, uses and protects your personal data, in line with India's Digital Personal Data Protection Act, 2023.`,
-    updated: "2026-11-01",
+    updated: "2026-12-23",
     body: `${org} ("Sahas", "we", "us") respects your privacy. This policy explains what personal data we collect, why, and the rights you have under the Digital Personal Data Protection Act, 2023 (DPDP Act).
 
 ## Who we are
@@ -25,7 +25,7 @@ ${org} is a registered society based in Rohtak, Haryana, India. For the purposes
 
 ## What we collect
 
-- **Information you give us:** your name, mobile number, email, city, PAN and address (for 80G receipts), and any message you send through our forms, WhatsApp or email.
+- **Information you give us:** your name, mobile number, email, city, address and, where needed for a tax certificate, PAN (for donation receipts), and any message you send through our forms, WhatsApp or email.
 - **Donation details:** amount, date and transaction reference. We never see or store your card, UPI PIN or bank login — payments happen in your own banking app.
 - **Usage data (only with consent):** privacy-friendly, cookie-less analytics such as pages visited and device type, without identifying you.
 
@@ -36,7 +36,7 @@ Our website has no database. When you submit a form, your details are placed int
 ## Why we use your data
 
 - To respond to your enquiry, volunteer application or partnership request
-- To issue donation receipts and file Form 10BD / issue Form 10BE under the Income Tax Act
+- To issue donation receipts, and to report donations where income-tax law requires it
 - To send you updates, only if you ask for them
 - To meet legal and audit obligations
 
@@ -46,7 +46,7 @@ We rely on your **consent**, and on legitimate uses permitted by the DPDP Act, s
 
 We do not sell or rent your personal data. We share it only with:
 
-- The Income Tax Department, as required for 80G reporting
+- The Income Tax Department, where the law requires us to report donations
 - Our auditors, under confidentiality
 - Service providers we use to communicate (e.g. WhatsApp, email), under their own privacy terms
 
@@ -125,8 +125,8 @@ Questions? Write to ${email}.`,
     slug: "refund-policy",
     title: "Refund & Cancellation Policy",
     description: `When and how ${org} refunds donations, and how to cancel a recurring donation.`,
-    updated: "2026-11-01",
-    body: `We are grateful for every donation. Because donations are used promptly for our work and are reported to the Income Tax Department, they are generally non-refundable — but we will always correct genuine mistakes.
+    updated: "2026-12-23",
+    body: `We are grateful for every donation. Because donations are used promptly for our work, they are generally non-refundable — but we will always correct genuine mistakes.
 
 ## When we refund
 
@@ -145,9 +145,9 @@ Message us on WhatsApp (${phone}) or email ${email} within **15 days** of the do
 
 We will confirm within 7 working days and, if approved, refund to the original account within 10 working days.
 
-## 80G receipts
+## Receipts
 
-If a refund is made, any receipt issued for that donation is cancelled and it will not be reported in Form 10BD.
+If a refund is made, any receipt issued for that donation is cancelled.
 
 ## Cancelling a monthly donation
 
@@ -188,7 +188,7 @@ All reports are taken seriously, handled confidentially and, where required, rep
 
 ## Oversight
 
-Our Board's Safeguarding Committee reviews this policy every year and all incidents every quarter.`,
+Our governing body reviews this policy every year and all incidents every quarter.`,
   },
   {
     slug: "cookies",
