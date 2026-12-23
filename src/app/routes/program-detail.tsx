@@ -123,7 +123,9 @@ export default function ProgramDetailPage() {
           >
             What has changed so far
           </h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          <ul
+            className={`mt-10 grid gap-6 ${p.outcomes.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}
+          >
             {p.outcomes.map((o) => (
               <li key={o.title} className="rounded-2xl bg-white/10 p-6">
                 <h3 className="font-display text-2xl font-semibold text-white">{o.title}</h3>

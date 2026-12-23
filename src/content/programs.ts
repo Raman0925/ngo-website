@@ -114,9 +114,10 @@ export const programs: Program[] = [
       "Fill dangerous potholes on the main IMT road near the stadium.",
       "Run road-safety drives that reward drivers who wear seat belts — with a sapling.",
       "Hold road-safety sessions for schoolchildren.",
+      "Put up reflector boards at Sahas Chowk, the IMT roundabout we maintain, so drivers can see it in the dark.",
       "Raise road problems with the authorities so they are fixed for good.",
     ],
-    locations: ["IMT Road", "Local schools"],
+    locations: ["IMT Road", "Sahas Chowk, IMT", "Local schools"],
     outcomes: [
       {
         title: "100+ potholes fixed",
@@ -129,6 +130,10 @@ export const programs: Program[] = [
       {
         title: "A sapling for every seat belt",
         text: "At our road-safety drive, drivers wearing seat belts were rewarded with a sapling.",
+      },
+      {
+        title: "Reflector boards at Sahas Chowk",
+        text: "Our boards at this IMT roundabout are reflective, to help drivers spot it at night.",
       },
     ],
     gallery: ["potholeTeam", "roadSafetyDrive", "roadSafetyKids", "roadSafetyGroup"],

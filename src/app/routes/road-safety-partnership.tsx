@@ -11,6 +11,7 @@ import {
   Megaphone,
   Newspaper,
   ShieldCheck,
+  TrafficCone,
   Users,
 } from "lucide-react";
 import { Link } from "react-router";
@@ -69,6 +70,15 @@ const trackRecord = [
     text: "We teach schoolchildren the rules of the road, so they stay safe and take the habits home.",
   },
   {
+    Icon: TrafficCone,
+    title: "Reflector boards at Sahas Chowk",
+    text: "We look after this roundabout in IMT and have put up reflective boards there, to help drivers spot it at night.",
+    link: {
+      href: "https://maps.app.goo.gl/vr9aDK3sHw9dPiHN8",
+      label: "See Sahas Chowk on Google Maps",
+    },
+  },
+  {
     Icon: Landmark,
     title: "Pressing for proper repairs",
     text: "We raise road problems with the authorities and follow up until they are repaired.",
@@ -105,6 +115,29 @@ const components = [
     Icon: Megaphone,
     title: "Awareness in the community",
     text: "Banners, short videos for social media and talks in villages and resident groups, so the message reaches beyond the drive.",
+  },
+];
+
+const fiveEs = [
+  {
+    title: "Education",
+    text: "School sessions, driver sessions and awareness drives at junctions and in villages.",
+  },
+  {
+    title: "Engineering",
+    text: "Potholes and black spots mapped and repaired, and reflector boards where drivers need them.",
+  },
+  {
+    title: "Enforcement",
+    text: "Helmet and seat-belt drives that support the traffic police and encourage people to follow the rules.",
+  },
+  {
+    title: "Emergency care",
+    text: "First-aid sessions for drivers and volunteers can be added with a qualified training partner.",
+  },
+  {
+    title: "Evaluation",
+    text: "Helmet and seat-belt counts before and after, shared with you in quarterly updates.",
   },
 ];
 
@@ -146,7 +179,10 @@ const partnerGets = [
 ];
 
 export default function RoadSafetyPartnershipPage() {
-  const clippings = pressClippings.filter((c) => c.topic === "Road Safety");
+  const clippings = pressClippings.filter(
+    (c) =>
+      c.topic === "Road Safety" || c.slug === "bhaskar-2026-10-26-chowk-cleanliness-plant-care",
+  );
   const videos = workVideos.filter((v) => v.topic === "Road Safety");
 
   return (
@@ -207,19 +243,27 @@ export default function RoadSafetyPartnershipPage() {
               five programmes.
             </p>
             <ul className="mt-8 space-y-5">
-              {trackRecord.map(({ Icon, title, text }) => (
+              {trackRecord.map(({ Icon, title, text, link }) => (
                 <li key={title} className="flex gap-4">
                   <Icon aria-hidden className="text-accent mt-1 size-6 shrink-0" />
                   <div>
                     <h3 className="font-semibold">{title}</h3>
                     <p className="text-ink-soft mt-1">{text}</p>
+                    {link && (
+                      <ExternalLink
+                        href={link.href}
+                        className="text-brand mt-1 inline-block text-sm font-semibold underline"
+                      >
+                        {link.label}
+                      </ExternalLink>
+                    )}
                   </div>
                 </li>
               ))}
             </ul>
           </Reveal>
           <Reveal className="grid grid-cols-2 gap-4">
-            {["potholeTeam", "roadSafetyKids", "roadSafetyGroup", "roadSafetyDrive"].map((id) => (
+            {["potholeTeam", "roadSafetyKids", "maintainedSign", "roadSafetyDrive"].map((id) => (
               <div key={id} className="aspect-[3/4] overflow-hidden rounded-2xl">
                 <Img id={id} ratio="3/4" sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
@@ -238,8 +282,8 @@ export default function RoadSafetyPartnershipPage() {
           </h2>
           <p className="text-ink-soft mt-4 max-w-2xl text-(length:--text-lead)">
             Pick the parts that fit your goals. We can start with a 3-month pilot around one plant,
-            then decide together on the full year. Drives run with the local traffic police, and
-            volunteers wear high-visibility vests.
+            then decide together on the full year. We plan every drive with the local traffic
+            police's permission, and volunteers wear high-visibility vests.
           </p>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {components.map(({ Icon, title, text }, i) => (
@@ -252,6 +296,25 @@ export default function RoadSafetyPartnershipPage() {
                   <h3 className="mt-4 text-lg font-semibold">{title}</h3>
                   <p className="text-ink-soft mt-2">{text}</p>
                 </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section bg-white" aria-labelledby="five-e-heading">
+        <div className="container-page">
+          <SectionHeading
+            id="five-e-heading"
+            eyebrow="The 5E approach"
+            title="Built around the five Es of road safety"
+            intro="Many road-safety programmes in India are planned around these five areas. Here is what we would do in each."
+          />
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {fiveEs.map((e) => (
+              <li key={e.title} className="bg-brand-soft/60 rounded-2xl p-6">
+                <h3 className="text-lg font-semibold">{e.title}</h3>
+                <p className="text-ink-soft mt-2 text-sm">{e.text}</p>
               </li>
             ))}
           </ul>
@@ -353,7 +416,7 @@ export default function RoadSafetyPartnershipPage() {
               <Newspaper aria-hidden className="size-4" /> In the news
             </p>
             <h2 id="road-news-heading" className="text-(length:--text-h2) font-semibold">
-              Our road-safety work in the papers
+              Our work on IMT roads and Sahas Chowk in the papers
             </h2>
             <PressWall clippings={clippings} filterable={false} className="mt-10" />
           </div>
