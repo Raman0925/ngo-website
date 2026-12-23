@@ -36,6 +36,7 @@ export type CauseArea = Exclude<WorkTopic, "Community">;
 export interface ProgramOutcome {
   title: string;
   text: string;
+  link?: NavLink;
 }
 
 export interface Program {

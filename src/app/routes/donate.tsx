@@ -23,7 +23,7 @@ export function meta() {
   return seo({
     title: "Donate — Trees, Free Health Camps & Safer Roads",
     description:
-      "Donate to Sahas Welfare Society by UPI or bank transfer. Fund plantation drives, free health camps, clean-ups and road safety.",
+      "Donate to SAHAS Welfare Society by UPI or bank transfer. Fund plantation drives, free health camps, clean-ups and road safety.",
     path: ROUTES.donate,
     image: "fieldWatering",
     jsonLd: [
@@ -45,7 +45,7 @@ const trust = [
   {
     Icon: Landmark,
     title: "Paid to the society",
-    text: "Your gift goes to an account in the name of Sahas Welfare Society.",
+    text: "Your gift goes to an account in the name of SAHAS Welfare Society.",
   },
   { Icon: Lock, title: "Pay securely", text: "Directly from your own UPI or banking app" },
   {
@@ -75,7 +75,7 @@ export default function Donate() {
           <DonateWidget />
           <div className="space-y-10">
             <Reveal>
-              <h2 className="text-(length:--text-h3) font-semibold">Why give to Sahas?</h2>
+              <h2 className="text-(length:--text-h3) font-semibold">Why give to SAHAS?</h2>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {trust.map(({ Icon, title, text }) => (
                   <li

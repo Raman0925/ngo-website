@@ -16,7 +16,7 @@ export function UpdatesSignup({ tone = "light" }: { tone?: "light" | "dark" }) {
   const id = `updates-name-${tone}`;
 
   const onSubmit = handleSubmit((v, e) =>
-    send("Please add me to Sahas updates", { Name: v.name }, channelOf(e), Boolean(v.website)),
+    send("Please add me to SAHAS updates", { Name: v.name }, channelOf(e), Boolean(v.website)),
   );
 
   return (

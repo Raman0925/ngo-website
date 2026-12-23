@@ -3,18 +3,18 @@ import type { Story } from "~/types";
 export const stories: Story[] = [
   {
     slug: "sahas-chowk-green-and-clean",
-    title: "Keeping Sahas Chowk green and clean",
-    name: "Sahas Chowk, IMT",
+    title: "Keeping SAHAS Chowk green and clean",
+    name: "SAHAS Chowk, IMT",
     location: "IMT, Rohtak",
     program: "green-drives",
     excerpt:
-      "We look after Sahas Chowk in IMT, and keep coming back to clear the waste and care for the plants there.",
+      "We look after SAHAS Chowk in IMT, and keep coming back to clear the waste and care for the plants there.",
     image: "maintainedSign",
     date: "2026-10-26",
     body: [
-      "Planting a sapling takes an afternoon. Keeping it alive through a Haryana summer takes months of coming back. That is why we look after green spots like Sahas Chowk in IMT, marked with 'Maintained by Sahas' boards.",
+      "Planting a sapling takes an afternoon. Keeping it alive through a Haryana summer takes months of coming back. That is why we look after green spots like SAHAS Chowk in IMT, marked with 'Maintained by SAHAS' boards.",
       "In September our volunteers went back to saplings we had planted earlier in the IMT area. They cleaned around them, weeded them, added manure and water, and planted flowering plants nearby. Punjab Kesari and Dainik Bhaskar both reported the drive.",
-      "In October we were at Sahas Chowk. Volunteers cleared the waste around the chowk, trimmed and watered the plants, and arranged water and food for the stray animals that live around the junction. Both newspapers covered this drive too.",
+      "In October we were at SAHAS Chowk. Volunteers cleared the waste around the chowk, trimmed and watered the plants, and arranged water and food for the stray animals that live around the junction. Both newspapers covered this drive too.",
       "We will keep going back, because a green spot only stays green if someone looks after it.",
     ],
   },
@@ -31,7 +31,7 @@ export const stories: Story[] = [
     body: [
       "For many families in villages around IMT, seeing a doctor means a trip to the city and often a lost day's wages. So small problems like high blood pressure or high blood sugar go unchecked until they become serious.",
       "In October we took a free health camp to Morkheri village. Doctors examined 127 villagers, gave consultations and health advice, and handed out medicines free of cost to those who needed them.",
-      "Amar Ujala, Punjab Kesari and Haribhoomi all reported the camp. It was one of more than 25 free health camps Sahas has run so far.",
+      "Amar Ujala, Punjab Kesari and Haribhoomi all reported the camp. It was one of more than 25 free health camps SAHAS has run so far.",
     ],
   },
   {

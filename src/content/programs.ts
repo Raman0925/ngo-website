@@ -14,7 +14,7 @@ export const programs: Program[] = [
       "Plant native saplings with schools, sports clubs and residents — 101 saplings at the government school in Kharak Jatan in a single drive.",
       "Mark national days with plantations, such as Kargil Vijay Diwas at Oxygen Stadium and Independence Day.",
       "Return regularly to weed, add manure, water and protect the saplings we planted earlier.",
-      "Adopt green spots like Sahas Chowk in IMT and look after them, with 'Maintained by Sahas' boards.",
+      "Adopt green spots like SAHAS Chowk in IMT and look after them, with 'Maintained by SAHAS' boards.",
       "Get children involved so they grow up caring for the trees they planted.",
     ],
     locations: ["IMT", "Kharak Jatan", "Oxygen Stadium"],
@@ -79,7 +79,7 @@ export const programs: Program[] = [
       "Plastic and rubbish pile up in public parks, around roundabouts and on sports grounds. Once a place looks neglected, more people dump waste there.",
     approach: [
       "Clear plastic waste and overgrown shrubs from public parks and grounds.",
-      "Clean city roundabouts and chowks, such as Sahas Chowk in IMT.",
+      "Clean city roundabouts and chowks, such as SAHAS Chowk in IMT.",
       "Restore sports grounds with clean-up drives so people can use them again.",
       "Talk to residents and shopkeepers about keeping public spaces clean — including a Diwali clean-up 'beyond our homes'.",
     ],
@@ -94,7 +94,7 @@ export const programs: Program[] = [
         text: "Volunteers removed plastic waste and overgrown shrubs from a park in the IMT area and asked residents to help keep it clean.",
       },
       {
-        title: "Sahas Chowk kept clean",
+        title: "SAHAS Chowk kept clean",
         text: "We cleared the waste around this busy IMT junction, trimmed and watered its plants, and we keep going back.",
       },
     ],
@@ -114,10 +114,10 @@ export const programs: Program[] = [
       "Fill dangerous potholes on the main IMT road near the stadium.",
       "Run road-safety drives that reward drivers who wear seat belts — with a sapling.",
       "Hold road-safety sessions for schoolchildren.",
-      "Put up reflector boards at Sahas Chowk, the IMT roundabout we maintain, so drivers can see it in the dark.",
+      "Put up reflector boards at SAHAS Chowk, the IMT roundabout we maintain, so drivers can see it in the dark.",
       "Raise road problems with the authorities so they are fixed for good.",
     ],
-    locations: ["IMT Road", "Sahas Chowk, IMT", "Local schools"],
+    locations: ["IMT Road", "SAHAS Chowk, IMT", "Local schools"],
     outcomes: [
       {
         title: "100+ potholes fixed",
@@ -132,8 +132,9 @@ export const programs: Program[] = [
         text: "At our road-safety drive, drivers wearing seat belts were rewarded with a sapling.",
       },
       {
-        title: "Reflector boards at Sahas Chowk",
-        text: "Our boards at this IMT roundabout are reflective, to help drivers spot it at night.",
+        title: "A roundabout adopted",
+        text: "At SAHAS Chowk in IMT we have put up reflector boards, repair the kerb and keep the plants trimmed.",
+        link: { label: "See SAHAS Chowk", href: "/programs/safer-roads/sahas-chowk" },
       },
     ],
     gallery: ["potholeTeam", "roadSafetyDrive", "roadSafetyKids", "roadSafetyGroup"],
@@ -160,7 +161,7 @@ export const programs: Program[] = [
         text: "Volunteers built bird feeders and water bowls and fixed them to trees, for the hot months when water is scarce.",
       },
       {
-        title: "Stray animals fed at Sahas Chowk",
+        title: "Stray animals fed at SAHAS Chowk",
         text: "During our October 2026 drive, volunteers arranged food and water for the strays living around the junction.",
       },
       {

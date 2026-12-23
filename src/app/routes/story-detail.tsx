@@ -103,7 +103,7 @@ export default function StoryDetailPage() {
             </blockquote>
           )}
           <p className="text-ink-soft text-sm">
-            Based on our volunteers' accounts and local newspaper reports. Photos are from Sahas
+            Based on our volunteers' accounts and local newspaper reports. Photos are from SAHAS
             drives.
           </p>
           <div className="border-line mt-8 border-t pt-6">

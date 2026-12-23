@@ -4,11 +4,11 @@ import { projects } from "./projects";
 import type { NavGroup, NavLink } from "~/types";
 
 export const site = {
-  name: "Sahas Welfare Society",
-  shortName: "Sahas",
+  name: "SAHAS Welfare Society",
+  shortName: "SAHAS",
   tagline: "Spreading Around Happiness And Smiles.",
   description:
-    "Sahas Welfare Society is a volunteer-led non-profit running plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work since 2019.",
+    "SAHAS Welfare Society is a volunteer-led non-profit running plantation and clean-up drives, free health camps, road-safety campaigns and animal-care work since 2019.",
   url: (import.meta.env?.VITE_SITE_URL as string | undefined) || "https://sahaswelfaresociety.in",
   founded: 2019,
   mission:
@@ -58,13 +58,13 @@ export const site = {
     fcra: "",
   },
   bank: {
-    accountName: "Sahas Welfare Society",
+    accountName: "SAHAS Welfare Society",
     accountNumber: "745901010050154",
     ifsc: "UBIN0574597",
     bank: "Union Bank of India",
     branch: "Model Town, Rohtak",
     upiId: "welfaresocietysahas@okhdfcbank",
-    upiPayeeName: "Sahas Welfare Society",
+    upiPayeeName: "SAHAS Welfare Society",
   },
   donationUrl: "",
 };
@@ -97,6 +97,11 @@ export const mainNav: NavGroup[] = [
         href: "/programs",
         description: "Plantations, health camps, clean-ups, road safety",
       },
+      {
+        label: "SAHAS Chowk",
+        href: "/programs/safer-roads/sahas-chowk",
+        description: "The roundabout we adopted in IMT",
+      },
       { label: "Stories", href: "/stories", description: "What happened at our drives" },
       ...(campaigns.length > 0
         ? [{ label: "Campaigns", href: "/campaigns", description: "Time-bound appeals" }]
@@ -119,7 +124,7 @@ export const mainNav: NavGroup[] = [
         href: "/partner",
         description: "Corporate and foundation partnerships",
       },
-      { label: "Fundraise", href: "/fundraise", description: "Run a fundraiser for Sahas" },
+      { label: "Fundraise", href: "/fundraise", description: "Run a fundraiser for SAHAS" },
       { label: "Careers", href: "/careers", description: "Internships and open roles" },
     ],
   },

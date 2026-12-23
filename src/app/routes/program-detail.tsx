@@ -130,6 +130,14 @@ export default function ProgramDetailPage() {
               <li key={o.title} className="rounded-2xl bg-white/10 p-6">
                 <h3 className="font-display text-2xl font-semibold text-white">{o.title}</h3>
                 <p className="mt-3 text-white/90">{o.text}</p>
+                {o.link && (
+                  <Link
+                    to={o.link.href}
+                    className="text-gold mt-3 inline-block font-semibold underline"
+                  >
+                    {o.link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

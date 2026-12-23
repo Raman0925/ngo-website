@@ -50,7 +50,7 @@ export default function DonateThankYou() {
         </h1>
         <p className="text-ink-soft mt-4 text-(length:--text-lead)">
           Your gift helps us plant and care for trees, run free health camps, clean up our city and
-          make our roads safer. On behalf of every volunteer at Sahas — dhanyavaad.
+          make our roads safer. On behalf of every volunteer at SAHAS — dhanyavaad.
         </p>
       </div>
       <ol className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">

@@ -20,7 +20,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Our Team – Founders, Leadership & Governing Body",
     description:
-      "Meet the founders, leadership team, governing body and advisors who guide Sahas Welfare Society's health camps, plantation, clean-up, road-safety and animal-care drives.",
+      "Meet the founders, leadership team, governing body and advisors who guide SAHAS Welfare Society's health camps, plantation, clean-up, road-safety and animal-care drives.",
     path: "/about/team",
     jsonLd: [breadcrumbLd(crumbs)],
   });
@@ -30,7 +30,7 @@ export default function TeamPage() {
   return (
     <>
       <PageHeader
-        title="The people who make Sahas work"
+        title="The people who make SAHAS work"
         eyebrow="Our team"
         intro="The founders, office-bearers and advisors who plan and guide our drives."
         crumbs={crumbs}

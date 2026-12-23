@@ -8,7 +8,7 @@ export function HaryanaMap() {
   return (
     <figure>
       <svg viewBox="0 0 420 400" className="w-full" role="img" aria-labelledby="map-title map-desc">
-        <title id="map-title">Map of where Sahas works</title>
+        <title id="map-title">Map of where SAHAS works</title>
         <desc id="map-desc">
           Stylised map of Haryana showing where we work: IMT and the villages of{" "}
           {districts

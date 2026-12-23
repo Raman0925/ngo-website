@@ -17,7 +17,7 @@ export function meta() {
   return seo({
     title: "Careers & Internships",
     description:
-      "Work with Sahas Welfare Society. Roles in community drives, health camps and communications, plus internships.",
+      "Work with SAHAS Welfare Society. Roles in community drives, health camps and communications, plus internships.",
     path: ROUTES.careers,
     image: "fieldDigging",
     jsonLd: [

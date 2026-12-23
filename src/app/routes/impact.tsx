@@ -16,7 +16,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Our Impact – Numbers, SDGs & Where We Work",
     description:
-      "Real numbers from our 2026 work: community drives, free health check-ups and saplings planted. See Sahas Welfare Society's SDG alignment and where we work.",
+      "Real numbers from our 2026 work: community drives, free health check-ups and saplings planted. See SAHAS Welfare Society's SDG alignment and where we work.",
     path: "/impact",
     image: "fieldRow",
     jsonLd: [breadcrumbLd(crumbs)],

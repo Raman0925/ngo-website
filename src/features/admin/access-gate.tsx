@@ -77,7 +77,7 @@ function SignInCard({ onSignIn }: { onSignIn: () => Promise<void> }) {
   };
   return (
     <GateCard title="Staff sign-in">
-      <p>Sahas staff and coordinators: sign in with your Google account to manage drives.</p>
+      <p>SAHAS staff and coordinators: sign in with your Google account to manage drives.</p>
       <Button variant="brand" className="mt-5" onClick={() => void signIn()} disabled={busy}>
         <LogIn aria-hidden />
         Continue with Google

@@ -24,7 +24,7 @@ const stagingClippings: PressClipping[] = [
     headline: "सवा करोड़ की लागत से 'ऑक्सीजन हब बायोडायवर्सिटी' का निर्माण कार्य जारी",
     title: "Work under way on the ₹1.25 crore 'Oxygen Hub Biodiversity' project",
     summary:
-      "Sahas is developing an Oxygen Hub of about 25,000 trees in phases, with the first phase due by July 2027. Members held a special plantation drive at the project site.",
+      "SAHAS is developing an Oxygen Hub of about 25,000 trees in phases, with the first phase due by July 2027. Members held a special plantation drive at the project site.",
     topic: "Environment",
     image: clip("haribhoomi-2026-11-30-oxygen-hub-biodiversity", [
       [600, 426],
@@ -39,9 +39,9 @@ const liveClippings: PressClipping[] = [
     outlet: "Punjab Kesari",
     date: "2026-10-26",
     headline: "आई.एम.टी. स्थित साहस चौक पर स्वच्छता व पौध देखभाल अभियान संपन्न",
-    title: "Cleanliness and plant-care drive completed at Sahas Chowk, IMT",
+    title: "Cleanliness and plant-care drive completed at SAHAS Chowk, IMT",
     summary:
-      "Volunteers cleared waste around Sahas Chowk in IMT, trimmed and watered the saplings planted there and arranged water and food for stray animals.",
+      "Volunteers cleared waste around SAHAS Chowk in IMT, trimmed and watered the saplings planted there and arranged water and food for stray animals.",
     topic: "Environment",
     image: clip("punjab-kesari-2026-10-26-sahas-chowk-plant-care", [
       [600, 1002],
@@ -84,9 +84,9 @@ const liveClippings: PressClipping[] = [
     outlet: "Amar Ujala",
     date: "2026-10-12",
     headline: "साहस सोसाइटी ने 127 ग्रामीणों का स्वास्थ्य जांचा",
-    title: "Sahas Society checks the health of 127 villagers",
+    title: "SAHAS Society checks the health of 127 villagers",
     summary:
-      "A free health camp organised by Sahas in Morkheri village gave 127 villagers check-ups, doctor consultations and free medicines.",
+      "A free health camp organised by SAHAS in Morkheri village gave 127 villagers check-ups, doctor consultations and free medicines.",
     topic: "Health",
     image: clip("amar-ujala-2026-10-12-health-camp-127", [
       [600, 697],
@@ -101,7 +101,7 @@ const liveClippings: PressClipping[] = [
     headline: "नि:शुल्क स्वास्थ्य शिविर में 127 लोगों ने करवाई जांच",
     title: "127 people get check-ups at free health camp",
     summary:
-      "Doctors examined patients at the Sahas free health camp and distributed medicines at no cost to those who needed them.",
+      "Doctors examined patients at the SAHAS free health camp and distributed medicines at no cost to those who needed them.",
     topic: "Health",
     image: clip("punjab-kesari-2026-10-12-health-camp-127", [
       [600, 835],
@@ -116,7 +116,7 @@ const liveClippings: PressClipping[] = [
     headline: "शिविर में 127 लोगों की हुई जांच, नि:शुल्क दवाइयां भी वितरित की",
     title: "127 people examined at camp, free medicines distributed",
     summary:
-      "Haribhoomi covered the Sahas health camp where 127 people were examined and given free medicines and health advice.",
+      "Haribhoomi covered the SAHAS health camp where 127 people were examined and given free medicines and health advice.",
     topic: "Health",
     image: clip("haribhoomi-2026-10-12-health-camp-127", [
       [600, 977],
@@ -129,7 +129,7 @@ const liveClippings: PressClipping[] = [
     outlet: "Punjab Kesari",
     date: "2026-10-05",
     headline: "साहस वैलफेयर सोसाइटी के सदस्यों ने भरे आई.एम.टी. मार्ग के गड्ढे",
-    title: "Sahas members fill potholes on the IMT road",
+    title: "SAHAS members fill potholes on the IMT road",
     summary:
       "To prevent accidents, volunteers filled dangerous potholes on the main IMT road near the stadium so commuters can travel safely.",
     topic: "Road Safety",
@@ -146,7 +146,7 @@ const liveClippings: PressClipping[] = [
     headline: "सोसाइटी सदस्यों ने पर्यावरण संरक्षण व स्वच्छता को लेकर चलाया विशेष अभियान",
     title: "Members run a special drive for the environment and cleanliness",
     summary:
-      "Sahas members cleaned the area around previously planted saplings, added manure and water, and planted flowering plants nearby.",
+      "SAHAS members cleaned the area around previously planted saplings, added manure and water, and planted flowering plants nearby.",
     topic: "Environment",
     image: clip("punjab-kesari-2026-09-28-environment-cleanliness-drive", [
       [600, 462],
@@ -191,7 +191,7 @@ const liveClippings: PressClipping[] = [
     headline: "स्कूल परिसर में चलाया स्वच्छता व विशाल पौधारोपण अभियान",
     title: "Cleanliness and mass plantation drive on a school campus",
     summary:
-      "At the government school in Kharak Jatan village, Sahas cleaned the campus with students and staff and planted 101 saplings, which the school has pledged to look after.",
+      "At the government school in Kharak Jatan village, SAHAS cleaned the campus with students and staff and planted 101 saplings, which the school has pledged to look after.",
     topic: "Environment",
     image: clip("punjab-kesari-2026-07-19-school-plantation-drive", [[578, 690]]),
     sourceUrl: INSTAGRAM,

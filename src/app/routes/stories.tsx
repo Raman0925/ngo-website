@@ -14,7 +14,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Stories from Our Drives, IMT Rohtak",
     description:
-      "Stories from Sahas drives in and around IMT Rohtak: free health camps, plantation drives, clean-ups and filling potholes on the IMT road.",
+      "Stories from SAHAS drives in and around IMT Rohtak: free health camps, plantation drives, clean-ups and filling potholes on the IMT road.",
     path: "/stories",
     image: "fieldPlantingRow",
     jsonLd: [breadcrumbLd(crumbs)],

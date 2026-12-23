@@ -19,7 +19,7 @@ export function meta() {
   return seo({
     title: "FAQ — Donations, Receipts & Volunteering",
     description:
-      "Answers to common questions about donating to Sahas Welfare Society, receipts, volunteering, and our registration.",
+      "Answers to common questions about donating to SAHAS Welfare Society, receipts, volunteering, and our registration.",
     path: ROUTES.faq,
     jsonLd: [
       breadcrumbLd([

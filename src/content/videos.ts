@@ -7,6 +7,7 @@ export const reelEmbedUrl = (id: string) => `https://www.instagram.com/p/${id}/e
 export const reelCover = (id: string) => `/media/reels/${id}.webp`;
 
 export const workVideos: WorkVideo[] = [
+  { id: "DgClkBjshlg", title: "Repairing the kerb at SAHAS Chowk", topic: "Road Safety" },
   {
     id: "DfwyrgWOsH6",
     title: "Cleaning city roundabouts",
@@ -20,7 +21,7 @@ export const workVideos: WorkVideo[] = [
   { id: "DfC3MDVu3IY", title: "Green spaces for peace of mind", topic: "Environment" },
   { id: "De6j70dOKl_", title: "Clean & green: volunteers at work", topic: "Cleanliness" },
   { id: "DepFGfTOMqy", title: "Civic responsibility in action", topic: "Cleanliness" },
-  { id: "DeiaYyRuDmW", title: "Sahas volunteers on the ground", topic: "Community" },
+  { id: "DeiaYyRuDmW", title: "SAHAS volunteers on the ground", topic: "Community" },
   { id: "DeZMuioOH1S", title: "Free medical camp with our volunteer doctors", topic: "Health" },
   { id: "DeTGsgfuaXR", title: "Civic accountability on our roads", topic: "Road Safety" },
   { id: "DeEkrK6OEAU", title: "Working together for safer roads", topic: "Road Safety" },
@@ -74,7 +75,7 @@ export const workVideos: WorkVideo[] = [
   { id: "DcEYgx_utcO", title: "Independence Day: awareness and plantation", topic: "Environment" },
   { id: "Db8aFuiOPF7", title: "Planting roots at IMT", topic: "Environment" },
   { id: "Dbz74PPuk5w", title: "One month of service, smiles and solidarity", topic: "Community" },
-  { id: "DbuQPeCORt9", title: "Sahas in action", topic: "Community" },
+  { id: "DbuQPeCORt9", title: "SAHAS in action", topic: "Community" },
   {
     id: "DbiwOHQuIka",
     title: "Road-safety drive: a plant for every seatbelt",

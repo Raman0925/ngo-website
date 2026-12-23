@@ -21,7 +21,7 @@ const crumbs = [
 export const meta: Route.MetaFunction = () =>
   seo({
     title: "Blog & News",
-    description: "Stories, updates and lessons from Sahas Welfare Society's drives in Haryana.",
+    description: "Stories, updates and lessons from SAHAS Welfare Society's drives in Haryana.",
     path: "/blog",
     image: "fieldPlanting",
     noindex: posts.length === 0,

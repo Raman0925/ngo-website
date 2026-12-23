@@ -16,7 +16,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "Transparency – Registration & Governance",
     description:
-      "Check Sahas Welfare Society's registration number, government certificate and PAN, and ask for our accounts and documents.",
+      "Check SAHAS Welfare Society's registration number, government certificate and PAN, and ask for our accounts and documents.",
     path: "/transparency",
     jsonLd: [breadcrumbLd(crumbs)],
   });
@@ -154,12 +154,12 @@ export default function TransparencyPage() {
         <div className="container-page grid gap-8 md:grid-cols-3">
           {[
             [
-              "Who runs Sahas",
-              "Sahas is a society run by a governing body. You can see its office-bearers on our team page.",
+              "Who runs SAHAS",
+              "SAHAS is a society run by a governing body. You can see its office-bearers on our team page.",
             ],
             [
               "Paid to the society",
-              "Donations go to the UPI ID and bank account shown on our donate page, both in the name of Sahas Welfare Society. Please don't pay any other account.",
+              "Donations go to the UPI ID and bank account shown on our donate page, both in the name of SAHAS Welfare Society. Please don't pay any other account.",
             ],
             [
               "Ask for documents",

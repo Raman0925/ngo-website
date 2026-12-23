@@ -15,7 +15,7 @@ const oxygenHub: Project = {
   seo: {
     title: "Oxygen Hub: 2-acre forest near IIM Rohtak",
     description:
-      "Sahas Welfare Society is planting about 25,000 trees on 2 acres near IIM Rohtak. Follow the progress, read the news report and see how you can help.",
+      "SAHAS Welfare Society is planting about 25,000 trees on 2 acres near IIM Rohtak. Follow the progress, read the news report and see how you can help.",
   },
   program: "green-drives",
   intro:

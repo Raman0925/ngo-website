@@ -8,7 +8,7 @@ export function WhatsAppCommunityButton({ className }: { className?: string }) {
   return (
     <Button asChild variant="whatsapp" size="lg" className={cn("whitespace-normal", className)}>
       <ExternalLink href={communityUrl()}>
-        <MessageCircle aria-hidden /> Join the Sahas WhatsApp Community
+        <MessageCircle aria-hidden /> Join the SAHAS WhatsApp Community
       </ExternalLink>
     </Button>
   );

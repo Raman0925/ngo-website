@@ -21,7 +21,7 @@ export function buildIcs(e: IcsEvent, now: Date = new Date()): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Sahas Welfare Society//Events//EN",
+    "PRODID:-//SAHAS Welfare Society//Events//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     `UID:${e.uid}`,

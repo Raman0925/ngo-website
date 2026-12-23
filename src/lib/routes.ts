@@ -5,6 +5,7 @@ export const ROUTES = {
   transparency: "/transparency",
   programs: "/programs",
   program: (slug: string) => `/programs/${slug}`,
+  sahasChowk: "/programs/safer-roads/sahas-chowk",
   impact: "/impact",
   stories: "/stories",
   story: (slug: string) => `/stories/${slug}`,

@@ -13,7 +13,7 @@ const unsplash = (photoId: string, alt: string): Omit<ImageAsset, "id"> => ({
 const field = (name: string, alt: string): Omit<ImageAsset, "id"> => ({
   src: `/media/field/${name}`,
   alt,
-  credit: "Sahas Welfare Society",
+  credit: "SAHAS Welfare Society",
   license: "Own photography",
   sourceUrl: "https://www.instagram.com/sahas_welfare_society/",
   width: 1280,
@@ -24,7 +24,7 @@ const field = (name: string, alt: string): Omit<ImageAsset, "id"> => ({
 const reel = (shortcode: string, alt: string): Omit<ImageAsset, "id"> => ({
   src: `/media/reels/${shortcode}.webp`,
   alt,
-  credit: "Sahas Welfare Society",
+  credit: "SAHAS Welfare Society",
   license: "Own photography",
   sourceUrl: `https://www.instagram.com/reel/${shortcode}/`,
   width: 480,
@@ -34,28 +34,28 @@ const reel = (shortcode: string, alt: string): Omit<ImageAsset, "id"> => ({
 const registry = {
   healthCampDoctors: reel(
     "Dc8Wyy3OjPD",
-    "Volunteer doctors in white coats standing behind a Sahas banner at a free health camp",
+    "Volunteer doctors in white coats standing behind a SAHAS banner at a free health camp",
   ),
   healthCampCrowd: reel(
     "DeZMuioOH1S",
-    "Villagers waiting to see a doctor at a Sahas free medical camp",
+    "Villagers waiting to see a doctor at a SAHAS free medical camp",
   ),
   stadiumCleanup: reel(
     "DdgRzCtOof7",
-    "Sahas volunteers with a row of filled rubbish bags after a stadium clean-up",
+    "SAHAS volunteers with a row of filled rubbish bags after a stadium clean-up",
   ),
   cleanupBanner: reel(
     "DdUEPCfuk8i",
-    "Volunteer holding a Sahas 'Empowering the Community' banner beside collected rubbish bags",
+    "Volunteer holding a SAHAS 'Empowering the Community' banner beside collected rubbish bags",
   ),
   cleanupFamily: reel(
     "DdtV_InuxUV",
-    "Volunteers and a young child with a Sahas banner and bags of collected waste",
+    "Volunteers and a young child with a SAHAS banner and bags of collected waste",
   ),
-  litteredSteps: reel("DfcVwdlur-t", "Litter on public steps before a Sahas clean-up"),
+  litteredSteps: reel("DfcVwdlur-t", "Litter on public steps before a SAHAS clean-up"),
   potholeTeam: reel(
     "DdOsjYVuqn_",
-    "Sahas volunteers standing beside a freshly filled pothole on the IMT road",
+    "SAHAS volunteers standing beside a freshly filled pothole on the IMT road",
   ),
   roadSafetyDrive: reel(
     "DbiwOHQuIka",
@@ -63,32 +63,41 @@ const registry = {
   ),
   roadSafetyKids: reel(
     "DcXcqMgO8Nl",
-    "Schoolchildren at a road-safety awareness session run by Sahas",
+    "Schoolchildren at a road-safety awareness session run by SAHAS",
   ),
   roadSafetyGroup: reel(
     "DeEkrK6OEAU",
-    "Sahas members gathered on a city road for a road-safety drive",
+    "SAHAS members gathered on a city road for a road-safety drive",
   ),
   birdFeeder: reel("DcvUtyuOMOa", "A volunteer fixing a bird feeder and water bowl to a tree"),
   animalFeeding: reel(
     "Dcqe155Ow21",
     "A volunteer carrying food and water for stray animals along a roadside",
   ),
-  childrenPlanting: reel("DcZ98fdOufO", "Schoolchildren planting saplings with a Sahas volunteer"),
+  childrenPlanting: reel("DcZ98fdOufO", "Schoolchildren planting saplings with a SAHAS volunteer"),
   kargilPlantation: reel(
     "DbQIZBvOmVT",
-    "Sahas volunteers and young cricketers at the Kargil Vijay Diwas plantation, Oxygen Stadium",
+    "SAHAS volunteers and young cricketers at the Kargil Vijay Diwas plantation, Oxygen Stadium",
   ),
   saplingCare: reel("DfKCcI5u2qU", "Volunteers caring for saplings along a roadside green belt"),
   maintainedSign: reel(
     "DfC3MDVu3IY",
-    "A 'Maintained by Sahas' sign beside newly planted trees at a roundabout",
+    "A 'Maintained by SAHAS' sign beside newly planted trees at a roundabout",
   ),
-  schoolTalk: reel("DbADwnOu8-_", "Students in a school hall listening to a Sahas awareness talk"),
+  chowkKerbRepair: {
+    src: "/media/field/sahas-chowk-kerb-repair.webp",
+    alt: "A volunteer repairing the roundabout kerb at night beside a reflective 'Maintained by SAHAS' board",
+    credit: "SAHAS Welfare Society",
+    license: "Own photography",
+    sourceUrl: "https://www.instagram.com/reel/DgClkBjshlg/",
+    width: 480,
+    height: 480,
+  },
+  schoolTalk: reel("DbADwnOu8-_", "Students in a school hall listening to a SAHAS awareness talk"),
 
   fieldTeam: field(
     "plantation-drive-01",
-    "Sahas volunteers and villagers gathered behind a Sahas banner before a plantation drive",
+    "SAHAS volunteers and villagers gathered behind a SAHAS banner before a plantation drive",
   ),
   fieldPlanting: field(
     "plantation-drive-02",
@@ -102,7 +111,7 @@ const registry = {
     "plantation-drive-04",
     "Volunteers planting a long row of saplings beside a dirt road",
   ),
-  fieldPair: field("plantation-drive-05", "Two Sahas members firming the soil around a young tree"),
+  fieldPair: field("plantation-drive-05", "Two SAHAS members firming the soil around a young tree"),
   fieldWatering: field(
     "plantation-drive-06",
     "A volunteer watering a freshly planted sapling with a bucket",

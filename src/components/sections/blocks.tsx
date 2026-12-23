@@ -88,7 +88,7 @@ interface CtaBandProps {
 }
 
 export function CtaBand({
-  title = "Sahas means courage. Show some today.",
+  title = "SAHAS means courage. Show some today.",
   text = "Join the volunteers and donors keeping our city green, clean, healthy and safe — one drive at a time.",
   image = "fieldRow",
 }: CtaBandProps) {

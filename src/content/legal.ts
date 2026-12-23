@@ -7,7 +7,7 @@ export interface LegalPage {
   body: string;
 }
 
-const org = "Sahas Welfare Society";
+const org = "SAHAS Welfare Society";
 const email = site.contact.email;
 const phone = site.contact.phone;
 
@@ -17,7 +17,7 @@ export const legalPages: LegalPage[] = [
     title: "Privacy Policy",
     description: `How ${org} collects, uses and protects your personal data, in line with India's Digital Personal Data Protection Act, 2023.`,
     updated: "2026-12-23",
-    body: `${org} ("Sahas", "we", "us") respects your privacy. This policy explains what personal data we collect, why, and the rights you have under the Digital Personal Data Protection Act, 2023 (DPDP Act).
+    body: `${org} ("SAHAS", "we", "us") respects your privacy. This policy explains what personal data we collect, why, and the rights you have under the Digital Personal Data Protection Act, 2023 (DPDP Act).
 
 ## Who we are
 
@@ -204,7 +204,7 @@ Our governing body reviews this policy every year and all incidents every quarte
 
 ## Third-party content
 
-Some pages embed YouTube videos. These load only when you click play, and YouTube's own cookie policy then applies.
+Some pages embed YouTube videos or a Google map. These load only when you click to open them, and Google's own cookie policy then applies.
 
 ## Changing your choice
 

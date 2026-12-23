@@ -10,9 +10,9 @@ import { breadcrumbLd, seo } from "~/lib/seo";
 
 export function meta() {
   return seo({
-    title: "Fundraise for Sahas — Birthday, Run & Office Fundraisers",
+    title: "Fundraise for SAHAS — Birthday, Run & Office Fundraisers",
     description:
-      "Start a fundraiser for Sahas Welfare Society. Dedicate your birthday, a run or a workplace event to free health camps, plantation drives and cleaner, safer streets.",
+      "Start a fundraiser for SAHAS Welfare Society. Dedicate your birthday, a run or a workplace event to free health camps, plantation drives and cleaner, safer streets.",
     path: ROUTES.fundraise,
     image: "fieldHose",
     jsonLd: [
@@ -29,7 +29,7 @@ const ideas = [
   {
     Icon: Cake,
     title: "Birthday & celebrations",
-    text: "Ask friends to give to Sahas instead of gifts. A ₹10,000 birthday fundraiser can buy free medicines and test strips for a health camp.",
+    text: "Ask friends to give to SAHAS instead of gifts. A ₹10,000 birthday fundraiser can buy free medicines and test strips for a health camp.",
   },
   {
     Icon: Footprints,
@@ -54,7 +54,7 @@ const steps = [
   },
   {
     title: "Share and collect",
-    text: "Share on WhatsApp, Instagram and email. Supporters give directly to Sahas by UPI or bank.",
+    text: "Share on WhatsApp, Instagram and email. Supporters give directly to SAHAS by UPI or bank.",
   },
   {
     title: "Celebrate your impact",
@@ -63,7 +63,7 @@ const steps = [
 ];
 
 export default function Fundraise() {
-  const msg = formatMessage("I want to start a fundraiser for Sahas", {
+  const msg = formatMessage("I want to start a fundraiser for SAHAS", {
     "My idea": "____",
     "Target amount": "____",
     "Date / occasion": "____",

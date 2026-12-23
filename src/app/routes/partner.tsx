@@ -13,7 +13,7 @@ export function meta() {
   return seo({
     title: "CSR Partnerships — Partner with Our NGO",
     description:
-      "Partner with Sahas Welfare Society on CSR projects and employee volunteering in Haryana: health camps, plantation, clean-city, road-safety and animal-care drives.",
+      "Partner with SAHAS Welfare Society on CSR projects and employee volunteering in Haryana: health camps, plantation, clean-city, road-safety and animal-care drives.",
     path: ROUTES.partner,
     image: "fieldTeam",
     jsonLd: [
@@ -107,7 +107,7 @@ export default function Partner() {
             <h3 className="mt-4 text-2xl font-semibold text-white">What partners receive</h3>
             <ul className="mt-6 space-y-3 text-white/90">
               <li>• A detailed proposal with budget, timeline and KPIs</li>
-              <li>• A named contact at Sahas for the whole project</li>
+              <li>• A named contact at SAHAS for the whole project</li>
               <li>• Quarterly updates with numbers and photographs</li>
               <li>• Field visits for your leadership and employees</li>
               <li>• Stories and photographs (with consent) for your CSR report</li>

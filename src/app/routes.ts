@@ -7,6 +7,7 @@ export default [
   route("about/team", "routes/team.tsx"),
   route("transparency", "routes/transparency.tsx"),
   route("programs", "routes/programs.tsx"),
+  route("programs/safer-roads/sahas-chowk", "routes/sahas-chowk.tsx"),
   route("programs/:slug", "routes/program-detail.tsx"),
   route("impact", "routes/impact.tsx"),
   route("stories", "routes/stories.tsx"),

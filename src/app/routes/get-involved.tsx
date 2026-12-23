@@ -11,7 +11,7 @@ export function meta() {
   return seo({
     title: "Get Involved — Donate, Volunteer, Partner",
     description:
-      "Ways to support Sahas Welfare Society: donate, volunteer on the ground or remotely, partner for CSR, start a fundraiser or join our team.",
+      "Ways to support SAHAS Welfare Society: donate, volunteer on the ground or remotely, partner for CSR, start a fundraiser or join our team.",
     path: ROUTES.getInvolved,
     image: "fieldPair",
     jsonLd: [
@@ -48,7 +48,7 @@ const ways = [
   {
     Icon: Megaphone,
     title: "Fundraise",
-    text: "Turn your birthday, run or office event into a fundraiser for Sahas.",
+    text: "Turn your birthday, run or office event into a fundraiser for SAHAS.",
     href: ROUTES.fundraise,
     image: "fieldHose",
   },

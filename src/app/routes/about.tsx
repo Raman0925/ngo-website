@@ -31,7 +31,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: "About Us – Our Story & Mission",
     description:
-      "Sahas Welfare Society is a volunteer-led NGO started in 2019. Read our story, mission and values: plantation drives, free health camps and clean-ups.",
+      "SAHAS Welfare Society is a volunteer-led NGO started in 2019. Read our story, mission and values: plantation drives, free health camps and clean-ups.",
     path: "/about",
     image: "fieldTeam",
     jsonLd: [breadcrumbLd(crumbs)],
@@ -158,7 +158,7 @@ const awards = [
   "Free health camp for 170 workers — Dainik Bhaskar, 7 September 2026",
   "Health camp for 127 villagers in Morkheri — Amar Ujala, Punjab Kesari and Haribhoomi, 12 October 2026",
   "Potholes filled on the IMT road — Punjab Kesari, 5 October 2026",
-  "Cleanliness and plant-care drive at Sahas Chowk, IMT — Punjab Kesari and Dainik Bhaskar, 26 October 2026",
+  "Cleanliness and plant-care drive at SAHAS Chowk, IMT — Punjab Kesari and Dainik Bhaskar, 26 October 2026",
 ];
 
 export default function AboutPage() {
@@ -166,7 +166,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         title="Young volunteers, real work, right where we live"
-        eyebrow="About Sahas"
+        eyebrow="About SAHAS"
         intro={`${site.name} is a volunteer-led non-profit founded in ${site.founded}. SAHAS stands for "Spreading Around Happiness And Smiles" — and "sahas" also means courage: the courage to step up for our city and its people.`}
         crumbs={crumbs}
         image="fieldTeam"
@@ -257,7 +257,7 @@ export default function AboutPage() {
             </ul>
           </div>
           <div className="shadow-soft rounded-3xl bg-white p-8 sm:p-10">
-            <h2 className="text-(length:--text-h3) font-semibold">Meet the people behind Sahas</h2>
+            <h2 className="text-(length:--text-h3) font-semibold">Meet the people behind SAHAS</h2>
             <p className="text-ink-soft mt-3">
               Meet the founders and team who plan our drives, and check our registration.
             </p>

@@ -13,7 +13,7 @@ export function meta() {
   return seo({
     title: "Volunteer With Our NGO",
     description:
-      "Volunteer with Sahas Welfare Society: sign up in a minute, register for a plantation, clean-up or health camp drive, and join our WhatsApp Community.",
+      "Volunteer with SAHAS Welfare Society: sign up in a minute, register for a plantation, clean-up or health camp drive, and join our WhatsApp Community.",
     path: ROUTES.volunteer,
     image: "fieldPlantingRow",
     jsonLd: [breadcrumbLd(crumbs)],

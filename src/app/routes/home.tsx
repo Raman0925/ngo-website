@@ -31,7 +31,7 @@ export const meta: Route.MetaFunction = () =>
   seo({
     title: site.name,
     description:
-      "Sahas Welfare Society is a volunteer-led NGO running plantation and clean-up drives, free health camps, road-safety campaigns and animal care. Volunteer or donate today.",
+      "SAHAS Welfare Society is a volunteer-led NGO running plantation and clean-up drives, free health camps, road-safety campaigns and animal care. Volunteer or donate today.",
     path: "/",
     image: "fieldTeam",
     jsonLd: [organizationLd(), websiteLd()],
@@ -59,7 +59,7 @@ const WAYS_TO_HELP = [
     title: "Partner with us",
     text: "Companies in IMT, schools and resident groups can co-host a plantation, health camp or road-safety session.",
     href: ROUTES.partner,
-    cta: "Partner with Sahas",
+    cta: "Partner with SAHAS",
     image: "kargilPlantation",
   },
 ] as const;
@@ -172,7 +172,7 @@ export default function HomePage() {
                   Watch our work
                 </p>
                 <h2 id="watch-heading" className="text-(length:--text-h2) font-semibold">
-                  See Sahas in action
+                  See SAHAS in action
                 </h2>
                 <p className="text-ink-soft mt-4 text-(length:--text-lead)">
                   Health camps, plantation drives, road-safety campaigns and clean-ups — filmed on
@@ -195,7 +195,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="From the field"
             title="Real people, real drives"
-            intro="Every photo here was taken by our volunteers at a Sahas drive."
+            intro="Every photo here was taken by our volunteers at a SAHAS drive."
           />
           <div className="mt-12">
             <FieldMosaic />

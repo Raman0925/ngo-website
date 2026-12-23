@@ -17,7 +17,7 @@ export function meta() {
   return seo({
     title: "Volunteer Drives — Plantation, Clean-ups and Health Camps",
     description:
-      "Join a Sahas Welfare Society volunteer drive this weekend: sapling plantation, clean-ups, health camps and more. See the schedule and register in a minute.",
+      "Join a SAHAS Welfare Society volunteer drive this weekend: sapling plantation, clean-ups, health camps and more. See the schedule and register in a minute.",
     path: ROUTES.events,
     image: "fieldPlanting",
     jsonLd: [breadcrumbLd(crumbs)],

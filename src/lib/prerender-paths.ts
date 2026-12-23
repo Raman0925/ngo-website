@@ -10,6 +10,7 @@ export const staticPaths = [
   "/about/team",
   "/transparency",
   "/programs",
+  "/programs/safer-roads/sahas-chowk",
   "/impact",
   "/stories",
   "/campaigns",

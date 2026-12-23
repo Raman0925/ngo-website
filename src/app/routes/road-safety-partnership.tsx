@@ -39,7 +39,7 @@ export function meta() {
   return seo({
     title: "Road-Safety CSR Partnership Proposal",
     description:
-      "A road-safety programme for companies in and around IMT, Haryana: pothole and black-spot response, helmet and seat-belt drives, school sessions and driver safety, run by Sahas Welfare Society volunteers.",
+      "A road-safety programme for companies in and around IMT, Haryana: pothole and black-spot response, helmet and seat-belt drives, school sessions and driver safety, run by SAHAS Welfare Society volunteers.",
     path: ROUTES.roadSafetyPartnership,
     image: "roadSafetyDrive",
     jsonLd: [breadcrumbLd(crumbs)],
@@ -71,12 +71,9 @@ const trackRecord = [
   },
   {
     Icon: TrafficCone,
-    title: "Reflector boards at Sahas Chowk",
-    text: "We look after this roundabout in IMT and have put up reflective boards there, to help drivers spot it at night.",
-    link: {
-      href: "https://maps.app.goo.gl/vr9aDK3sHw9dPiHN8",
-      label: "See Sahas Chowk on Google Maps",
-    },
+    title: "A roundabout adopted: SAHAS Chowk",
+    text: "We look after this roundabout in IMT: reflector boards that show up at night, kerb repairs, and trimmed plants.",
+    link: { href: ROUTES.sahasChowk, label: "See the roundabout, map and videos" },
   },
   {
     Icon: Landmark,
@@ -170,7 +167,7 @@ const measures = [
 
 const partnerGets = [
   "A detailed proposal with budget, timeline and targets agreed with your team",
-  "A named contact at Sahas for the whole programme",
+  "A named contact at SAHAS for the whole programme",
   "Quarterly updates with numbers and photographs",
   "An end-of-year impact report for your CSR records",
   "Co-branded banners and material at every drive",
@@ -250,12 +247,12 @@ export default function RoadSafetyPartnershipPage() {
                     <h3 className="font-semibold">{title}</h3>
                     <p className="text-ink-soft mt-1">{text}</p>
                     {link && (
-                      <ExternalLink
-                        href={link.href}
+                      <Link
+                        to={link.href}
                         className="text-brand mt-1 inline-block text-sm font-semibold underline"
                       >
                         {link.label}
-                      </ExternalLink>
+                      </Link>
                     )}
                   </div>
                 </li>
@@ -263,7 +260,7 @@ export default function RoadSafetyPartnershipPage() {
             </ul>
           </Reveal>
           <Reveal className="grid grid-cols-2 gap-4">
-            {["potholeTeam", "roadSafetyKids", "maintainedSign", "roadSafetyDrive"].map((id) => (
+            {["potholeTeam", "roadSafetyKids", "chowkKerbRepair", "roadSafetyDrive"].map((id) => (
               <div key={id} className="aspect-[3/4] overflow-hidden rounded-2xl">
                 <Img id={id} ratio="3/4" sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
@@ -416,7 +413,7 @@ export default function RoadSafetyPartnershipPage() {
               <Newspaper aria-hidden className="size-4" /> In the news
             </p>
             <h2 id="road-news-heading" className="text-(length:--text-h2) font-semibold">
-              Our work on IMT roads and Sahas Chowk in the papers
+              Our work on IMT roads and SAHAS Chowk in the papers
             </h2>
             <PressWall clippings={clippings} filterable={false} className="mt-10" />
           </div>

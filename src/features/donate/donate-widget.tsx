@@ -55,7 +55,7 @@ export function DonateWidget() {
 
   const message = useMemo(
     () =>
-      formatMessage("I'd like to donate to Sahas", {
+      formatMessage("I'd like to donate to SAHAS", {
         Amount: `${formatINR(amount)} (${freqLabel})`,
         Cause: causeName,
         [hasTaxApproval ? "Full name (as per PAN)" : "Full name"]: "____",

@@ -49,7 +49,7 @@ export const jobs: Job[] = [
     location: "Remote / Haryana",
     type: "Internship",
     summary:
-      "An unpaid internship (about 30 hours a week) growing Sahas on Instagram, Facebook and LinkedIn. You get an internship certificate and a letter of recommendation on completion.",
+      "An unpaid internship (about 30 hours a week) growing SAHAS on Instagram, Facebook and LinkedIn. You get an internship certificate and a letter of recommendation on completion.",
     responsibilities: [
       "Plan a weekly content calendar for Instagram, Facebook and LinkedIn.",
       "Design posts and edit short reels from drive photos and videos.",
@@ -70,7 +70,7 @@ export const gallery: GalleryItem[] = [
   {
     image: "fieldTeam",
     album: "Environment",
-    caption: "Team Sahas before a plantation drive in the IMT area",
+    caption: "Team SAHAS before a plantation drive in the IMT area",
   },
   {
     image: "fieldPlanting",
@@ -95,7 +95,7 @@ export const gallery: GalleryItem[] = [
   },
   { image: "childrenPlanting", album: "Environment", caption: "Schoolchildren planting saplings" },
   { image: "saplingCare", album: "Environment", caption: "Caring for the saplings we planted" },
-  { image: "maintainedSign", album: "Environment", caption: "A green spot maintained by Sahas" },
+  { image: "maintainedSign", album: "Environment", caption: "A green spot maintained by SAHAS" },
   {
     image: "healthCampDoctors",
     album: "Health",
@@ -171,7 +171,7 @@ const receiptFaqs: Faq[] = [
 export const faqs: Faq[] = [
   {
     group: "Donations",
-    question: "How can I donate to Sahas Welfare Society?",
+    question: "How can I donate to SAHAS Welfare Society?",
     answer:
       "You can donate by bank transfer (NEFT/RTGS/IMPS) or UPI using the details on our Donate page. After paying, send us your details on WhatsApp or email so we can issue your receipt.",
   },
@@ -213,7 +213,7 @@ export const faqs: Faq[] = [
   },
   {
     group: "General",
-    question: "Is Sahas Welfare Society a registered NGO?",
+    question: "Is SAHAS Welfare Society a registered NGO?",
     answer:
       "Yes. We are registered under the Haryana Registration and Regulation of Societies Act, 2012 (Reg. No. HR-014-2019-02710, 31 May 2019). You can see the certificate, and check it on the Haryana government portal, from our Transparency page.",
   },
