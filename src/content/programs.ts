@@ -86,16 +86,16 @@ export const programs: Program[] = [
     locations: ["IMT", "City parks"],
     outcomes: [
       {
+        title: "50 clean-up drives",
+        text: "Volunteers have cleared plastic and rubbish from parks, roundabouts, chowks and a stadium.",
+      },
+      {
         title: "A public park cleared",
         text: "Volunteers removed plastic waste and overgrown shrubs from a park in the IMT area and asked residents to help keep it clean.",
       },
       {
         title: "Sahas Chowk kept clean",
         text: "We cleared the waste around this busy IMT junction, trimmed and watered its plants, and we keep going back.",
-      },
-      {
-        title: "A stadium cleaned up",
-        text: "Volunteers filled rows of rubbish bags to give players and visitors a cleaner ground.",
       },
     ],
     gallery: ["stadiumCleanup", "cleanupBanner", "cleanupFamily", "litteredSteps"],
@@ -119,11 +119,11 @@ export const programs: Program[] = [
     locations: ["IMT Road", "Local schools"],
     outcomes: [
       {
-        title: "Dangerous potholes filled",
-        text: "Volunteers filled potholes on the main IMT road near the stadium, where two-wheelers were most at risk.",
+        title: "30 potholes filled",
+        text: "Our volunteers repair dangerous stretches, including the main IMT road near the stadium, where two-wheelers were most at risk.",
       },
       {
-        title: "Children learning road safety",
+        title: "200 children taught road safety",
         text: "Our sessions teach schoolchildren the rules of the road, so safe habits start early.",
       },
       {
