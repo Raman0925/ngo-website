@@ -66,7 +66,7 @@ const trackRecord = [
   },
   {
     Icon: GraduationCap,
-    title: "200 children taught",
+    title: "1,200 students taught",
     text: "We teach schoolchildren the rules of the road, so they stay safe and take the habits home.",
   },
   {

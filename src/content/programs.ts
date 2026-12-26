@@ -124,7 +124,7 @@ export const programs: Program[] = [
         text: "Our volunteers repair dangerous stretches, including the main IMT road near the stadium, where two-wheelers were most at risk.",
       },
       {
-        title: "200 children taught road safety",
+        title: "1,200 students taught road safety",
         text: "Our sessions teach schoolchildren the rules of the road, so safe habits start early.",
       },
       {
